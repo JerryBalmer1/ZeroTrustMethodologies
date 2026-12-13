@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What Jerry is building: the trust layer and the app</title><meta name="doc-doc_id" content="BUILD-001-what-jerry-is-building"><meta name="doc-title" content="What Jerry is building: the trust layer and the app"><meta name="doc-doc_type" content="summary"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="none"><meta name="doc-status" content="current"><meta name="doc-question_served" content="What am I trying to build with $this, and what is the app: the providers, why I use them, the first milestone and the ultimate goal?"><meta name="doc-declared_conflicts" content="Written by an AI model from what the user has said in this and earlier conversations. Lines marked INFERENCE are the author&#x27;s reading, not the user&#x27;s words."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1000px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.6em;border-bottom:1px solid #8884;padding-bottom:4px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}p,li,h1,h2{overflow-wrap:anywhere}</style></head><body><h1>What Jerry is building: the trust layer and the app</h1><p class="ver">BUILD-001-what-jerry-is-building · version 1.0 · 2026-12-13 · supersedes none · source file SHA-256 f50b0ef77f71d6846af9e1c7f295add4433c3ca5c620da4dbc993d4cfafd47da</p>
+<h2>What "$this" is</h2>
+<p>In the module, <code>$this</code> is the object looking at itself: every record carries its own type, computes its own hash, and answers for itself. In general form: <strong>a system where every claim, by a person, company, agency or AI, is a typed record that can fail, is hashed and dated when made, and is graded only by its record.</strong> (INFERENCE: tying <code>$this</code> to the whole design is the author's reading of how the module is written.)</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The method (ZTRM)</td>
+<td>The rules for how a claim gets made and tested</td>
+</tr>
+<tr>
+<td>Ztr.Core</td>
+<td>Typed intake: nothing enters unclassified; bad records are quarantined, not guessed at</td>
+</tr>
+<tr>
+<td>Ledger and hashes</td>
+<td>Nobody can rewrite the record afterwards</td>
+</tr>
+<tr>
+<td>Voice, text, diff</td>
+<td>The same question run twice so the tool's own drift is on record</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is the trust layer, ranked ahead of everything else: accountability before capability. The audit tool (scoring a model against its own stated rules) is the same shape pointed at AI companies.</p>
+<h2>The app</h2>
+<p><code>__agent.harness</code>: a Terraform controller that stands up a locked-down place for agents to work, where everything they do is declared, checkable and rebuildable.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docker (with Podman, rootless)</td>
+<td>The box the agent runs in. Least privilege; works on locked-down machines</td>
+</tr>
+<tr>
+<td>GNS3</td>
+<td>The network around the box: air-gapped lab topologies for testing</td>
+</tr>
+<tr>
+<td>Ansible</td>
+<td>Configuration and the credential vault; the controller's main instance drives the others. A stopgap until his own version</td>
+</tr>
+<tr>
+<td>Claude</td>
+<td>The agent as declared state: settings, hooks, skills pulled from repos by version, MCP servers</td>
+</tr>
+</tbody>
+</table></div>
+<p>Terraform is the front door because it gives declared state, plan before apply, and a diff between applies. The controller doubles as inventory. The public providers are both the bottom layer he needs and the track record under his name.</p>
+<h2>First milestone</h2>
+<ol>
+<li>Proof that an agent setup works on Podman through the Docker provider.</li>
+<li>Then the <code>terraform</code> directory in <code>__agent.harness</code> that glues the four providers together, run by Invoke-Build, tested in Pester.</li>
+</ol>
+<h2>Ultimate goal</h2>
+<ul>
+<li><strong>Technical:</strong> the foundation under AI, not on top of it. A graph-node-first system where containers, agents, events, documents and permissions are nodes an AI can query, with a few tightly guarded entry points, going down eventually to his own minimal kernel on a hypervisor.</li>
+<li><strong>Rule:</strong> a child cannot have more power than its parent.</li>
+<li><strong>Business:</strong> an open-core company where the commons creates the value and the company sells the accountability, run lean, that his daughter can take over.</li>
+</ul>
+<h2>How he got here</h2>
+<p>About 60 repos over four generations, then the point where the structure lined up with Terraform's init, validate, plan, apply. Scoped to what he knows (PowerShell for the dynamic side, generated Go for the static side), with the bottom layer published first.</p></body></html>
