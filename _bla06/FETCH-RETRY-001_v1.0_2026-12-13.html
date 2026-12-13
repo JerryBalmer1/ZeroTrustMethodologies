@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Retry of every source that could not be fetched earlier, with the reason for each failure</title><meta name="doc-doc_id" content="FETCH-RETRY-001"><meta name="doc-title" content="Retry of every source that could not be fetched earlier, with the reason for each failure"><meta name="doc-doc_type" content="log"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="none"><meta name="doc-status" content="current"><meta name="doc-question_served" content="Which earlier fetch failures can be recovered, why did the rest still fail, and what changes as a result?"><meta name="doc-declared_conflicts" content="Written by an AI model made by Anthropic about its own tools. The failure reasons are what the tools reported, not independently checked."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1100px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.6em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}</style></head><body><h1>Retry of every source that could not be fetched earlier, with the reason for each failure</h1><p class="ver">FETCH-RETRY-001 · version 1.0 · 2026-12-13 · supersedes none · source file SHA-256 cfc5ffbb7cc7f307ee75c698995249afd51f9192d9ed8d3e4970c919c32b12a0</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Source</th>
+<th>Earlier result</th>
+<th>Retry result</th>
+<th>Reason it failed or now works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The Register, 2026-04-06, AMD audit</td>
+<td>Redirect to a second host; not followed, twice</td>
+<td><strong>Read</strong></td>
+<td>The site redirects automated readers to its own "tollbit" host. Following that redirect returned the article</td>
+</tr>
+<tr>
+<td>2</td>
+<td>claudeissues.com copy of issue 66547</td>
+<td>robots rules unreadable</td>
+<td><strong>Failed again</strong>, same error</td>
+<td>The fetch service could not read the site's robots.txt, so it will not fetch. Site error, slow answer, or the address is gone. No longer needed: the original issue and its comments were read through the GitHub connection</td>
+</tr>
+<tr>
+<td>3</td>
+<td>github.com pages for GraphOS and KG-Kernel</td>
+<td>Rate limit, twice</td>
+<td><strong>Failed again</strong>, rate limit</td>
+<td>The fetch service's shared cap on github.com, not a refusal by GitHub. Both READMEs and repository details were read through the GitHub connection instead</td>
+</tr>
+<tr>
+<td>4</td>
+<td>GitHub issue 42796 (the AMD audit itself)</td>
+<td>Not known to be the primary source</td>
+<td><strong>Read</strong>, body and first 6 of 583 comments</td>
+<td>Found through row 1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>GitHub issue 66547 comments</td>
+<td>Not read</td>
+<td><strong>Read</strong>, all three</td>
+<td>GitHub connection</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Kubernetes controllers page, body</td>
+<td>Only the introduction came back</td>
+<td><strong>Read</strong>, remainder</td>
+<td>The page is longer than one window; the second window held the body</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Urbit system overview</td>
+<td>Found, not opened</td>
+<td><strong>Read</strong></td>
+<td>A preview copy of the docs, not the canonical site</td>
+</tr>
+<tr>
+<td>8</td>
+<td>IPLD specification</td>
+<td>Found, not opened</td>
+<td><strong>Read</strong></td>
+<td>Repository archived 2026-01-08; content moved</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Raw byte copies of sources (four hosts, by curl from the workspace)</td>
+<td>HTTP 403 from the workspace proxy</td>
+<td><strong>Not retried</strong></td>
+<td>This workspace's network allowlist does not include those hosts. The rule is not to probe other hosts or route around it. You can change the allowlist under Settings, Capabilities. Until then snapshots are transcriptions of tool output</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Comments 7 to 583 on issue 42796</td>
+<td>Not read</td>
+<td><strong>Not read</strong></td>
+<td>Volume. Any Anthropic reply in that thread is therefore not in this record</td>
+</tr>
+</tbody>
+</table></div>
+<h2>What changed because of the retries</h2>
+<ol>
+<li><strong>Attribution resolved.</strong> The 6,852-session audit is Stella Laurenzo's (GitHub user stellaraccident, AMD), filed as issue 42796 on 2026-04-02. The Ben Vanik gist carries the same figures. Earlier files that cited the gist or VentureBeat for it now cite the issue.</li>
+<li><strong>A date conflict with Anthropic's postmortem.</strong> Anthropic's April 23 postmortem dates the first change to March 4. The audit estimates thinking depth had fallen about 67% by late February. The audit's figure is inferred from a proxy, so this is a conflict to resolve, not a finding.</li>
+<li><strong>New evidence against the wording "never reduce model quality due to demand, time of day, or server load."</strong> The audit's Appendix C reports that after redaction the hour-by-hour spread in estimated thinking widened from 2.6x to 8.8x, lowest at 5pm and 7pm Pacific. The author reads this as rationing. It is one user's logs, a proxy measure, analysed with Claude, and the author says the data does not cleanly support a simple peak and off-peak story.</li>
+<li><strong>The issue was closed in four days and locked.</strong> 2,072 thumbs up, 583 comments, closed 2026-04-06 by user bcherny as completed, seventeen days before the postmortem.</li>
+<li><strong>Issue 66547 never had a human reply.</strong> A bot flagged it as a duplicate four minutes after filing and closed it four days later. Both bot comments are signed as generated with Claude Code.</li>
+<li><strong>The node-first conclusion does not change.</strong> Urbit adds a real precedent for state as a pure function of an event log. IPLD adds hash-linked data as a format. Neither joins those to a typed trust layer.</li>
+</ol></body></html>

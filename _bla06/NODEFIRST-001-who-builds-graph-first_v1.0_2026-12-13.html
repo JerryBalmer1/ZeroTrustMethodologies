@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Is anyone building graph-node-first from the bottom layer up?</title><meta name="doc-doc_id" content="NODEFIRST-001-who-builds-graph-first"><meta name="doc-title" content="Is anyone building graph-node-first from the bottom layer up?"><meta name="doc-doc_type" content="research answer"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="none"><meta name="doc-status" content="current"><meta name="doc-method_version" content="ZTRM-prompt v1.2 (tags and source rules; not a gated run)"><meta name="doc-question_served" content="Is anyone already building graph-node-first from the bottom layer up, the way the user is?"><meta name="doc-declared_conflicts" content="Written by an AI model. One-sided in neither direction by design, but the search was a single session and several plausible precedents were not searched."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1100px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.6em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}</style></head><body><h1>Is anyone building graph-node-first from the bottom layer up?</h1><p class="ver">NODEFIRST-001-who-builds-graph-first · version 1.0 · 2026-12-13 · supersedes none · source file SHA-256 bb29877e2acd784221f93c5af6e5dfd40cc46e6d4234703dea7fcb76356e9c98</p>
+<p><strong>Answer:</strong> none found. The pieces exist, each at one layer. A 2026 survey names graph-native agent operating systems as an open problem. This is looked and found nothing, not proof of absence.</p>
+<p><strong>What would prove the user wrong:</strong> one system with typed nodes at the base, a hash-chained event log, a child-cannot-exceed-parent rule, and an agent able to query all of it.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Who</th>
+<th>Layer</th>
+<th>Has</th>
+<th>Missing</th>
+<th>Maturity</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Genode</td>
+<td>OS framework</td>
+<td>Parent supplies every child's resources and can deny or reroute its requests, at every level</td>
+<td>A tree; no query interface described</td>
+<td>Shipping</td>
+<td><a href="https://genode.org/documentation/genode-foundations/20.05/architecture/Recursive_system_structure.html">link</a></td>
+</tr>
+<tr>
+<td>Fuchsia components</td>
+<td>OS</td>
+<td>Component tree plus capability routing graph; child depends on parent</td>
+<td>No typed claims or hash-chained log</td>
+<td>Shipping</td>
+<td><a href="https://fuchsia.googlesource.com/fuchsia/+/HEAD/docs/concepts/components/v2/topology.md">link</a></td>
+</tr>
+<tr>
+<td>Barrelfish SKB</td>
+<td>OS research</td>
+<td>The OS queries a knowledge base of its own hardware to decide allocation</td>
+<td>Hardware facts only; logic database</td>
+<td>Dissertation, 2012</td>
+<td><a href="https://barrelfish.org/publications/schuepbach-declarative-os.pdf">link</a></td>
+</tr>
+<tr>
+<td>NixOS</td>
+<td>System build</td>
+<td>Everything built is named by a hash of its dependency graph; rollback</td>
+<td>Mutable state is outside the model</td>
+<td>Shipping</td>
+<td><a href="https://nixos.org/guides/how-nix-works">link</a></td>
+</tr>
+<tr>
+<td>Urbit</td>
+<td>OS</td>
+<td>State is a pure function of the event history; every event a transaction; typed language</td>
+<td>Not a graph; addressability not stated on the page read</td>
+<td>Running network</td>
+<td><a href="https://urbit-qp5qoxu57-urbit.vercel.app/docs/system-overview">link</a></td>
+</tr>
+<tr>
+<td>IPLD</td>
+<td>Data format</td>
+<td>Universally addressable, linkable data structures</td>
+<td>A format, not a system; repository archived 2026-01-08</td>
+<td>Specification</td>
+<td><a href="https://github.com/ipld/specs">link</a></td>
+</tr>
+<tr>
+<td>SEND kernel</td>
+<td>Kernel design</td>
+<td>Persistent objects with identity and an append-only log; one verb</td>
+<td>Author: a demonstration, not a practical system; no capability narrowing</td>
+<td>Preprint, May 2026</td>
+<td><a href="https://arxiv.org/pdf/2605.17401">link</a></td>
+</tr>
+<tr>
+<td>GUAC</td>
+<td>Supply chain</td>
+<td>Attestations and build records in one queryable graph</td>
+<td>One domain</td>
+<td>v0.1, May 2023</td>
+<td><a href="https://security.googleblog.com/2023/05/announcing-launch-of-guac-v01.html">link</a></td>
+</tr>
+<tr>
+<td>AIOS</td>
+<td>Agent runtime</td>
+<td>A kernel for agents: scheduling, context, memory, storage, access control</td>
+<td>No graph at the base</td>
+<td>Academic</td>
+<td><a href="https://arxiv.org/abs/2403.16971">link</a></td>
+</tr>
+<tr>
+<td>GraphOS</td>
+<td>Linux add-on</td>
+<td>Processes, files, devices as nodes; graph filesystem and CLI</td>
+<td>On the Linux kernel; no trust layer; bootable is a goal</td>
+<td>Created 2026-09-05, 1 star</td>
+<td><a href="https://github.com/Smit-Kamatnurkar/GraphOS">link</a></td>
+</tr>
+<tr>
+<td>KG-Kernel</td>
+<td>Ontology</td>
+<td>Self-describing types as nodes; one graph for kernel, ontology, instances</td>
+<td>Meta-model, not an OS; README: just starting</td>
+<td>Created 2026-08-30, 0 stars</td>
+<td><a href="https://github.com/vasilnedev/KG-Kernel">link</a></td>
+</tr>
+<tr>
+<td>Obenauer, Graph OS</td>
+<td>Personal computing</td>
+<td>Every item a node, every reference an edge</td>
+<td>Concept note</td>
+<td>2021</td>
+<td><a href="https://alexanderobenauer.com/labnotes/014/">link</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>The survey</h2>
+<p>Graph Engineering in the Era of LLM Agents, section 6.4 (https://arxiv.org/pdf/2608.21156; two thirds read). Existing: MCP, LangGraph, AIOS. Missing, per the paper: a shared graph-native runtime with scheduling, capability discovery, state storage, event and provenance logging, transactions, permission enforcement, checkpoint, replay and rollback, plus a shared ontology.</p>
+<h2>The warning</h2>
+<p>WinFS (https://learn.microsoft.com/en-us/archive/blogs/jmazner/what-happened-to-winfs, 2004): the team judged that cutting features would not save time because the value came from delivering them together.</p>
+<h2>Not searched</h2>
+<p>Plan 9, Smalltalk and Lisp machine images, IBM single-level store, seL4, osquery, Kubernetes as a precedent.</p>
+<h2>Where the author disagrees</h2>
+<p>The gap is real per the survey. WinFS and the SEND author's caveat show where all-layers-at-once efforts stall. The parent rule (Genode, Fuchsia), hash-named builds (Nix) and state-from-event-log (Urbit) have working precedent. The trust layer joined to them has none found.</p></body></html>
