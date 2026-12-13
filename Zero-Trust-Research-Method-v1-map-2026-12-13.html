@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero-Trust Research Method v1</title>
+<style>
+:root{
+  --bg:#f6f4ef; --panel:#ffffff; --ink:#1c1b19; --muted:#5f5b53; --line:#cfc9bc;
+  --pre:#d7e3f1; --post:#f1e4d3; --chip:#ece8df;
+  --for:#2f6b4f; --against:#9a3b2e; --accent:#274c77;
+  --w1:#cfe6d8; --w2:#e3efd9; --w3:#f3ecd2; --w4:#f1dfd6;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16171a; --panel:#1f2125; --ink:#ece9e2; --muted:#a39e93; --line:#3a3d44;
+    --pre:#1f2d40; --post:#3a2f22; --chip:#2a2d33;
+    --for:#7fc7a2; --against:#e59a8c; --accent:#9dbde6;
+    --w1:#1f3a2c; --w2:#2a3626; --w3:#3a3520; --w4:#3d2a24;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 6px}
+h2{font-size:1.2rem;margin:40px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+p{margin:8px 0}
+.sub{color:var(--muted);font-family:system-ui,sans-serif;font-size:.9rem}
+.note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--against);padding:10px 14px;margin:14px 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.q{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);padding:14px 16px;font-size:1.05rem}
+a{color:var(--accent)}
+.ref{font-family:system-ui,sans-serif;font-size:.78rem;color:var(--muted);white-space:nowrap}
+.graph{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+svg{display:block;width:100%;min-width:700px;height:auto}
+svg text{fill:var(--ink);font-family:system-ui,sans-serif;font-size:13px}
+svg .pre rect{fill:var(--pre);stroke:var(--ink);stroke-width:1.2}
+svg .post rect{fill:var(--post);stroke:var(--ink);stroke-width:1.2}
+svg .edge{stroke:var(--muted);stroke-width:1.5;fill:none}
+svg .dash{stroke-dasharray:5 4}
+svg .wall{stroke:var(--against);stroke-width:2;stroke-dasharray:7 4}
+svg .walltext{fill:var(--against);font-weight:bold;font-size:12px}
+svg .small{fill:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;font-family:system-ui,sans-serif;font-size:.88rem;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--chip)}
+.scroll{overflow-x:auto}
+.w1{background:var(--w1)} .w2{background:var(--w2)} .w3{background:var(--w3)} .w4{background:var(--w4)}
+.struck td{text-decoration:line-through;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:700px){.cols{grid-template-columns:1fr}}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+.col h3{margin:0 0 6px;font-size:1rem}
+.for h3{color:var(--for)} .against h3{color:var(--against)}
+.col ol,.col ul{margin:0;padding-left:20px;font-family:system-ui,sans-serif;font-size:.9rem}
+.col li{margin:5px 0}
+.src li{font-family:system-ui,sans-serif;font-size:.85rem;margin:5px 0;word-break:break-word}
+</style>
+</head>
+<body>
+<main>
+<h1>Zero-Trust Research Method, v1</h1>
+<p class="sub">Built 2026-12-13. The pasteable prompt is in Zero-Trust-Research-Method-v1-prompt-2026-12-13.md; every source and pinpoint is in Zero-Trust-Research-Method-v1-sources-and-whys-2026-12-13.md.</p>
+
+<p class="q">Trust is earned, not asserted. It is the record of claims that could have failed and did not, each one dated and fixed so it cannot be rewritten afterwards. Grade every person, company, agency and AI by that record alone, and treat any claim that cannot fail as decoration.</p>
+
+<div class="note">Zero trust means no claim enters on anyone's word: not the model's, not a source's, not the user's. A claim enters only through a document a third person can open. The author is an AI made by Anthropic and is graded by the same rule.</div>
+
+<h2>1. The eight gates</h2>
+<p class="sub">Gates 1 to 3 are written before any search. The dashed arrow is the no-rescue rule: a changed hypothesis is a new hypothesis and goes back to Gate 3.</p>
+<div class="graph">
+<svg viewBox="0 0 920 300" role="img" aria-label="Flow of eight gates: Question, Rivals, Commit, then a line marking that searching starts, then Collect, Grade, Test, Verdict, Ledger. A dashed arrow runs from Verdict back to Commit.">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+  <path class="edge" marker-end="url(#ah)" d="M210 85 L248 85"/>
+  <path class="edge" marker-end="url(#ah)" d="M440 85 L478 85"/>
+  <path class="edge" marker-end="url(#ah)" d="M670 85 L708 85"/>
+  <path class="edge" marker-end="url(#ah)" d="M805 120 L805 188"/>
+  <path class="edge" marker-end="url(#ah)" d="M710 225 L672 225"/>
+  <path class="edge" marker-end="url(#ah)" d="M480 225 L442 225"/>
+  <path class="edge" marker-end="url(#ah)" d="M250 225 L212 225"/>
+  <path class="edge dash" marker-end="url(#ah)" d="M400 190 L498 122"/>
+  <text class="small" x="300" y="160">changed hypothesis</text>
+  <text class="small" x="300" y="175">goes back to Gate 3</text>
+
+  <line class="wall" x1="690" y1="34" x2="690" y2="136"/>
+  <text class="walltext" x="690" y="24" text-anchor="middle">no searching before this line</text>
+
+  <g class="pre"><rect x="20" y="50" width="190" height="70" rx="6"/><text x="115" y="80" text-anchor="middle" font-weight="bold">1 Question</text><text x="115" y="100" text-anchor="middle">one question, terms defined</text></g>
+  <g class="pre"><rect x="250" y="50" width="190" height="70" rx="6"/><text x="345" y="80" text-anchor="middle" font-weight="bold">2 Rivals</text><text x="345" y="100" text-anchor="middle">yours, ordinary, opposite</text></g>
+  <g class="pre"><rect x="480" y="50" width="190" height="70" rx="6"/><text x="575" y="80" text-anchor="middle" font-weight="bold">3 Commit</text><text x="575" y="100" text-anchor="middle">kill conditions, search plan</text></g>
+  <g class="post"><rect x="710" y="50" width="190" height="70" rx="6"/><text x="805" y="80" text-anchor="middle" font-weight="bold">4 Collect</text><text x="805" y="100" text-anchor="middle">originals first, both sides</text></g>
+  <g class="post"><rect x="710" y="190" width="190" height="70" rx="6"/><text x="805" y="220" text-anchor="middle" font-weight="bold">5 Grade</text><text x="805" y="240" text-anchor="middle">origin and interest</text></g>
+  <g class="post"><rect x="480" y="190" width="190" height="70" rx="6"/><text x="575" y="220" text-anchor="middle" font-weight="bold">6 Test</text><text x="575" y="240" text-anchor="middle">evidence against hypotheses</text></g>
+  <g class="post"><rect x="250" y="190" width="190" height="70" rx="6"/><text x="345" y="220" text-anchor="middle" font-weight="bold">7 Verdict</text><text x="345" y="240" text-anchor="middle">killed, survived, untested</text></g>
+  <g class="post"><rect x="20" y="190" width="190" height="70" rx="6"/><text x="115" y="220" text-anchor="middle" font-weight="bold">8 Ledger</text><text x="115" y="240" text-anchor="middle">dated, tagged, tripwires</text></g>
+</svg>
+</div>
+
+<h2>2. What each gate is built from</h2>
+<div class="scroll">
+<table>
+<tr><th>Gate</th><th>What it does</th><th>Built from</th><th>Source and pinpoint</th></tr>
+<tr><td>1 Question</td><td>One answerable question, terms defined</td><td>Clear-argument standard</td><td>[M3] §D.6.e(6)</td></tr>
+<tr><td>2 Rivals</td><td>At least three hypotheses, including the ordinary one</td><td>Strong inference; analysis of alternatives; multiple working hypotheses</td><td>[M1] p. 347; [M3] §D.6.e(4); [M8] paras 27, 30</td></tr>
+<tr><td>3 Commit</td><td>Kill conditions and search plan fixed before searching</td><td>Prediction versus postdiction; "what could disprove it"; falsifiability</td><td>[M7]; [M1] p. 352; [M9] §§2-4; [M10] Part II-C</td></tr>
+<tr><td>4 Collect</td><td>Original document, opened in full, both sides</td><td>Requirement of the original; all available sources</td><td>[M6]; [M3] §D.6.d; [M8] para 27</td></tr>
+<tr><td>5 Grade</td><td>Origin and interest graded separately</td><td>Statement against interest; opposing party's statement; source quality and bias</td><td>[M4] 804(b)(3); [M5] 801(d)(2); [M3] §D.6.e(1)</td></tr>
+<tr><td>6 Test</td><td>Drop what decides nothing; attack the favourite</td><td>Analysis of competing hypotheses; diagnosticity</td><td>[M2] pp. 100-106</td></tr>
+<tr><td>7 Verdict</td><td>Killed, survived or untested; no rescue</td><td>Report all hypotheses; likelihood apart from confidence; no ad hoc rescue</td><td>[M2] pp. 106-107; [M3] §D.6.e(2); [M9] §§2, 12</td></tr>
+<tr><td>8 Ledger</td><td>Dated record, tripwires, changes explained</td><td>Change or consistency; milestones to watch</td><td>[M3] §D.6.e(7); [M2] p. 107</td></tr>
+<tr><td>Self-audit</td><td>Re-open citations; no invented links; state stake</td><td>Court sanction for fabricated citations; measured unsupported-citation rates; sycophancy</td><td>[M13] pp. 15, 34; [M14]; [M12]; [M15]</td></tr>
+</table>
+</div>
+
+<h2>3. Gate 5: two grades per source</h2>
+<p class="sub">Origin says where the document came from. Interest says whether the statement helps or hurts the party who made it. The words in each cell carry the meaning; the shading only repeats it.</p>
+<div class="scroll">
+<table>
+<tr><th>Origin</th><th>AGAINST own interest</th><th>NEUTRAL</th><th>SELF-serving</th></tr>
+<tr><td><b>P1</b> compelled by law</td><td class="w1">Strongest. A compelled admission. Still seek corroboration.</td><td class="w2">Strong.</td><td class="w3">A claim. Needs an independent source.</td></tr>
+<tr><td><b>P2</b> body's own record</td><td class="w1">Strong.</td><td class="w2">Usable.</td><td class="w3">A claim. Needs an independent source.</td></tr>
+<tr><td><b>P3</b> independent, from originals</td><td class="w2">Strong.</td><td class="w2">Strong.</td><td class="w3">Check the body's own stake.</td></tr>
+<tr><td><b>P4</b> press, commentary</td><td class="w4">Locator only.</td><td class="w4">Locator only.</td><td class="w4">Locator only.</td></tr>
+<tr><td><b>P5</b> unverified</td><td class="w4">Lead only. Label it.</td><td class="w4">Lead only. Label it.</td><td class="w4">Lead only. Label it.</td></tr>
+</table>
+</div>
+<p class="sub">Why AGAINST ranks high: a person rarely says something damaging to themselves unless they believe it. <span class="ref">[M4]</span> Why it is not final: an opposing party's statement is admitted with no guarantee that it is trustworthy. <span class="ref">[M5]</span></p>
+
+<h2>4. Gate 6: the test table</h2>
+<p class="sub">Illustration of the layout only. These rows are placeholders, not findings.</p>
+<div class="scroll">
+<table>
+<tr><th>Evidence</th><th>H1 your case</th><th>H2 ordinary</th><th>H3 opposite</th><th>Decides anything?</th></tr>
+<tr class="struck"><td>Item that fits all three</td><td>consistent</td><td>consistent</td><td>consistent</td><td>No. Struck.</td></tr>
+<tr><td>Item only H1 predicts</td><td>consistent</td><td>inconsistent</td><td>inconsistent</td><td>Yes</td></tr>
+<tr><td>Item H1 forbids</td><td>inconsistent</td><td>consistent</td><td>neutral</td><td>Yes</td></tr>
+<tr><th>Count of inconsistent</th><th>1</th><th>1</th><th>1</th><th>Fewest wins, not most support</th></tr>
+</table>
+</div>
+<p class="sub">Evidence is useful only when it shifts which hypothesis is more likely; the likeliest hypothesis is the one with the fewest inconsistencies. <span class="ref">[M2] pp. 102, 104</span></p>
+
+<h2>5. The method graded by its own rule</h2>
+<div class="cols">
+<div class="col for"><h3>For</h3><ul>
+<li>Alternatives, sourcing, stated uncertainty and explained changes are required by the US intelligence directive. <span class="ref">[M3]</span></li>
+<li>Against-interest statements and originals are long-standing federal evidence rules. <span class="ref">[M4] [M6]</span></li>
+<li>Committing before looking separates testing an idea from fitting one. <span class="ref">[M7]</span></li>
+<li>A federal court sanctioned lawyers over six AI-invented cases, so re-opening citations is not optional. <span class="ref">[M13]</span></li>
+</ul></div>
+<div class="col against"><h3>Against</h3><ul>
+<li>In a randomised test with 50 analysts, the competing-hypotheses technique did not improve accuracy. <span class="ref">[M11]</span></li>
+<li>Pre-registration's benefit is mostly correlational so far. <span class="ref">[M7]</span></li>
+<li>A failed prediction does not say which assumption failed. <span class="ref">[M9] §12</span></li>
+<li>Models that cite sources still left about 30% of statements unsupported in one medical study. A prompt cannot force compliance. <span class="ref">[M14]</span></li>
+<li>Adopted by institutions is not the same as proven to find truth. No test of this combined method exists.</li>
+</ul></div>
+</div>
+<p class="sub">Tripwires: rewrite the method if an audit of 20 citations finds more than 2 that fail, if three runs in a row leave H1 standing with no reachable kill condition, or if a Gate 3 commitment is edited after the search starts.</p>
+
+<h2>6. Baseline question, through Gate 3 (not yet run)</h2>
+<p class="q">Are the major AI companies new, or new labels on older networks of people, money and government programs, and what do their own forced disclosures admit about that?</p>
+<div class="scroll">
+<table>
+<tr><th>Hypothesis</th><th>Says</th><th>Killed by</th></tr>
+<tr><td>H1 new labels</td><td>Older networks hold written control: board seats, vetoes, contract terms, conditional funding</td><td>Governing documents and funding terms show no outside control, and no government contract predates or shapes the founding</td></tr>
+<tr><td>H2 ordinary continuity</td><td>The same people and money recur, as in any industry, without written outside control</td><td>A filed document shows an outside party directing or vetoing a company decision</td></tr>
+<tr><td>H3 new</td><td>No meaningful continuity before founding</td><td>Filings show founders, funders or contracts carried over from earlier entities</td></tr>
+</table>
+</div>
+<p class="sub">Documents to pull first (from recall, unsourced until opened): SEC Form D and registration filings; Delaware charters; court exhibits and sworn declarations; bankruptcy schedules listing AI holdings; FTC staff reports on AI partnerships; contract awards and justifications; Form 990 returns of nonprofit funders; UK Companies House filings.</p>
+
+<h2>7. Sources</h2>
+<p class="sub">Origin grade, then interest grade. Full dates, status and what was opened are in the sources-and-whys file.</p>
+<ul class="src">
+<li>M1. Platt, "Strong Inference", Science, 1964. <a href="https://people.csail.mit.edu/ythomas/InterestingArticles/Strong_Inference.pdf">csail.mit.edu</a>. P3, neutral.</li>
+<li>M2. Heuer, Psychology of Intelligence Analysis, CIA, 1999, ch. 8. <a href="https://www.cia.gov/resources/csi/static/Pyschology-of-Intelligence-Analysis.pdf">cia.gov</a>. P2, self.</li>
+<li>M3. Intelligence Community Directive 203, 2015, amended 2022. <a href="https://archive.dni.gov/files/documents/ICD/ICD-203.pdf">archive.dni.gov</a>. P1. Current status not confirmed.</li>
+<li>M4. Federal Rule of Evidence 804(b)(3). <a href="https://www.law.cornell.edu/rules/fre/rule_804">law.cornell.edu</a>. P1.</li>
+<li>M5. Federal Rule of Evidence 801(d)(2). <a href="https://law.cornell.edu/rules/fre/rule_801">law.cornell.edu</a>. P1.</li>
+<li>M6. Federal Rule of Evidence 1002. <a href="https://law.cornell.edu/rules/fre/rule_1002">law.cornell.edu</a>. P1.</li>
+<li>M7. Nosek and others, "The preregistration revolution", PNAS, 2018. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500">pmc.ncbi.nlm.nih.gov</a>. P3.</li>
+<li>M8. Berkeley Protocol on Digital Open Source Investigations, OHCHR, 2020. <a href="https://unipd-centrodirittiumani.it/public/docs/OHCHR_BerkeleyProtocol.pdf">PDF</a>. P3. Excerpt only.</li>
+<li>M9. Thornton, "Karl Popper", Stanford Encyclopedia of Philosophy, revised 2026. <a href="https://plato.stanford.edu/ENTRIES/popper/">plato.stanford.edu</a>. P3.</li>
+<li>M10. Daubert v. Merrell Dow, 509 U.S. 579 (1993). <a href="https://www.law.cornell.edu/supremecourt/text/509/579">law.cornell.edu</a>. P1.</li>
+<li>M11. "Boosting intelligence analysts' judgment accuracy", Judgment and Decision Making, 2018. <a href="https://www.cambridge.org/core/product/1530E9DAE8F42B2E8FC2B5FE374DB50F/core-reader">cambridge.org</a>. P3.</li>
+<li>M12. Sharma and others, "Towards Understanding Sycophancy in Language Models", 2023. <a href="https://arxiv.org/abs/2310.13548v2">arxiv.org</a>. P3, against. Abstract only.</li>
+<li>M13. Mata v. Avianca, S.D.N.Y., sanctions opinion, 22 June 2023. <a href="https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54">law.justia.com</a>. P1.</li>
+<li>M14. Wu and others, Nature Communications, 2025. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12003634/">pmc.ncbi.nlm.nih.gov</a>. P3.</li>
+<li>M15. Dhuliawala and others, "Chain-of-Verification", 2023 preprint. <a href="https://arxiv.org/abs/2309.11495">arxiv.org</a>. P3, self. Abstract only.</li>
+<li>M16. Army FM 2-22.3, Appendix B, 2006. <a href="https://www.marines.mil/Portals/1/Publications/FM%202-22.3%20%20Human%20Intelligence%20Collector%20Operations_1.pdf">marines.mil</a>. P1. Appendix not opened; not relied on.</li>
+</ul>
+</main>
+</body>
+</html>
