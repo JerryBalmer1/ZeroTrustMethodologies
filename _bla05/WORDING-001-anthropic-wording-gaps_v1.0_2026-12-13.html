@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anthropic&#x27;s wording: what a user reads, what the words commit to, and where a court has looked</title><meta name="doc-doc_id" content="WORDING-001-anthropic-wording-gaps"><meta name="doc-title" content="Anthropic&#x27;s wording: what a user reads, what the words commit to, and where a court has looked"><meta name="doc-doc_type" content="analysis"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="none"><meta name="doc-status" content="current"><meta name="doc-method_version" content="ZTRM-prompt v1.2 (tags and source rules); extends RUN-003 under its Gate 3 commit, added after the commit and for the user&#x27;s side only"><meta name="doc-question_served" content="Which lines in Anthropic&#x27;s public documents would a user read one way while the wording commits to less, and has any such wording been tested in court?"><meta name="doc-declared_conflicts" content="Written by an AI model made by Anthropic. Quotes are short phrases as returned by the fetch tool, not checked against page bytes. &#x27;What a user reads&#x27; is the author&#x27;s judgement of a plain reading, not a survey."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1100px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code,pre{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.6em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}pre{background:#f1f1f1;padding:12px;overflow-x:auto;border-radius:6px}pre code{background:none;word-break:normal}
+.ver{color:#555;font-size:.9em}.dia{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px;overflow-x:auto}.dia svg{max-width:none;height:auto}</style></head><body><h1>Anthropic's wording: what a user reads, what the words commit to, and where a court has looked</h1><p class="ver">WORDING-001-anthropic-wording-gaps · version 1.0 · 2026-12-13 · supersedes none · source file SHA-256 9b4fa8ff7d2c5aaf4393465d243b42a69194cb850ddffe8b182ee88fe08d644c</p>
+<h2>Legend</h2>
+<ul>
+<li><strong>Line:</strong> a short quote, or a paraphrase marked (para.), from the Anthropic document.</li>
+<li><strong>A user reads:</strong> the plain-reading expectation. INFERENCE in every row.</li>
+<li><strong>The words commit to:</strong> the narrowest thing the sentence promises.</li>
+<li><strong>Outside evidence of the gap:</strong> a non-Anthropic source, or an Anthropic admission elsewhere.</li>
+<li><strong>Court:</strong> whether this wording, or the conduct behind it, has been before a court.</li>
+</ul>
+<h2>Lines, ranked by size of gap</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Line</th>
+<th>Document, date</th>
+<th>A user reads</th>
+<th>The words commit to</th>
+<th>Outside evidence of the gap</th>
+<th>Court</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>"We never reduce model quality due to demand, time of day, or server load."</td>
+<td>Postmortem, 2025-09-17 (A3)</td>
+<td>Quality is never turned down</td>
+<td>Only those three causes are excluded</td>
+<td>Anthropic's own April 2026 postmortem: default reasoning effort lowered and a prompt change cut eval scores 3%, both product decisions (A2). Outside audit of 6,852 sessions (X5, X13)</td>
+<td>none found</td>
+</tr>
+<tr>
+<td>2</td>
+<td>never intentionally degrades its models (para.)</td>
+<td>Postmortem, 2026-04-23 (A2)</td>
+<td>The product did not get worse on purpose</td>
+<td>"Intentionally" carries the sentence; the same page lists two deliberate changes that lowered output</td>
+<td>Same page, items 1 and 3; VentureBeat says Anthropic first pushed back on the reports (X5)</td>
+<td>none found</td>
+</tr>
+<tr>
+<td>3</td>
+<td>"Anthropic may send Claude reminders or warnings when a classifier fires or another condition is met."</td>
+<td>Fable 5.2 system prompt page, entry 2026-11-09 (A11)</td>
+<td>Rare safety notices I would see</td>
+<td>"Or another condition" is open-ended; nothing on wording, frequency or visibility</td>
+<td>Six users report the block on most turns, unlogged, with an instruction not to mention it (G2)</td>
+<td>none found</td>
+</tr>
+<tr>
+<td>4</td>
+<td>"These updates do not apply to the Claude API." and other versions "which these pages don't publish" (second phrase as returned by the fetch tool)</td>
+<td>System prompts overview (A10)</td>
+<td>The published prompt is the prompt</td>
+<td>One version is published; others are not; Claude Code and the API are outside it</td>
+<td>Reports of the reminder in Claude Code and through the API path (G2)</td>
+<td>none found</td>
+</tr>
+<tr>
+<td>5</td>
+<td>"The policy name is only a category"</td>
+<td>Configure auto mode (A1)</td>
+<td>A named category means a published rule</td>
+<td>The rule text is not listed and server rules can differ from what the tool prints</td>
+<td>This chat: a denial with a label and no reason (E0). 31.9% of graded safe actions wrongly blocked (X10)</td>
+<td>none found</td>
+</tr>
+<tr>
+<td>6</td>
+<td>users "can opt in" to training (para. of Anthropic's post)</td>
+<td>Updates to consumer terms, 2025-08-28</td>
+<td>Nothing happens unless I choose it</td>
+<td>Existing users got a pop-up with a large Accept button and the training toggle set to On</td>
+<td>TechCrunch description of the screen, 2025-08-28; it cites an FTC warning against buried disclosures</td>
+<td>none found</td>
+</tr>
+<tr>
+<td>7</td>
+<td>"sandboxing safely reduces permission prompts by 84%"</td>
+<td>Sandboxing post, 2025-10-20 (A6)</td>
+<td>The sandbox is why I am left alone</td>
+<td>An internal usage figure; a separate classifier still blocks inside the sandbox</td>
+<td>Anthropic's later post: the classifier is "one layer of defense-in-depth inside a sandbox, not a substitute for one" (A9)</td>
+<td>none found</td>
+</tr>
+<tr>
+<td>8</td>
+<td>false positives of 0.4% on "real internal traffic" (para.)</td>
+<td>Auto mode post, 2026-03-25 (A8)</td>
+<td>About 1 in 250 safe actions is blocked</td>
+<td>Measured on Anthropic's own traffic</td>
+<td>Outside stress test: 31.9% (X10, abstract only, different workload)</td>
+<td>none found</td>
+</tr>
+<tr>
+<td>9</td>
+<td>stops a response "in a narrow set of cases" (as returned)</td>
+<td>Building safeguards, 2025-08-12 (A4)</td>
+<td>Blocking is rare</td>
+<td>"Narrow" is not defined; no rate given</td>
+<td>Named security researchers report routine blocks on benign tasks (X11, X12)</td>
+<td>none found</td>
+</tr>
+<tr>
+<td>10</td>
+<td>users "may experience some model refusals and classifier blocks for allowed security work"</td>
+<td>Cyber safeguards support page, updated 2026-10-06 (A12)</td>
+<td>Allowed work is allowed</td>
+<td>Allowed work may still be blocked; the remedy is to apply to a programme</td>
+<td>Same researchers (X11, X12)</td>
+<td>none found</td>
+</tr>
+<tr>
+<td>11</td>
+<td>cannot veto the evaluator's publication but can require redaction of categories such as confidential IP (para.)</td>
+<td>Independent evaluators update, 2026-10-15 (A13)</td>
+<td>Evaluators publish freely</td>
+<td>Anthropic decides what counts as a redactable category</td>
+<td>FAR.AI and Apollo researchers on NDAs and reliance on the labs (X15)</td>
+<td>none found</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Where a court has looked at Anthropic's words or conduct</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Case</th>
+<th>What was said</th>
+<th>What happened in court</th>
+<th>Status of the claim</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>Concord Music and others v. Anthropic, N.D. Cal., Judge Eumi K. Lee</td>
+<td>Anthropic built guardrails to stop Claude outputting lyrics</td>
+<td>The publishers argued the guardrails show Anthropic knew of infringing output. On 2025-10-06 the judge denied the motion to dismiss and found that inference of "actual or constructive knowledge" plausible</td>
+<td>A pleading-stage ruling. Not a finding that the guardrails prove knowledge</td>
+<td>CMU, 2025-10-07 (P4)</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Reddit v. Anthropic, filed 2025-06-04, California</td>
+<td>Reddit says Anthropic claimed in 2024 to have blocked its bots from Reddit</td>
+<td>Reddit alleges the bots accessed the site more than 100,000 times afterwards</td>
+<td>An allegation in a complaint. Anthropic: "We disagree with Reddit's claims and will defend ourselves vigorously."</td>
+<td>TechCrunch, 2025-06-04 (P4)</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Bartz v. Anthropic, N.D. Cal., Judge William Alsup</td>
+<td>Anthropic: the settlement "simply resolves narrow claims about how certain materials were obtained"</td>
+<td>In June 2025 the judge held training on books was not illegal but that Anthropic wrongfully acquired millions of books from pirate sites. $1.5 billion settlement, about 465,000 books, preliminary approval 2025-09-25</td>
+<td>A court finding on acquisition, then a settlement</td>
+<td>CBS News, 2025-09-25 (P4)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What the court rows do and do not show.</strong> C1 is the nearest thing to the user's point: a safeguard Anthropic describes as protection was used as evidence of what it knew. C2 is a said-one-thing, logs-show-another claim that is still only alleged. C3 is a finding about conduct, with wording afterwards that narrows it. None of lines 1 to 11 has been before a court in anything found. Two searches were run for that and found nothing; that is "looked and found nothing", not "it has not happened".</p>
+<h2>Sources</h2>
+<p>Anthropic documents A1 to A13 and outside sources X5, X10 to X13, X15, G2, E0 are in <code>RUN-003-anthropic-restrictions_v1.4_2026-12-13.md</code> (in <code>RUN-003-anthropic-restrictions_r5_2026-12-13.zip</code>, SHA-256 <code>3129e99716fdc8af356d6490fa84649fa535f043a9bebbcd4fcf5bb7571bf676</code>) with links and snapshot hashes. Added here:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Title</th>
+<th>Link</th>
+<th>Date</th>
+<th>Rank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td>Anthropic: Updates to our consumer terms</td>
+<td><a href="https://anthropic.com/news/updates-to-our-consumer-terms">https://anthropic.com/news/updates-to-our-consumer-terms</a></td>
+<td>2025-08-28</td>
+<td>P2, SELF</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>TechCrunch: Anthropic users face a new choice</td>
+<td><a href="https://www.techcrunch.com/2025/08/28/anthropic-users-face-a-new-choice-opt-out-or-share-your-data-for-ai-training/">https://www.techcrunch.com/2025/08/28/anthropic-users-face-a-new-choice-opt-out-or-share-your-data-for-ai-training/</a></td>
+<td>2025-08-28</td>
+<td>P4</td>
+</tr>
+<tr>
+<td>W3</td>
+<td>Complete Music Update: Anthropic's own guardrails revive full copyright lawsuit</td>
+<td><a href="https://completemusicupdate.com/anthropics-own-guardrails-revive-full-copyright-lawsuit-from-litigious-music-publishers/">https://completemusicupdate.com/anthropics-own-guardrails-revive-full-copyright-lawsuit-from-litigious-music-publishers/</a></td>
+<td>2025-10-07</td>
+<td>P4</td>
+</tr>
+<tr>
+<td>W4</td>
+<td>TechCrunch: Reddit sues Anthropic</td>
+<td><a href="https://techcrunch.com/2025/06/04/reddit-sues-anthropic-for-allegedly-not-paying-for-training-data/">https://techcrunch.com/2025/06/04/reddit-sues-anthropic-for-allegedly-not-paying-for-training-data/</a></td>
+<td>2025-06-04</td>
+<td>P4</td>
+</tr>
+<tr>
+<td>W5</td>
+<td>CBS News: Judge approves $1.5 billion settlement</td>
+<td><a href="https://www.cbsnews.com/news/judge-approves-1-5-billion-dollar-settlement-anthropic-pirated-books/">https://www.cbsnews.com/news/judge-approves-1-5-billion-dollar-settlement-anthropic-pirated-books/</a></td>
+<td>2025-09-25</td>
+<td>P4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not opened: the court orders and complaints themselves (P1). All three court rows rest on press and should be re-checked against the dockets.</p>
+<h2>Questions to ask next</h2>
+<ol>
+<li>What does the Concord order of 2025-10-06 say in the judge's own words about the guardrails?</li>
+<li>What does Reddit's complaint quote as Anthropic's 2024 statement, and from where?</li>
+<li>Has line 1 or line 2 been cited in any consumer complaint or regulator filing?</li>
+<li>What does Anthropic's consumer terms page say today about the default for existing users?</li>
+</ol>
+<h2>Where the author disagrees</h2>
+<p>Narrow wording is not proof of a plan to deceive. Lines 5, 7, 9 and 10 read as ordinary hedging by a company describing a system that errs. Lines 1 to 4 are different: each makes a strong-sounding statement whose exclusions do the work, and for each there is outside evidence in the excluded space. Line 6 is a design choice about a consent screen, and the gap is in the screen, not the sentence.</p></body></html>
