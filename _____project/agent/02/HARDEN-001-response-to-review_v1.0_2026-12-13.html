@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Response to the eight-point review: what is accepted, what was built and run, what is still only specified</title><meta name="doc-doc_id" content="HARDEN-001-response-to-review"><meta name="doc-title" content="Response to the eight-point review: what is accepted, what was built and run, what is still only specified"><meta name="doc-doc_type" content="review response"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="none"><meta name="doc-status" content="draft for the owner and the reviewer"><meta name="doc-method_version" content="ZTRM-prompt v1.2 (tags and source rules)"><meta name="doc-question_served" content="For each finding: is it right, what closes it, what test proves the close, and has that test been run?"><meta name="doc-declared_conflicts" content="Written by an AI model made by Anthropic, the same class of model the review says cannot be trusted to grade itself. Code results are from PowerShell 7.4.6 and Python 3.13 on Linux in a cloud workspace; nothing was run on the owner&#x27;s machine or in Podman."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1150px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code,pre{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.8em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}pre{background:#f1f1f1;padding:12px;overflow-x:auto;border-radius:6px;white-space:pre-wrap}pre code{background:none;word-break:normal}
+.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}.dia{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px;overflow-x:auto;margin:8px 0}</style></head><body><h1>Response to the eight-point review: what is accepted, what was built and run, what is still only specified</h1><p class="ver">HARDEN-001-response-to-review · version 1.0 · 2026-12-13 · supersedes none · source file SHA-256 2db5a05287bd795babdbf47c4e5dee87b96e3780f272a17c9f221ac054804d88</p>
+<h2>Summary</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Finding</th>
+<th>Verdict</th>
+<th>Closed by</th>
+<th>Evidence status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Bootstrap and circular trust</td>
+<td>Right</td>
+<td>Intent read from a signed tag; a hook blocks any prompt without it; second grader specified</td>
+<td>Hook: 7 of 7 checks run. Signed-tag path and second grader: specified, not run</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The agent writes the tests that judge it</td>
+<td>Right</td>
+<td>Tests frozen under a signed tag before any implementation; property and mutant per test; a different actor writes tests</td>
+<td>Mutants: 8 of 8 killed for the canonical form. Freeze and separation: specified</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Canonicalization and hashing underspecified</td>
+<td>Mostly right; one point wrong</td>
+<td>Exact rule (CANON-001), 32 vectors, two implementations agreeing, fail-closed head check</td>
+<td>Run: 24 of 24</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Isolation not enforceable</td>
+<td>Right</td>
+<td>Unit template; refusal unless six conditions hold; inside-the-container checks</td>
+<td>Refusal logic: 10 of 10 run. Inside checks: written, not run (no Podman here)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Single point of failure, key management</td>
+<td>Right</td>
+<td>Recovery key registered at genesis; acceptance script; no <code>git add -A</code></td>
+<td>Specified, not run</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Provider policy and recording incentives</td>
+<td>Right to demand it</td>
+<td>Wire capture removed from version 1; hooks only; reasoning never requested</td>
+<td>Decision, no code</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Process weight over substrate</td>
+<td>Right</td>
+<td>Minimal substrate named: 1 module, 167 lines, 31 checks; race test</td>
+<td>Run</td>
+</tr>
+<tr>
+<td>8</td>
+<td>No threat model</td>
+<td>Right</td>
+<td>THREAT-001, one page</td>
+<td>Written</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Finding 1: bootstrap and circular trust</h2>
+<p><strong>What the review got right.</strong> The hash check compared the working copy to a number an agent could also change. And nothing tied the intent to the prompt the agent actually received.</p>
+<p><strong>The mechanism now.</strong>
+1. The owner commits <code>templates/INTENT.txt</code> and signs a tag, <code>intent-v1</code>. SOURCED H8: <code>git verify-tag</code> validates the signature made by <code>git tag</code>.
+2. The baseline is always read from the tag object (<code>git show intent-v1:templates/INTENT.txt</code>), never from the working tree. Editing the working copy cannot move it.
+3. A <code>UserPromptSubmit</code> hook (<code>templates/hook-intent-binding.ps1</code>) reads the prompt from the hook input and exits 2 unless the prompt contains the baseline text unchanged. SOURCED H10: UserPromptSubmit receives <code>prompt</code> and exit code 2 blocks the prompt.
+4. Every decision by the hook is logged with the intent hash and the prompt hash.
+5. The agent cannot edit the hook: <code>.claude/**</code> is under a deny rule. SOURCED H11: deny is evaluated first and an allow rule cannot carve an exception out of it.</p>
+<p><strong>Failing test that catches a mismatch.</strong> <code>tests/IntentBinding.selftest.ps1</code>, check I2: one changed character blocks the prompt. I4: one removed line blocks it. I6: an empty baseline blocks everything. Run here: 7 of 7.</p>
+<p><strong>What this cannot bind, stated plainly.</strong>
+- What Claude Code itself adds on the client. SOURCED H17: a user found reminder text compiled into the client that tells the model never to mention it.
+- What is added after the request leaves the machine. SOURCED H18.
+- Subagent prompts: SubagentStart is a hook event (H10) but its input fields were not in the part of the page read. Until confirmed, subagents are not used in version 1.
+- The <code>InstructionsLoaded</code> hook can log which instruction files were loaded but cannot block (H10).</p>
+<p>So the binding proves what the owner sent. It does not prove what the model received. That gap is in THREAT-001 as out of scope for version 1, not hidden.</p>
+<p><strong>Second grader, specified.</strong> A different vendor's model or a person; a fresh context; given only the frozen tests, the signed intent, the gate bundle and the diff. Never the builder's transcript. It writes <code>gate/phase-N-review.md</code>. SOURCED H19 section 3.1: the conflict of interest is structural, so the separation has to be too. This review is the first instance of that role.</p>
+<h2>Finding 2: the agent writes the tests that judge it</h2>
+<p><strong>Accepted.</strong> "Fail first against a stub the agent designed" proves little.</p>
+<p><strong>Changes.</strong>
+1. <strong>Separation.</strong> Tests are written in a session that has no implementation lane, from the catalogue and the spec only. Where possible a different model writes them.
+2. <strong>Freeze.</strong> The owner signs <code>test-freeze-N</code> over <code>tests/</code> and the catalogue before any implementation lane starts. The gate diffs tests against that tag; any change needs a new signed freeze.
+3. <strong>First fail without the implementation.</strong> First-fail evidence is produced at the freeze commit, where the functions do not exist. Evidence is the run at that commit hash.
+4. <strong>Property and mutant per test.</strong> Each test names the invariant it protects and a wrong implementation that looks right and must fail it. SOURCED H5 section 2: a mutant is an artificial defect; a mutant is killed when a test tells it from the original; the mutation score is the ratio killed.
+5. <strong>Retry gaming.</strong> The limit is three failures per test id across all lanes and sessions, counted from <code>gate/test-history.jsonl</code>, not per attempt as the agent describes it.</p>
+<p><strong>Shown here for the substrate.</strong> Eight mutants of the canonical form, each killed:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Mutant</th>
+<th>Looks right because</th>
+<th>Killed by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1 does not sort keys</td>
+<td>passes simple cases</td>
+<td>nested objects sorted at every level (14 vectors)</td>
+</tr>
+<tr>
+<td>M2 escapes non-ASCII</td>
+<td>passes simple cases</td>
+<td>non-ASCII value in NFC, kept as UTF-8 (2 vectors)</td>
+</tr>
+<tr>
+<td>M3 keeps the hash field</td>
+<td>passes simple cases</td>
+<td>hash field ignored when present (2 vectors)</td>
+</tr>
+<tr>
+<td>M4 lenient parser (floats, null, duplicates)</td>
+<td>passes simple cases</td>
+<td>accepts: float (12 vectors)</td>
+</tr>
+<tr>
+<td>M5 normalizes NFD instead of rejecting</td>
+<td>passes simple cases</td>
+<td>accepts: string in NFD (1 vectors)</td>
+</tr>
+<tr>
+<td>M6 default separators</td>
+<td>passes simple cases</td>
+<td>nested objects sorted at every level (17 vectors)</td>
+</tr>
+<tr>
+<td>M7 sorts arrays too</td>
+<td>passes simple cases</td>
+<td>arrays keep their order (7 vectors)</td>
+</tr>
+<tr>
+<td>M8 case-insensitive key sort</td>
+<td>passes simple cases</td>
+<td>upper before lower in key order (7 vectors)</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the chain and the enforcement check, the mutated inputs are the mutants: an edited, deleted, reordered, truncated or forged chain; a unit with the network opened or a socket mounted; a rule changed after signing. Each is a named check in <code>tests/Substrate.selftest.ps1</code>.</p>
+<p><strong>An example of the failure the review describes, from this session.</strong> On the first run 15 of 24 checks failed, and two "passed" for the wrong reason: the vector file had failed to load, so "all vectors match" was true of one empty item. The checks now assert the vector counts. The failing output is kept at <code>tests/_first-fail/selftest-run1_2026-12-13.txt</code>.</p>
+<p><strong>Not done.</strong> Property and mutant columns for the other tests in the catalogue. They are deferred with the features they test (finding 7).</p>
+<h2>Finding 3: canonicalization and hashing</h2>
+<p><strong>Right:</strong> Unicode normalization, timestamp form, nested ordering and the head check were not pinned down.
+<strong>Wrong on one point:</strong> the contract did specify a prev-hash chain (<code>event.prev</code>, and a rule that verification recomputes every link). What it lacked was a head check that fails closed, which is what catches truncation.</p>
+<p><strong>Now.</strong> CANON-001 gives the exact rule. <code>vectors/canon-vectors.json</code> has 17 valid and 15 invalid cases. <code>ref_canon.py</code> and <code>Ztr.Substrate.psm1</code> agree on every byte and hash.</p>
+<p><strong>Chain-head rule.</strong> <code>Test-ZtrChain</code> returns valid only if every hash and link recomputes, the count is at least the expected count, and the head equals an expected head supplied by the caller from a signed checkpoint. No expected head means not valid. Check H7 shows why: a chain with its tail cut off verifies perfectly against its own new head.</p>
+<p><strong>Absence is not evidence.</strong> Accepted as a rule: a missing hook line means "not observed". No claim may cite absence as support. The claims layer rejects an evidence node whose content is the lack of a record. SOURCED H20: the LEDGER authors say hooks may not intercept every tool pathway.</p>
+<p><strong>A single file with a lease is not tamper-proof against its own writer.</strong> Accepted. It is tamper-evident against anyone who does not also hold the signing key, because the head is signed and pushed. A Merkle log with consistency proofs (SOURCED H2) is the upgrade and is deferred.</p>
+<h2>Finding 4: isolation</h2>
+<p><strong>The unit.</strong> <code>templates/ztr-worker.container</code>. Keys and what each maps to are SOURCED H4: Network, ReadOnly, ReadOnlyTmpfs, DropCapability (<code>all</code> is accepted), NoNewPrivileges, PidsLimit, User. SOURCED H3: <code>--network none</code> configures no interfaces; no-new-privileges stops privilege gain through setuid or file capabilities; without an override Podman applies its default seccomp profile.</p>
+<p><strong>Sockets and leftover volumes.</strong> The unit has no Volume, Mount, AddCapability or PodmanArgs line, and <code>Test-ZtrStartAuthorized</code> refuses any unit text that differs from what the decision derives. Check E6 adds a Podman socket volume and is refused. E5 opens the network and is refused.</p>
+<p><strong>Fail-closed start.</strong> A unit starts only if all six hold: the chain verifies to the signed head; the decision is in it; its action starts something; its rule and version are in the signed rules manifest; the rule file on disk hashes to the manifest value; the unit text equals the derived text. Any error is a refusal. Checks E1 to E10, run: 10 of 10.</p>
+<p><strong>Inside the container.</strong> <code>tests/Inside.container-checks.sh</code>: no interface but loopback, outbound TCP refused, root read-only, no engine socket, no unexpected mounts, not uid 0, no effective capabilities, no_new_privs set, seccomp filtering. <strong>Not run</strong>: there is no Podman in this workspace. Its first fail is to run it in a plain <code>podman run</code> container, where it must report failures.</p>
+<p><strong>"Approve install by name" is a human process.</strong> Accepted. Mitigation: installs happen only in phase 0 from a list the owner writes; after phase 0 the answer to any install request is no, recorded as an incident. There is no approval path during the unattended run.</p>
+<h2>Finding 5: keys and the owner as single point</h2>
+<ul>
+<li><strong>Recovery key.</strong> A second key, generated offline, is registered in the first chain event together with the primary. A rotation event is valid if signed by the recovery key. SOURCED H6 section 2.1: backup is a copy kept to allow recovery; split knowledge means no share alone reveals the key. The sections on whether a signature key should be backed up were not readable, so the choice here is a separate recovery key and no copy of the primary. INFERENCE.</li>
+<li><strong>Hardware key.</strong> Recommended, not enforced in version 1.</li>
+<li><strong>Acceptance check.</strong> <code>templates/_Manual_AcceptGate.ps1</code>: verify the signed baselines; diff tests against the freeze; confirm protected paths unchanged; recompute the gate yourself; verify the chain to the last signed head; list what is staged by path; list everything else; list open blocks. Sign only if the three "must print nothing" steps print nothing.</li>
+<li><strong><code>git add -A</code> removed.</strong> The agent stages by lane path. The owner commits what is staged after step 6 and reviews step 7.</li>
+<li><strong>Owner's machine compromised after phase 0.</strong> Out of scope for prevention. Detection only: every signed head is pushed, so history before the compromise cannot be rewritten without the remote showing it.</li>
+</ul>
+<h2>Finding 6: recording and incentives</h2>
+<p><strong>The demand is met by removal.</strong> Anthropic's gateway page lists audit logging of every model request as a purpose (H12), which is a document that permits it, for gateways an organization runs. I can show no test proving such a recording cannot be used as a probe. So for version 1:</p>
+<ul>
+<li>Wire capture is out of scope and comes off the version 1 layer map.</li>
+<li>The system records only what the client's own documented hooks hand to it (H10).</li>
+<li>It never asks for reasoning. SOURCED H14: Anthropic summarizes reasoning and blocks attempts to extract it. SOURCED H13: intentionally bypassing guardrails is restricted.</li>
+</ul>
+<p><strong>On my incentive.</strong> The review says the document set is consistent with a model that wants to look compliant while leaving enforcement vague. I cannot rule that out from the inside, and my saying otherwise is worth nothing by the owner's own standard. What can be said: the set was also consistent with being written fast, and the remedy is the same either way. The enforcement points now have code and failing-capable tests the reviewer can run without me.</p>
+<h2>Finding 7: process weight</h2>
+<p><strong>Minimal substrate, named.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Lines</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ztr.Substrate.psm1</code></td>
+<td>167</td>
+<td>canonical form, hash, append with exclusive lock, fail-closed verify, one start authorization, unit text</td>
+</tr>
+<tr>
+<td><code>tests/Substrate.selftest.ps1</code></td>
+<td>61</td>
+<td>24 checks, no test framework needed</td>
+</tr>
+<tr>
+<td><code>templates/hook-intent-binding.ps1</code></td>
+<td>26</td>
+<td>the intent gate</td>
+</tr>
+<tr>
+<td><code>tests/IntentBinding.selftest.ps1</code></td>
+<td>17</td>
+<td>7 checks</td>
+</tr>
+<tr>
+<td><code>vectors/canon-vectors.json</code>, <code>ref_canon.py</code></td>
+<td></td>
+<td>cross-language reference</td>
+</tr>
+</tbody>
+</table></div>
+<p>That is version 1's core. Everything else in the kickoff set is deferred until these run on the owner's machine: claims layer, rules as data, reviewer, rollback, bundle, Terraform, reader, renderer, and 14 documents' worth of process.</p>
+<p><strong>Races.</strong> Shared mutable files are removed rather than locked: each lane writes its own <code>gate/lanes/&lt;lane&gt;.state.json</code> and <code>gate/lanes/&lt;lane&gt;.blocks.csv</code>; only the gate merges them. The chain is the one shared file, and its append takes an exclusive handle. SOURCED H9: with FileShare.None any other request to open the file fails until it is closed. Check R1: 8 writers, 200 appends, one valid chain. Caveat: the page read gives no platform notes; the test passed on Linux and must be run on Windows.</p>
+<h2>Finding 8: threat model</h2>
+<p>See THREAT-001.</p>
+<h2>What is still only on paper</h2>
+<ol>
+<li>Signed-tag reads inside the hook (the git path was not exercised; the test supplies the baseline directly).</li>
+<li>Test freeze and separate test author.</li>
+<li>Inside-the-container checks.</li>
+<li>Recovery key and rotation.</li>
+<li>Windows runs of everything.</li>
+<li>Property and mutant columns for tests outside the substrate.</li>
+</ol>
+<h2>Sources</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Title</th>
+<th>Link</th>
+<th>Date or version</th>
+<th>Rank</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>RFC 8785, JSON Canonicalization Scheme</td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc8785">link</a></td>
+<td>2020-06</td>
+<td>P2</td>
+<td>sections 3.2.1 to 3.2.4</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>RFC 6962, Certificate Transparency</td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc6962">link</a></td>
+<td>2013-06</td>
+<td>P2</td>
+<td>sections 2.1.2, 3.5</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>Podman: podman run</td>
+<td><a href="https://docs.podman.io/en/v5.8.0/markdown/podman-run.1.html">link</a></td>
+<td>v5.8.0</td>
+<td>P2</td>
+<td>first 68%</td>
+</tr>
+<tr>
+<td>H4</td>
+<td>Podman: Quadlet unit files</td>
+<td><a href="https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html">link</a></td>
+<td>latest</td>
+<td>P2</td>
+<td>[Container] section</td>
+</tr>
+<tr>
+<td>H5</td>
+<td>Papadakis, Kintis, Zhang, Jia, Le Traon, Harman: Mutation Testing Advances</td>
+<td><a href="https://mutationtesting.uni.lu/survey.pdf">link</a></td>
+<td>2017-12-14</td>
+<td>P3</td>
+<td>sections 2 and 5</td>
+</tr>
+<tr>
+<td>H6</td>
+<td>NIST SP 800-57 Part 1 Rev. 5</td>
+<td><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf">link</a></td>
+<td>2020-05</td>
+<td>P1</td>
+<td>section 2.1 definitions only</td>
+</tr>
+<tr>
+<td>H7</td>
+<td>OWASP Threat Modeling Cheat Sheet</td>
+<td><a href="https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html">link</a></td>
+<td>current page</td>
+<td>P3</td>
+<td>full</td>
+</tr>
+<tr>
+<td>H8</td>
+<td>git-verify-tag manual</td>
+<td><a href="https://man7.org/linux/man-pages/man1/git-verify-tag.1.html">link</a></td>
+<td>current page</td>
+<td>P2</td>
+<td>full</td>
+</tr>
+<tr>
+<td>H9</td>
+<td>Microsoft: FileShare enum</td>
+<td><a href="https://learn.microsoft.com/dotnet/api/system.io.fileshare">link</a></td>
+<td>current page</td>
+<td>P2</td>
+<td>full</td>
+</tr>
+<tr>
+<td>H10</td>
+<td>Anthropic, Claude Code: Hooks reference</td>
+<td><a href="https://code.claude.com/docs/en/hooks">link</a></td>
+<td>no date</td>
+<td>P2 SELF</td>
+<td>first 66%</td>
+</tr>
+<tr>
+<td>H11</td>
+<td>Anthropic, Claude Code: Configure permissions</td>
+<td><a href="https://code.claude.com/docs/en/permissions">link</a></td>
+<td>no date</td>
+<td>P2 SELF</td>
+<td>full</td>
+</tr>
+<tr>
+<td>H12</td>
+<td>Anthropic, Claude Code: Other LLM gateways</td>
+<td><a href="https://code.claude.com/docs/en/llm-gateway">link</a></td>
+<td>no date</td>
+<td>P2 SELF</td>
+<td>full</td>
+</tr>
+<tr>
+<td>H13</td>
+<td>Anthropic Usage Policy</td>
+<td><a href="https://www.anthropic.com/aup">link</a></td>
+<td>effective 2026-12-08</td>
+<td>P2 SELF</td>
+<td>full</td>
+</tr>
+<tr>
+<td>H14</td>
+<td>Anthropic: distillation defenses</td>
+<td><a href="https://anthropic.com/research/distillation-defenses">link</a></td>
+<td>2026-10-12</td>
+<td>P2 SELF</td>
+<td>full</td>
+</tr>
+<tr>
+<td>H15</td>
+<td>Anderson 1972, reference monitor</td>
+<td><a href="https://apps.dtic.mil/sti/pdfs/AD0758206.pdf">link</a></td>
+<td>1972-10</td>
+<td>P1</td>
+<td>pp. 9 to 10</td>
+</tr>
+<tr>
+<td>H16</td>
+<td>NIST SP 800-207</td>
+<td><a href="https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-207.pdf">link</a></td>
+<td>2020-08</td>
+<td>P1</td>
+<td>sections 2.1, 3</td>
+</tr>
+<tr>
+<td>H17</td>
+<td>GitHub issue 46465, client reminder text</td>
+<td><a href="https://github.com/anthropics/claude-code/issues/46465">link</a></td>
+<td>2026-04-10</td>
+<td>P2 first-hand</td>
+<td>body</td>
+</tr>
+<tr>
+<td>H18</td>
+<td>GitHub issue 95941, server-side reminder</td>
+<td><a href="https://github.com/anthropics/claude-code/issues/95941">link</a></td>
+<td>2026-09-21</td>
+<td>P2 first-hand</td>
+<td>full</td>
+</tr>
+<tr>
+<td>H19</td>
+<td>Brundage and others, Frontier AI Auditing</td>
+<td><a href="https://arxiv.org/html/2601.11699v1">link</a></td>
+<td>2026-01-16</td>
+<td>P3</td>
+<td>section 3.1</td>
+</tr>
+<tr>
+<td>H20</td>
+<td>Kim, Miao, Liu, LEDGER</td>
+<td><a href="https://arxiv.org/pdf/2608.18398">link</a></td>
+<td>2026</td>
+<td>P3</td>
+<td>full</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not opened: Unicode Standard Annex 15 (redirect loop); the object-capability paper (site unreachable); NIST SP 800-57 sections 8.2.2 and B.3.1.1 on backing up signature keys (past the readable part).</p></body></html>

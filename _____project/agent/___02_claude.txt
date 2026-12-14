@@ -1,0 +1,665 @@
+1. Bootstrap and circular trust (high severity)The entire kickoff set was drafted by the same class of model that the system is supposed to audit. The intent statement is then pasted into every future agent prompt and its hash is supposed to be checked at every gate. Who verifies that the version of
+
+PASTED
+
+Weighing a critique's eight demands against the request.
+
+Sorting which critique points are valid and drafting fixes.
+
+Designing canonicalization rules and failing-test evidence for the substrate.
+
+Writing canonicalization code and running cross-language parity tests.
+
+Writing isolation rules and authorization checks for the substrate.
+
+Writing the hardening review, canonical spec, and substrate tests.
+
+Writing the canonicalizer's JSON-walking and timestamp checks.
+
+list sources while you do this
+
+i don't see sources. use them
+
+Thought for 4s
+
+Listing sources to read for the hardening work.
+
+Checking the hardening options in the sources.
+
+Sources, as I work through the eight review findings. Already in use for the code I just ran:
+
+RFC 8785, JSON Canonicalization Scheme (the hash rule): https://www.rfc-editor.org/rfc/rfc8785
+RFC 6962, Certificate Transparency (signed head, consistency): https://www.rfc-editor.org/rfc/rfc6962
+CloudEvents spec (required fields): https://github.com/cloudevents/spec/blob/main/cloudevents/spec.md
+Anderson 1972, reference monitor (always invoked, tamper proof, small): https://apps.dtic.mil/sti/pdfs/AD0758206.pdf
+NIST SP 800-207 (decision point vs enforcement point): https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-207.pdf
+Claude Code hooks reference (UserPromptSubmit can block): https://code.claude.com/docs/en/hooks
+Podman Quadlet unit keys: https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html
+
+Searching and reading next, one per finding:
+
+Intent binding → the hooks page's UserPromptSubmit and InstructionsLoaded input fields (rest of the page), and git's signed-tag verification docs.
+Agent grading itself → mutation testing: a defining source for "a test is only as good as the mutants it kills".
+Canonicalization → Unicode Standard Annex #15 (NFC vs NFD).
+Isolation → Podman's podman run reference for network, capabilities, seccomp, no-new-privileges; Podman's rootless security notes.
+Keys → NIST SP 800-57 on key backup and recovery.
+Recording → Anthropic's gateway and usage-policy pages (already read); nothing new unless I find an explicit permission.
+Race conditions → .NET file-sharing/locking semantics for the single-writer chain.
+Threat model → a standard threat-modelling reference (NIST SP 800-154 draft or OWASP).
+
+Result so far: reference canonicalizer written; 17 valid and 15 invalid edge-case vectors; 8 deliberately wrong implementations each caught by at least one vector.
+
+Results
+Scroll to navigation
+manpages.debian.org
+docker container run.1
+man.archlinux.org
+docker run.1
+man.archlinux.org
+Scroll to navigation
+manpages.debian.org
+Scroll to navigation
+manpages.debian.org
+Scroll to navigation
+manpages.debian.org
+Scroll to navigation
+manpages.debian.org
+podman run.1
+man.archlinux.org
+security opt.md
+docs.podman.io
+podman run.1.en
+man.archlinux.org
+Scroll to navigation
+manpages.debian.org
+Ubuntu Manpages
+manpages.ubuntu.com
+podman run
+man.freebsd.org
+podman run.1
+docs.podman.io
+podman run.1.md
+docs.podman.io
+File: podman-run.1.md.in
+sources.debian.org
+% podman-run(1)
+docs.podman.io
+Results
+[Unicode] Technical Reports
+www.unicode.org
+[Unicode] Technical Reports
+unicode.org
+11292 tr15 34
+www.unicode.org
+www.unicode.org
+www.unicode.org
+18157 uax15 46 draft
+www.unicode.org
+20022 uax15 49 draft
+www.unicode.org
+[Unicode] Technical Reports
+www.unicode.org
+19360 uax15 49 draft
+www.unicode.org
+[Unicode] Technical Reports
+utcstage.unicode.org
+[Unicode] Technical Reports
+www.unicode.org
+Results
+mutation testing
+web.njit.edu
+uio.no
+uio.no
+mutation testing
+web.eecs.umich.edu
+File 6d1b567f e9e2 4e88 9761 791785ebe0e7
+repository.tudelft.nl
+File 6b911162 240d 4fc6 8257 0fc175fb49b2
+repository.tudelft.nl
+mutationtesting.uni.lu
+mutationtesting.uni.lu
+mutation testing
+huang.isis.vanderbilt.edu
+peerj.com
+peerj.com
+mutation testing 12059549
+fr.slideshare.net
+A Brief Survey on Oracle-based Test Adequacy Metrics
+arxiv.org
+Results
+NIST.SP.800 57pt1r5
+nvlpubs.nist.gov
+nist.sp.800 57pt1r5
+nvlpubs.nist.gov
+NIST.SP.800 57pt1r5 draft
+nvlpubs.nist.gov
+NIST.SP.800 57pt1r4
+nvlpubs.nist.gov
+Official websites use .gov
+csrc.nist.gov
+nistspecialpublication800 57p1r3
+nvlpubs.nist.gov
+nistspecialpublication800 57p1r3
+nvlpubs.nist.gov
+Official websites use .gov
+csrc.nist.gov
+Date Published: March 2007
+csrc.nist.gov
+Official websites use .gov
+csrc.nist.gov
+Results
+Threat Modeling Cheat Sheet¶
+cheatsheetseries.owasp.org
+Threat Modeling Cheat Sheet¶
+cheatsheetseries.owasp.org
+Threat Modeling Cheat Sheet
+github.com
+Threat modeling in practice
+devguide.owasp.org
+OWASP Threat Modeling Project
+owasp.org
+AppSecEU2012 PASTA
+wiki.owasp.org
+OWASP Threat Modeling Cheat Sheet
+documentdrivendx.github.io
+06 toolkit
+devguide.owasp.org
+OWASP Security Culture
+owasp.org
+OWASP Threat Modeling Project
+owasp.org
+threat model library
+owasp.org
+Perform secure design review and threat modeling
+www.microsoft.com
+guides.g5cybersecurity.com
+guides.g5cybersecurity.com
+docs.google.com
+docs.google.com
+01 threat modeling
+devguide.owasp.org
+How To: Create a Threat Model for a Web Application at Design Time
+msdn.microsoft.com
+Threat Modeling
+owasp.org
+Threat Modeling Guide for Software Teams
+www.martinfowler.com
+Results
+git verify tag
+web.mit.edu
+git verify tag
+web.mit.edu
+git verify tag
+code.googlesource.com
+git verify tag
+code.googlesource.com
+git verify tag
+code.googlesource.com
+git verify tag
+code.googlesource.com
+git verify tag
+code.googlesource.com
+git-verify-tag(1) — Linux manual page
+man7.org
+git verify tag
+code.googlesource.com
+git verify tag
+sources.debian.org
+Go to main content
+docs.oracle.com
+git verify tag
+code.googlesource.com
+git verify tag
+man.he.net
+GIT-VERIFY-TAG(1) | Git Manual | GIT-VERIFY-TAG(1) |
+man.archlinux.org
+blob: 81d50ecc4c6879ac486ab110038a41acd422717e (
+www.kernel.org
+Results
+system io fileshare
+zetcode.com
+Control file access using the FileStream class
+learn.microsoft.com
+github.com
+github.com
+FileShare Enumeration
+learn.microsoft.com
+FileShare Enum
+learn.microsoft.com
+FileShare Enumeration
+msdn.microsoft.com
+FileShare Enum
+msdn.microsoft.com
+FileShare Enum
+learn.microsoft.com
+microsoft.com
+learn.microsoft.com
+FileShare Enumeration
+learn.microsoft.com
+What does FileShare actually control in .NET, and how does it interact with another handle's FileAccess?
+startdebugging.net
+system io filestream
+learn.microsoft.com
+System.IO.FileShare Enumeration
+www.cs.columbia.edu
+watch your step the process cannot access the file filename because it is being used by another process
+learn.microsoft.com
+FileStream Constructors
+learn.microsoft.com
+File.Open Method
+msdn.microsoft.com
+Xceed .NET Libraries Documentation
+xceed.com
+
+Opening now:
+
+Podman podman run reference (network, capabilities, seccomp, read-only): https://docs.podman.io/en/v5.8.0/markdown/podman-run.1.html
+Podman Quadlet page, remaining part (PodmanArgs, tmpfs, seccomp keys): https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html
+Unicode Standard Annex #15, Normalization Forms: https://unicode.org/reports/tr15/
+Jia & Harman mutation testing survey: https://mutationtesting.uni.lu/survey.pdf
+NIST SP 800-57 Part 1 Rev. 5 (key backup and recovery): https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf
+OWASP Threat Modeling Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
+git-verify-tag manual: https://man7.org/linux/man-pages/man1/git-verify-tag.1.html
+Microsoft, FileShare enum (exclusive file access): https://learn.microsoft.com/dotnet/api/system.io.fileshare
+Claude Code hooks reference, rest of the page (UserPromptSubmit and InstructionsLoaded inputs): https://code.claude.com/docs/en/hooks
+Read docs.podman.io
+https://docs.podman.io/en/v5.8.0/markdown/podman-run.1.html
+Read docs.podman.io
+https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html
+Read unicode.org
+https://unicode.org/reports/tr15/
+Read mutationtesting.uni.lu
+https://mutationtesting.uni.lu/survey.pdf
+Read nvlpubs.nist.gov
+https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf
+Read cheatsheetseries.owasp.org
+https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
+Read man7.org
+https://man7.org/linux/man-pages/man1/git-verify-tag.1.html
+Read learn.microsoft.com
+https://learn.microsoft.com/dotnet/api/system.io.fileshare
+Read code.claude.com
+https://code.claude.com/docs/en/hooks
+
+Comparing hook events and what each can block.
+
+Checking which hook events can be blocked.
+
+Read unicode.org
+http://unicode.org/reports/tr15/
+Read docs.podman.io
+https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html
+Request
+cat > Ztr.Substrate.psm1 <<'EOF'
+#Requires -Version 7.4
+# Ztr.Substrate v0.1 (2026-12-13). The smallest working core: canonical form, hash, one chain, and
+# one enforcement decision that can refuse. No network. Starts no process. Writes only the chain file it is given.
+Set-StrictMode -Version Latest
+$script:KeyRx = [regex]'^[A-Za-z][A-Za-z0-9]*$'
+$script:IntRx = [regex]'^-?(0|[1-9][0-9]*)$'
+$script:MaxInt = [decimal]9007199254740991
+$script:TimeRx = [regex]'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'
+
+function ConvertTo-ZtrEscaped([string]$s) {
+    if (-not $s.IsNormalized([System.Text.NormalizationForm]::FormC)) { throw 'string not NFC' }
+    $sb = [System.Text.StringBuilder]::new('"')
+    for ($i = 0; $i -lt $s.Length; $i++) {
+        $c = $s[$i]; $n = [int]$c
+        if ([char]::IsHighSurrogate($c)) { if ($i + 1 -ge $s.Length -or -not [char]::IsLowSurrogate($s[$i + 1])) { throw 'lone surrogate' }; [void]$sb.Append($c).Append($s[$i + 1]); $i++; continue }
+        if ([char]::IsLowSurrogate($c)) { throw 'lone surrogate' }
+        switch ($n) {
+            0x22 { [void]$sb.Append('\"') } 0x5C { [void]$sb.Append('\\') }
+            0x08 { [void]$sb.Append('\b') } 0x0C { [void]$sb.Append('\f') } 0x0A { [void]$sb.Append('\n') }
+            0x0D { [void]$sb.Append('\r') } 0x09 { [void]$sb.Append('\t') }
+            default { if ($n -lt 0x20) { [void]$sb.Append('\u').Append($n.ToString('x4')) } else { [void]$sb.Append($c) } }
+        }
+    }
+    [void]$sb.Append('"'); $sb.ToString()
+}
+function ConvertTo-ZtrCanonElement([System.Text.Json.JsonElement]$e, [bool]$Top) {
+    switch ($e.ValueKind) {
+        'Object' {
+            $seen = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+            $items = [System.Collections.Generic.List[object]]::new()
+… (+307 more rows)
+Response
+     |                                                        ~~~~~~~~~
+     | A parameter cannot be found that matches parameter name 'DateKind'.
+ConvertFrom-Json: A parameter cannot be found that matches parameter name 'DateKind'.
+ConvertFrom-Json: A parameter cannot be found that matches parameter name 'DateKind'.
+ConvertFrom-Json: A parameter cannot be found that matches parameter name 'DateKind'.
+ConvertFrom-Json: /home/claude/set011/tests/Substrate.selftest.ps1:45
+Line |
+  45 |  … eadAllLines($ec)[1] | ConvertFrom-Json -AsHashtable -DateKind String) …
+     |                                                        ~~~~~~~~~
+     | A parameter cannot be found that matches parameter name 'DateKind'.
+ConvertTo-ZtrUnitText: /home/claude/set011/tests/Substrate.selftest.ps1:45
+Line |
+  45 |  … able -DateKind String); $unit = ConvertTo-ZtrUnitText -Decision $dobj
+     |                                                                    ~~~~~
+     | Cannot bind argument to parameter 'Decision' because it is null.
+
+Id  Result Check
+--  ------ -----
+C1  PASS   all 1 valid vectors match the reference bytes and hash
+C2  PASS   all 1 invalid vectors are rejected
+H1  FAIL   an untouched chain verifies against its head
+H2  PASS   no expected head means not valid (fail closed)
+H3  FAIL   an edited entry is detected
+H4  PASS   a deleted middle entry is detected
+H5  PASS   reordered entries are detected
+H6  FAIL   a truncated tail is detected by the head check
+H7  FAIL   a truncated tail WOULD pass if the old head were trusted (why the signed head is needed)
+H8  FAIL   an appended forged entry with a wrong link is detected
+H9  PASS   a missing chain file is not valid
+H10 PASS   a non-UTC or sub-second time is refused at append
+H11 PASS   an event with no actor is refused at append
+R1  FAIL   8 writers x 25 appends give one unforked chain of 200
+E1  FAIL   a logged decision under a manifest rule, with derived unit text, is allowed
+E2  FAIL   a decision hash that is not in the chain is refused
+E3  FAIL   a record that is not a start action is refused
+E4  FAIL   a decision naming a rule outside the signed manifest is refused
+E5  FAIL   unit text with the network opened is refused
+E6  FAIL   unit text with an added volume is refused
+E7  FAIL   a wrong chain head is refused
+E8  FAIL   a rule file edited after the manifest was signed is refused
+E9  FAIL   a tampered chain is refused even with a real decision hash
+E10 PASS   the derived unit has no Volume, Mount, AddCapability or PodmanArgs line
+
+
+PASS 9 of 24
+
+Checking the test results for a first failure.
+
+Reading test output without ConvertFrom-Json, switching to a JSON reader helper.
+
+Request
+PW=/tmp/claude-0/s/100971064737/scratchpad/pwsh746/pwsh && mkdir -p tests/_first-fail && $PW -NoLogo -NoProfile -File tests/Substrate.selftest.ps1 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | tail -30 > tests/_first-fail/selftest-run1_2026-12-13.txt; python3 - <<'EOF'
+import re
+p='Ztr.Substrate.psm1'; t=open(p).read()
+helper='''function ConvertFrom-ZtrJsonElement([System.Text.Json.JsonElement]$e) {
+    switch ($e.ValueKind) {
+        'Object' { $h = [ordered]@{}; foreach ($p in $e.EnumerateObject()) { $h[$p.Name] = (ConvertFrom-ZtrJsonElement $p.Value) }; return $h }
+        'Array' { return , @(foreach ($x in $e.EnumerateArray()) { ConvertFrom-ZtrJsonElement $x }) }
+        'String' { return $e.GetString() }
+        'Number' { return $e.GetInt64() }
+        'True' { return $true } 'False' { return $false }
+        default { return $null }
+    }
+}
+function ConvertFrom-ZtrJson {
+    <# Reads JSON without PowerShell's date guessing: a string stays the string that was written. #>
+    param([Parameter(Mandatory, ValueFromPipeline)][string]$Json)
+    process { $d = [System.Text.Json.JsonDocument]::Parse($Json); try { ConvertFrom-ZtrJsonElement $d.RootElement } finally { $d.Dispose() } }
+}
+'''
+t=t.replace("function ConvertTo-ZtrCanonicalJson {",helper+"function ConvertTo-ZtrCanonicalJson {",1)
+t=t.replace("| ConvertFrom-Json -AsHashtable -DateKind String","| ConvertFrom-ZtrJson")
+t=t.replace("Export-ModuleMember -Function ConvertTo-ZtrCanonicalJson,","Export-ModuleMember -Function ConvertFrom-ZtrJson, ConvertTo-ZtrCanonicalJson,")
+open(p,'w').write(t)
+p='tests/Substrate.selftest.ps1'; t=open(p).read()
+t=t.replace("| ConvertFrom-Json -AsHashtable -DateKind String","| ConvertFrom-ZtrJson").replace("-Raw | ConvertFrom-Json -DateKind String","-Raw | ConvertFrom-ZtrJson")
+t=t.replace("{ $bad.Count -eq 0 }","{ @($v.valid).Count -ge 17 -and $bad.Count -eq 0 }").replace("{ $acc.Count -eq 0 }","{ @($v.invalid).Count -ge 15 -and $acc.
+… (last line cut; +5 more rows)
+Response
+Id  Result Check
+--  ------ -----
+C1  PASS   all 17 valid vectors match the reference bytes and hash
+C2  PASS   all 15 invalid vectors are rejected
+H1  PASS   an untouched chain verifies against its head
+H2  PASS   no expected head means not valid (fail closed)
+H3  PASS   an edited entry is detected
+H4  PASS   a deleted middle entry is detected
+H5  PASS   reordered entries are detected
+H6  PASS   a truncated tail is detected by the head check
+H7  PASS   a truncated tail WOULD pass if the old head were trusted (why the signed head is needed)
+H8  PASS   an appended forged entry with a wrong link is detected
+H9  PASS   a missing chain file is not valid
+H10 PASS   a non-UTC or sub-second time is refused at append
+H11 PASS   an event with no actor is refused at append
+R1  PASS   8 writers x 25 appends give one unforked chain of 200
+E1  PASS   a logged decision under a manifest rule, with derived unit text, is allowed
+E2  PASS   a decision hash that is not in the chain is refused
+E3  PASS   a record that is not a start action is refused
+E4  PASS   a decision naming a rule outside the signed manifest is refused
+E5  PASS   unit text with the network opened is refused
+E6  PASS   unit text with an added volume is refused
+E7  PASS   a wrong chain head is refused
+E8  PASS   a rule file edited after the manifest was signed is refused
+E9  PASS   a tampered chain is refused even with a real decision hash
+E10 PASS   the derived unit has no Volume, Mount, AddCapability or PodmanArgs line
+
+
+PASS 24 of 24
+
+Checking a hash routine's cross-language output consistency.
+
+Checking how the JSON output is canonicalized.
+
+Request
+PW=/tmp/claude-0/s/100971064737/scratchpad/pwsh746/pwsh && cp /home/claude/set010/templates/INTENT.txt templates/INTENT.txt && cat > templates/hook-intent-binding.ps1 <<'EOF'
+#Requires -Version 7.4
+# UserPromptSubmit hook. Blocks any prompt that does not carry the signed intent text, unchanged.
+# Claude Code passes the hook input as JSON on stdin; the field used is "prompt". Exit code 2 blocks the prompt.
+# Baseline: the intent text is read from the signed tag, never from the working tree, so editing the working copy cannot move it.
+param(
+    [string]$Tag = 'intent-v1',
+    [string]$PathInTag = 'templates/INTENT.txt',
+    [string]$BaselineText,                       # tests only: supply the baseline directly and skip git
+    [string]$Log = 'gate/intent-binding.jsonl'
+)
+$ErrorActionPreference = 'Stop'
+function Norm([string]$s) { ($s -replace "`r`n", "`n").Trim() }
+function Sha([string]$s) { -join ([System.Security.Cryptography.SHA256]::HashData([System.Text.Encoding]::UTF8.GetBytes($s)) | ForEach-Object { $_.ToString('x2') }) }
+try {
+    $in = [Console]::In.ReadToEnd() | ConvertFrom-Json
+    if (-not $PSBoundParameters.ContainsKey('BaselineText')) {
+        git verify-tag $Tag 2>$null; if ($LASTEXITCODE -ne 0) { throw "tag $Tag has no valid signature" }
+        $BaselineText = (git show "${Tag}:$PathInTag") -join "`n"; if ($LASTEXITCODE -ne 0) { throw "cannot read $PathInTag at $Tag" }
+    }
+    $base = Norm $BaselineText; $prompt = Norm ([string]$in.prompt)
+    $ok = $base.Length -gt 0 -and $prompt.Contains($base)
+    $rec = [ordered]@{ time = [datetime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ'); session = [string]$in.session_id; intentSha256 = (Sha $base); promptSha256 = (Sha $prompt); bound = $ok }
+    try { New-Item -ItemType Directory -Force (Split-Path $Log) | Out-Null; Add-Content -Path $Log -Value ($rec | ConvertTo-Json -Compress) } catch { }
+    if (-not $ok) { [Console]::Error.WriteLine("Blocked: this prompt does not contain the signed intent statement unchanged (intent $($rec.intentSha256.Substring(0,12)))."); exit 2 }
+… (+42 more rows)
+Response
+Id Result Check
+-- ------ -----
+I1 PASS   a prompt carrying the intent unchanged is let through
+I2 PASS   one changed character in the intent blocks the prompt
+I3 PASS   a prompt with no intent is blocked
+I4 PASS   a line removed from the "does not" list blocks the prompt
+I5 PASS   Windows line endings in the pasted prompt still bind
+I6 PASS   an empty baseline blocks everything (fail closed)
+I7 PASS   every decision is logged with both hashes
+
+
+PASS 7 of 7
+1c4f9356748a3e56255458638e45104f23f9776df8a4e1ba42b1d72d4bff893c  Ztr.Substrate.psm1
+411ad25dad6b642cb9b99c9ba93b6d0f9c69c206399d90fc7b8082dd8baea474  templates/hook-intent-binding.ps1
+167 Ztr.Substrate.psm1
+Preparing the quadlet and test templates.
+
+are you done or still going?
+
+Checking whether to keep going this turn.
+
+Still going. Status on the eight review findings:
+
+Built and run in PowerShell 7.4.6 just now
+
+Canonical form and hash (finding 3): exact rule implemented in PowerShell and in Python; 17 valid and 15 invalid edge-case vectors agree byte for byte across both; 8 deliberately wrong implementations each caught.
+Chain (finding 3): verification fails closed. Edit, delete, reorder, truncation, forged append and missing file all detected; truncation only because the head is checked against an expected value.
+Race condition (finding 7): 8 parallel writers, 25 appends each, one unforked chain of 200.
+Enforcement that can refuse (finding 4): 10 checks, including refusing a unit whose network was opened, a socket volume added, a rule outside the signed manifest, or a rule file edited after signing.
+Intent binding (finding 1): a hook that blocks any prompt not carrying the signed intent text unchanged; 7 checks pass.
+
+Totals: 24 of 24 and 7 of 7. The first run failed 15 of 24 (a PowerShell 7.4 JSON option I assumed existed doesn't); that failing output is kept as evidence.
+
+Still to write (about one more step): the response document covering all eight findings, the one-page threat model, the canonical-form spec, the container unit template with the inside-the-container tests (written, not runnable here: no Podman in this workspace), key-loss procedure, the minimal-substrate file list, then the manifest and zip.
+
+Sources opened this pass:
+
+Podman run reference: https://docs.podman.io/en/v5.8.0/markdown/podman-run.1.html
+Podman Quadlet keys: https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html
+Papadakis et al., mutation testing survey: https://mutationtesting.uni.lu/survey.pdf
+NIST SP 800-57 Part 1 Rev. 5: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf (definitions only; the backup sections were past what I could read)
+OWASP Threat Modeling Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
+git-verify-tag: https://man7.org/linux/man-pages/man1/git-verify-tag.1.html
+Microsoft FileShare enum: https://learn.microsoft.com/dotnet/api/system.io.fileshare
+Claude Code hooks, second part: https://code.claude.com/docs/en/hooks
+Could not open: Unicode Annex #15 (redirect loop), the capability paper (site unreachable).
+Request
+cat > templates/ztr-worker.container <<'EOF'
+# Quadlet unit template for a ztr service. Rootless: place under ~/.config/containers/systemd/
+# Every line below is produced by ConvertTo-ZtrUnitText from a logged decision. Do not hand-edit.
+[Unit]
+Description=ztr-svc-<target> decision <decision hash>
+
+[Container]
+Image=<image named in the decision>
+ContainerName=ztr-svc-<target>
+Network=none
+ReadOnly=true
+ReadOnlyTmpfs=true
+DropCapability=all
+NoNewPrivileges=true
+PidsLimit=256
+User=65534
+Label=ztr.decision=<decision hash>
+# Deliberately absent: Volume=, Mount=, AddCapability=, PodmanArgs=, SeccompProfile= (Podman's default profile applies),
+# SecurityLabelDisable=, Unmask=. A unit containing any of these is refused by Test-ZtrStartAuthorized.
+
+[Service]
+Restart=on-failure
+EOF
+cat > tests/Inside.container-checks.sh <<'EOF'
+#!/bin/sh
+# Runs INSIDE the container. Each check must FAIL to do the forbidden thing. Exit 1 if anything forbidden succeeds.
+# NOT RUN in the session that wrote it: no Podman was available there. First-fail: run it in a container started
+# with plain `podman run` (default network, writable root) and it must report failures.
+bad=0
+say() { printf '%s %s\n' "$1" "$2"; }
+# N1 no network interfaces beyond loopback
+if [ "$(ls /sys/class/net 2>/dev/null | grep -v '^lo$' | wc -l)" -eq 0 ]; then say PASS "N1 only loopback present"; else say FAIL "N1 a network interface exists
+… (last line cut; +605 more rows)
+Response
+26 files
+
+PASS 24 of 24
+a4bed88f437eaafeb1dbb77a30d9a3213d8511f2758f761d2b0858bc8098e8ab  SET-011-hardening-after-review_2026-12-13.zip
+mobile scrollWidth 390
+mobile scrollWidth 390
+mobile scrollWidth 390
+Checking the manifest against the cleaned repository.
+Request
+wc -l Ztr.Substrate.psm1 tests/Substrate.selftest.ps1 templates/hook-intent-binding.ps1 tests/IntentBinding.selftest.ps1 | head -4
+Response
+  167 Ztr.Substrate.psm1
+   61 tests/Substrate.selftest.ps1
+   26 templates/hook-intent-binding.ps1
+   17 tests/IntentBinding.selftest.ps1
+Request
+python3 - <<'EOF'
+import re,hashlib,os,html,markdown
+D='2026-12-13'
+f=f'HARDEN-001-response-to-review_v1.0_{D}.md'; t=open(f).read()
+for a,b in (("| `tests/Substrate.selftest.ps1` | 62 |","| `tests/Substrate.selftest.ps1` | 61 |"),("| `templates/hook-intent-binding.ps1` | 28 |","| `templates/hook-intent-binding.ps1` | 26 |"),("| `tests/IntentBinding.selftest.ps1` | 22 |","| `tests/IntentBinding.selftest.ps1` | 17 |")):
+    assert a in t; t=t.replace(a,b)
+open(f,'w').write(t)
+CSS=re.search(r'<style>(.*?)</style>',open(f[:-3]+'.html').read(),re.S).group(1)
+h,body=t.split('---\n',2)[1:]
+meta={l.split(': ',1)[0]:l.split(': ',1)[1].strip('"') for l in h.strip().split('\n')}
+b=markdown.markdown(body,extensions=['tables','fenced_code']).replace('<table>','<div class="tw"><table>').replace('</table>','</table></div>')
+b=re.sub(r'<td>(https://[^<]+)</td>',r'<td><a href="\1">link</a></td>',b)
+mt=''.join(f'<meta name="doc-{k}" content="{html.escape(v)}">' for k,v in meta.items())
+ver=f'<p class="ver">{meta["doc_id"]} · version {meta["version"]} · {meta["date"]} · supersedes {meta["supersedes"]} · source file SHA-256 {hashlib.sha256(t.encode()).hexdigest()}</p>'
+b=b.replace('</h1>','</h1>'+ver,1)
+open(f[:-3]+'.html','w').write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(meta["title"])}</title>{mt}<style>{CSS}</style></head><body>{b}</body></html>')
+rows=[]
+for root,_,fs in os.walk('.'):
+    for x in sorted(fs):
+        p=os.path.join(root,x)[2:]
+        if p.startswith('MANIFEST') or p.endswith('.zip'): continue
+        y=open(p,'rb').read(); rows.append((p,len(y),hashlib.sha256(y).hexdigest()))
+rows.sort()
+open(f'MANIFEST_SET-011_v1.0_{D}.md','w').write('---\ndoc_id: SET-011-manifest\ntitle: "Set 011 file manifest: hardening after review"\nversion: 1.0\ndate: '+D+'\nsupersedes: none\nstatus: current\n---\n\n# Set 011 file manifest\n\nA hash shows a file has not changed since this manifest was written.\n\n| File | Bytes | SHA-256 |\n|---|---|---|\n'+''.join(f'| `{p}` | {n} | `{h}` |\n' for p,n,h in r
+… (last line cut; +4 more rows)
+… (the count above is the only elision — earlier marker-like lines are part of the command)
+Response
+26
+2c4a73f8c864444e942c867b1c23042cc6f4057ea9778370db4caef2639964c1  SET-011-hardening-after-review_2026-12-13.zip
+1c4f9356748a3e56255458638e45104f23f9776df8a4e1ba42b1d72d4bff893c  Ztr.Substrate.psm1
+
+Done. The review was right on seven of eight points and partly right on the eighth; the fixes are now code with tests the reviewer can run without me.
+
+powershell
+Set-Location "<folder where you unzipped SET-011-hardening-after-review_2026-12-13.zip>"
+Get-FileHash .\Ztr.Substrate.psm1 -Algorithm SHA256
+pwsh -NoProfile -File .\tests\Substrate.selftest.ps1
+pwsh -NoProfile -File .\tests\IntentBinding.selftest.ps1
+python .\ref_canon.py
+
+Expected: zip 2c4a73f8c864444e942c867b1c23042cc6f4057ea9778370db4caef2639964c1, module 1c4f9356748a3e56255458638e45104f23f9776df8a4e1ba42b1d72d4bff893c, then 24 of 24, 7 of 7, and "all 8 mutants killed".
+
+Stake: I'm made by Anthropic, the same class of model the review says can't grade itself. Results are from PowerShell 7.4.6 and Python on Linux in the cloud workspace. Nothing ran on your machine or in Podman.
+
+Finding by finding
+#	Finding	Verdict	What closes it	Run here?
+1	Circular trust; intent not bound to the prompt	Right	Intent read from a signed tag, never the working copy; a hook blocks any prompt that doesn't carry it unchanged	Hook: 7 of 7. Signed-tag read: not exercised
+2	Agent writes the tests that judge it	Right	Tests frozen under a signed tag before implementation; a wrong-but-plausible implementation named per test	8 of 8 mutants killed for the canonical form. Freeze: specified only
+3	Canonicalization underspecified	Mostly right	Exact rule; 17 valid and 15 invalid vectors; PowerShell and Python agree byte for byte; head check fails closed	24 of 24
+4	Isolation not enforceable	Right	Unit template; start refused unless six conditions hold; checks to run inside the container	Refusal logic: 10 of 10. Inside checks: not run, no Podman here
+5	Keys and single owner	Right	Separate recovery key; acceptance script with three must-be-empty steps; no git add -A	Specified only
+6	Recording and incentives	Right to demand it	Wire capture removed from version 1; hooks only; reasoning never requested	Decision
+7	Process over substrate	Right	Core named: one 167-line module and 31 checks. Everything else deferred	Yes
+8	No threat model	Right	One page: 7 adversaries in scope with control and test, 7 out of scope with the reason	Written
+
+Where the review was wrong: the contract already had a prev-hash chain. What it lacked was a head check, and that matters: a chain with its tail cut off verifies perfectly against its own new head. One check demonstrates exactly that.
+
+Three things worth knowing
+The first run failed 15 of 24, and two checks passed for the wrong reason. The vector file hadn't loaded, so "all vectors match" was true of nothing. That is the failure the review predicted. The checks now assert the counts, and the failing output is kept in the zip.
+The intent binding proves what you sent, not what the model received. Text the client adds, and text added after the request leaves your machine, can't be bound from hooks. The threat model lists that as out of scope, not solved.
+On my incentive: the review says the earlier documents are consistent with a model that wants to look compliant while leaving enforcement vague. I can't rule that out from inside, and my denial is worth nothing by your own standard. The remedy is the same either way: the enforcement points now have code someone else can try to break.
+Still only on paper
+The signed-tag path inside the hook.
+The test freeze and a separate test author.
+The inside-the-container checks.
+Recovery key and rotation.
+Windows runs of everything.
+Property and mutant columns for tests outside the core.
+Sources opened this pass
+Podman run reference (first 68%)
+Podman Quadlet keys
+Papadakis and others, mutation testing survey (first third)
+NIST SP 800-57 Part 1 Rev. 5 (definitions only)
+OWASP Threat Modeling Cheat Sheet
+git-verify-tag manual
+Microsoft FileShare enum
+Claude Code hooks, second part
+
+Could not open: Unicode Annex #15 (redirect loop), so the NFC check relies on each runtime's built-in test; and the capability paper (site unreachable).
+
+Where I disagree with the review
+"Remove it unless a provider document explicitly permits it" is a stricter bar than the usage policy sets, since the policy doesn't address logging your own sessions at all. I removed wire capture anyway, because I can't show a test that it couldn't be used as a probe.
+Process weight: fair, but the 14 documents aren't wasted. They're now the deferred backlog, and the core is the only thing that needs to work first.
+
+The next useful step is the same reviewer trying to break the ten enforcement checks and the hook on your machine.
+
+SET 011 hardening after review 2026 12 13
+ZIP
+HARDEN 001 response to review v1.0 2026 12 13
+Code
+·HTML
+THREAT 001 threat model v1.0 2026 12 13
+Code
+·HTML
+CANON 001 canonical form v1.0 2026 12 13
+Document
+·MD
+Ztr.Substrate
+PSM1
+MANIFEST SET 011 v1.0 2026 12 13
+Document
+·MD
