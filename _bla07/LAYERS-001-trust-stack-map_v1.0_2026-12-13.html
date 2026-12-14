@@ -1,0 +1,434 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The layers of what Jerry is building, in the field&#x27;s own names, with prior work and the documented limits at each layer</title><meta name="doc-doc_id" content="LAYERS-001-trust-stack-map"><meta name="doc-title" content="The layers of what Jerry is building, in the field&#x27;s own names, with prior work and the documented limits at each layer"><meta name="doc-doc_type" content="architecture and research map"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="none"><meta name="doc-status" content="current"><meta name="doc-method_version" content="ZTRM-prompt v1.2 (tags and source rules; not a gated run)"><meta name="doc-question_served" content="What are the layers of the graph-first trust system, what do researchers call them, what exists and what is missing at each, who has worked on each, and what do sources show about how major AI companies limit each layer?"><meta name="doc-declared_conflicts" content="Written by an AI model made by Anthropic. The column on company limits was built for the user&#x27;s side at his request; each row also carries the company&#x27;s stated reason. &#x27;Limits&#x27; means a documented practice that reduces what an outsider can verify. No source found shows a campaign against systems of this kind."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1100px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.6em;border-bottom:1px solid #8884;padding-bottom:4px}h3{margin-top:1.4em}p,li,h1,h2,h3{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}</style></head><body><h1>The layers of what Jerry is building, in the field's own names</h1><p class="ver">LAYERS-001-trust-stack-map · version 1.0 · 2026-12-13 · supersedes none · source file SHA-256 944b05843e567e9052017aa27c0b5043eb1642d65b33ff15b277d19e6710ae09</p>
+<h2>The shape in one paragraph</h2>
+<p>A graph whose nodes are typed, hashed, attributed records, built outward in seven layers. Each layer answers one question and has an established name. The user's five words (metrology, ontology, epistemology, praxeology, axiology) map onto layers 1 to 5; layers 0 and 6 are what the literature adds underneath and on top.</p>
+<h2>The seven layers</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Field's name</th>
+<th>Question it answers</th>
+<th>Source for the name</th>
+<th>User's own word</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Reference monitor, trusted computing base</td>
+<td>Can anything act without passing the check?</td>
+<td>L7: always invoked, tamper proof, small enough to verify</td>
+<td>(substrate)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Identity and attestation; agent identifiers</td>
+<td>Who or what is this, and is it the thing it claims to be?</td>
+<td>L1 agent identifiers; L2 identity binding, certification, agent IDs</td>
+<td>Metrology</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ontology; shared schema</td>
+<td>What kinds of things and relations exist?</td>
+<td>L3 calls unified trace schemas a central open problem</td>
+<td>Ontology</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Provenance; activity logs</td>
+<td>What happened, by whom, from what?</td>
+<td>L6 entity, activity, agent; L1 activity logs</td>
+<td>Praxeology</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Claims and evidence; evidence tracing</td>
+<td>What is asserted, and what supports or contradicts it?</td>
+<td>L4 claim-to-evidence graphs; L3 support, contradict, invalidate</td>
+<td>Epistemology</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Oversight; real-time monitoring; policy decision and enforcement</td>
+<td>What is allowed, and who stops what is not?</td>
+<td>L1 real-time monitoring; L2 oversight layers</td>
+<td>Axiology</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Response; incident reporting; third-party disclosure</td>
+<td>When it goes wrong, who finds out and what is undone?</td>
+<td>L2 incident reporting, rollbacks; M1 flaw disclosure</td>
+<td>(accountability)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Layer by layer</h2>
+<h3>Layer 0: reference monitor</h3>
+<ul>
+<li><strong>Synopsis:</strong> the smallest piece that every action must pass through.</li>
+<li><strong>Why:</strong> if anything can act around it, every layer above is advisory.</li>
+<li><strong>Role and responsibility:</strong> enforce; never decide policy; stay small enough to inspect.</li>
+<li><strong>You have:</strong> rootless Podman as the box; locked-down unit text from Ztr.Spawn; settings.json deny rules.</li>
+<li><strong>You are missing:</strong> the actor that reads a decision and starts or refuses the container. Today nothing enforces.</li>
+<li><strong>Prior work outside big AI:</strong> Anderson 1972 (L7); Genode and Fuchsia (see NODEFIRST-001).</li>
+<li><strong>Documented limits by companies:</strong> Claude Code ships under a commercial licence and Anthropic used DMCA notices against a de-obfuscated copy in 2025 (M2) and 8,100 notices after its own accidental release in 2026, narrowed within hours (M3). Third-party harnesses were blocked from subscription sign-ins in January 2026.</li>
+<li><strong>Their stated reason:</strong> intellectual property; spoofing of the official client.</li>
+</ul>
+<h3>Layer 1: identity and attestation</h3>
+<ul>
+<li><strong>Synopsis:</strong> every record and every actor carries an identity and a hash that can be checked.</li>
+<li><strong>Why:</strong> without it, a log is a story.</li>
+<li><strong>Role and responsibility:</strong> name, hash, sign, timestamp. Nothing else.</li>
+<li><strong>You have:</strong> SHA-256 on every file and record; GPG-signed tags; manifests; pushes to an outside host as a timestamp.</li>
+<li><strong>You are missing:</strong> a model and provider identity field on every record; byte-exact source copies; a statement of which model actually answered.</li>
+<li><strong>Prior work:</strong> L1, L2.</li>
+<li><strong>Documented limits:</strong> the model can change mid-conversation on a classifier flag; this is disclosed and can be turned off (A15). One user reports that a roughly 140-token added block did not appear in reported input tokens (issue 95941). The AMD audit asked for thinking-token counts per request because none are exposed.</li>
+<li><strong>Their stated reason:</strong> misuse prevention for high-capability models.</li>
+</ul>
+<h3>Layer 2: ontology</h3>
+<ul>
+<li><strong>Synopsis:</strong> types as data: what a source, a claim, an event, a service is.</li>
+<li><strong>Why:</strong> two tools that disagree on types cannot share a record. This session produced three separate chains for that reason.</li>
+<li><strong>Role and responsibility:</strong> define and version types; reject what does not fit; never guess.</li>
+<li><strong>You have:</strong> Ztr.Core types and quarantine; five JSON schemas; the earlier Claude.Ontology work.</li>
+<li><strong>You are missing:</strong> one node, edge and event contract used by everything; a versioned type registry.</li>
+<li><strong>Prior work:</strong> KG-Kernel; the trace survey (L3); Agent-BOM's node types (L5).</li>
+<li><strong>Documented limits:</strong> the published system prompt is one version among several unpublished ones; the classifier policy has a category name and unpublished wording; the reminder set is named without its text. A user cannot type what he cannot see.</li>
+<li><strong>Their stated reason:</strong> none given in the documents read.</li>
+</ul>
+<h3>Layer 3: provenance</h3>
+<ul>
+<li><strong>Synopsis:</strong> an append-only account of what was used, generated and done, and on whose behalf.</li>
+<li><strong>Why:</strong> this is the layer that makes later disagreement resolvable.</li>
+<li><strong>Role and responsibility:</strong> record; chain; never interpret.</li>
+<li><strong>You have:</strong> Ztr.Core ledger; Ztr.Spawn decision log; run JSON with content hash.</li>
+<li><strong>You are missing:</strong> one chain instead of three; PROV-style relations; any record of what the model was actually sent.</li>
+<li><strong>Prior work:</strong> W3C PROV (L6); Urbit's state from event history; L3; L5.</li>
+<li><strong>Documented limits:</strong> reasoning is redacted and, with redaction on, not stored locally (H1). Server-side additions do not appear in the local transcript (issue 95941). A client-side reminder tells the model never to mention it (G4). Attempts to extract summarized reasoning are blocked outright (A15). OpenAI users reported warning emails for asking about reasoning (M4). LEDGER's authors note reasoning is captured only when present (L4).</li>
+<li><strong>Their stated reason:</strong> latency (Anthropic staff, H1); not filtering raw thinking, and competitive advantage (OpenAI, per M4).</li>
+</ul>
+<h3>Layer 4: claims and evidence</h3>
+<ul>
+<li><strong>Synopsis:</strong> every assertion is a node linked to what supports and what contradicts it, with a stated way to fail.</li>
+<li><strong>Why:</strong> this is the trust statement made mechanical.</li>
+<li><strong>Role and responsibility:</strong> tag, link, grade; state the kill condition before looking.</li>
+<li><strong>You have:</strong> the method's gates, tags, ranks and kill conditions; the test table; voice against text diffs.</li>
+<li><strong>You are missing:</strong> claims as graph nodes joined to evidence nodes; a second grader; replication by someone who is not the model under test.</li>
+<li><strong>Prior work:</strong> LEDGER (L4); the trace survey's relation types (L3).</li>
+<li><strong>Documented limits:</strong> evaluation is largely in-house; Anthropic's model-safety bounty is invite-only (M1). Researchers' accounts have been suspended at four companies including Anthropic, by 23 researchers' account (X20). Evaluators work under NDAs and redaction rights. A widely supported audit was closed and locked in four days.</li>
+<li><strong>Their stated reason:</strong> confidential IP; misuse of evaluation access.</li>
+</ul>
+<h3>Layer 5: oversight</h3>
+<ul>
+<li><strong>Synopsis:</strong> a policy decision point and an enforcement point, with a reviewer that starts on a flag.</li>
+<li><strong>Why:</strong> rules that are not enforced at the moment of action are documentation.</li>
+<li><strong>Role and responsibility:</strong> decide from published rules; deny by default; a child never exceeds its parent.</li>
+<li><strong>You have:</strong> Ztr rules; Ztr.Spawn's five decisions, including the leased read-only reviewer; the parent rule tested.</li>
+<li><strong>You are missing:</strong> published policy as data on your own side; a trap suite proving the denies hold; the link from decision to layer 0.</li>
+<li><strong>Prior work:</strong> L1, L2; NIST SP 800-207; Open Policy Agent.</li>
+<li><strong>Documented limits:</strong> the company's own oversight layer sits between you and the model with rules you cannot read, and it also reads your memory, connectors and files (A15). Outside measurement of its error rate differs from the published one (X19).</li>
+<li><strong>Their stated reason:</strong> defense in depth.</li>
+</ul>
+<h3>Layer 6: response</h3>
+<ul>
+<li><strong>Synopsis:</strong> reporting, disclosure and rollback when something has gone wrong.</li>
+<li><strong>Why:</strong> a system that cannot be corrected from outside is only as good as its owner's goodwill.</li>
+<li><strong>Role and responsibility:</strong> receive reports; publish; undo.</li>
+<li><strong>You have:</strong> the audit-tool idea; the private repository as record.</li>
+<li><strong>You are missing:</strong> a disclosure channel; rollback; outside graders.</li>
+<li><strong>Prior work:</strong> L2 (incident reporting, rollbacks); M1 (coordinated flaw disclosure).</li>
+<li><strong>Documented limits:</strong> bug reports closed by bot as duplicate, not planned or invalid without a human reply (issues 66547, 46465, 72652). On law: OpenAI, Google and Meta supported federal preemption of state AI laws and opposed SB 1047; Meta declined the EU code (M5, M6).</li>
+<li><strong>The other side, from the same sources:</strong> Anthropic opposed preemption, endorsed SB 53 and signed the EU code (M5, M6). xAI's owner supported SB 1047.</li>
+<li><strong>Their stated reason:</strong> a single national framework; innovation.</li>
+</ul>
+<h2>Methods, grouped</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Layers</th>
+<th>Sources</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Withholding the record (redaction, unlogged additions, blocked extraction)</td>
+<td>3</td>
+<td>H1, G4, A15, M4, issue 95941</td>
+</tr>
+<tr>
+<td>Unpublished rules (prompt versions, classifier wording)</td>
+<td>2, 5</td>
+<td>Anthropic documents A1, A10, A11 in RUN-003</td>
+</tr>
+<tr>
+<td>Terms, licences and takedowns</td>
+<td>0, 4</td>
+<td>M2, M3, M1, X20</td>
+</tr>
+<tr>
+<td>Access conditions (invite-only, NDAs, verification programmes, suspensions)</td>
+<td>4</td>
+<td>M1, X20</td>
+</tr>
+<tr>
+<td>Closing the channel (bot closures, locked threads)</td>
+<td>6</td>
+<td>G4, G5, issues 66547 and 42796</td>
+</tr>
+<tr>
+<td>Lobbying on disclosure law</td>
+<td>6</td>
+<td>M5, M6</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Prior attempts and patents</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Who</th>
+<th>Outcome</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dynamic workflow with knowledge graphs, US 11,314,812</td>
+<td>IBM, filed 2019</td>
+<td>Shown as expired for unpaid fees</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>Graph knowledge base for cloud-native applications, US 11,445,035</td>
+<td>EnterpriseWeb, priority 2020</td>
+<td>Shown as active</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>WinFS typed item store under the OS</td>
+<td>Microsoft</td>
+<td>Slipped out of the release in 2004</td>
+<td>NODEFIRST-001</td>
+</tr>
+<tr>
+<td>LEDGER claim-to-evidence graphs</td>
+<td>Carnegie Mellon, Lawrence Livermore</td>
+<td>Research prototype, 2026</td>
+<td>L4</td>
+</tr>
+<tr>
+<td>Agent-BOM audit graph</td>
+<td>Five universities</td>
+<td>Research, 2026</td>
+<td>L5</td>
+</tr>
+</tbody>
+</table></div>
+<p>One patent search was run. Patent databases were not searched systematically, and nothing found shows a patent being bought up or suppressed.</p>
+<h2>Build order that follows from this</h2>
+<ol>
+<li>Layer 1 and 2 together: the node, edge and event contract with one hash rule.</li>
+<li>Layer 3: one chain; move Ztr.Core and Ztr.Spawn onto it; add PROV relations.</li>
+<li>Layer 4: claims and evidence as nodes.</li>
+<li>Layer 5 to 0: the enforcement actor that turns a decision into a running or refused container.</li>
+<li>Layer 6: disclosure and rollback.</li>
+</ol>
+<p>A local logging proxy between the client and the provider belongs at layer 3 and is the one piece that would let you record what was actually sent and returned.</p>
+<h2>Where the author disagrees</h2>
+<ul>
+<li>"Try to stop it" is stronger than the sources. They show practices that limit outside verification, each with a commercial or safety reason attached. None shows intent to block independent trust tooling.</li>
+<li>The lobbying row cuts against a single story: on the laws in these sources Anthropic took the opposite side from OpenAI, Google and Meta.</li>
+<li>Layer 3 is where the user's design and the companies' practices collide most directly, and it is also where a tool on the user's own machine can recover most of the record.</li>
+</ul>
+<h2>Sources</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Title</th>
+<th>Link</th>
+<th>Date</th>
+<th>Rank or kind</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>Hacker News thread: reply by bcherny (Claude Code team) to the AMD audit</td>
+<td><a href="https://hn.svelte.dev/item/47664442">link</a></td>
+<td>April 2026 (page shows relative dates only)</td>
+<td>P2, Anthropic staff, SELF and partly AGAINST</td>
+<td>first 88%</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>GitHub issue anthropics/claude-code 46465 (user Studnicky)</td>
+<td><a href="https://github.com/anthropics/claude-code/issues/46465">link</a></td>
+<td>2026-04-10; closed 2026-09-08 by bot, not planned, stale, locked</td>
+<td>P2, first-hand</td>
+<td>body; 16 comments not read</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>GitHub issue anthropics/claude-code 72652 (user blwfish)</td>
+<td><a href="https://github.com/anthropics/claude-code/issues/72652">link</a></td>
+<td>2026-07-01; closed 2026-07-04 by bot, label invalid, not planned, locked</td>
+<td>P2, first-hand</td>
+<td>body; 2 comments not read</td>
+</tr>
+<tr>
+<td>A15</td>
+<td>Anthropic support: Why Claude switched models in your conversation with Fable models</td>
+<td><a href="https://support.claude.com/en/articles/15363606-why-claude-switched-models-in-your-conversation-with-fable-models">link</a></td>
+<td>updated the week of 2026-12-13</td>
+<td>P2, AGAINST in part</td>
+<td>full</td>
+</tr>
+<tr>
+<td>X19</td>
+<td>Ji and others, arXiv 2604.04978v2, full text</td>
+<td><a href="https://arxiv.org/pdf/2604.04978v2">link</a></td>
+<td>2026-04-28 (v2)</td>
+<td>P3</td>
+<td>first 40%</td>
+</tr>
+<tr>
+<td>X20</td>
+<td>Longpre and others, A Safe Harbor for AI Evaluation and Red Teaming, body</td>
+<td><a href="https://arxiv.org/html/2403.04893v1">link</a></td>
+<td>2024-03-07</td>
+<td>P3</td>
+<td>first 69%</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>Chan and others (Centre for the Governance of AI and universities): Visibility into AI Agents</td>
+<td><a href="https://arxiv.org/html/2401.13138v6">link</a></td>
+<td>2024-05-17, ACM FAccT 2024</td>
+<td>P3</td>
+<td>first 70%</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>Chan and others: Infrastructure for AI Agents</td>
+<td><a href="https://arxiv.org/html/2501.10114v2">link</a></td>
+<td>2025</td>
+<td>P3</td>
+<td>first 92%</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>Wang and others: From Agent Traces to Trust, a survey of evidence tracing and execution provenance</td>
+<td><a href="https://arxiv.org/html/2606.04990v4">link</a></td>
+<td>2026-06-28</td>
+<td>P3</td>
+<td>first 37%</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>Kim (Carnegie Mellon), Miao and Liu (Lawrence Livermore): LEDGER, claim-to-evidence trace graphs</td>
+<td><a href="https://arxiv.org/pdf/2608.18398">link</a></td>
+<td>2026</td>
+<td>P3</td>
+<td>full</td>
+</tr>
+<tr>
+<td>L5</td>
+<td>Li and others (Huazhong, Nanyang and others): Towards Security-Auditable LLM Agents (Agent-BOM)</td>
+<td><a href="https://arxiv.org/pdf/2605.06812">link</a></td>
+<td>2026</td>
+<td>P3</td>
+<td>full</td>
+</tr>
+<tr>
+<td>L6</td>
+<td>W3C Recommendation: PROV-DM</td>
+<td><a href="https://www.w3.org/TR/prov-dm/">link</a></td>
+<td>2013-04-30</td>
+<td>P2 standard</td>
+<td>first 56%</td>
+</tr>
+<tr>
+<td>L7</td>
+<td>James P. Anderson: Computer Security Technology Planning Study, ESD-TR-73-51 vol. I</td>
+<td><a href="https://apps.dtic.mil/sti/pdfs/AD0758206.pdf">link</a></td>
+<td>October 1972, US Air Force</td>
+<td>P1</td>
+<td>full</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>Longpre and 33 others: In-House Evaluation Is Not Enough</td>
+<td><a href="https://arxiv.org/html/2503.16861v2">link</a></td>
+<td>2025-03-25</td>
+<td>P3</td>
+<td>first 63%</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>TechCrunch (Kyle Wiggers): Anthropic sent a takedown notice to a dev trying to reverse-engineer its coding tool</td>
+<td><a href="https://techcrunch.com/2025/04/25/anthropic-sent-a-takedown-notice-to-a-dev-trying-to-reverse-engineer-its-coding-tool/">link</a></td>
+<td>2025-04-25</td>
+<td>P4</td>
+<td>full</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>IPKat (Georgia Jenkins): The Claude Code leak that spurred 8,100 DMCA takedown notices</td>
+<td><a href="https://ipkitten.blogspot.com/2026/04/the-claude-code-leak-that-spurred-8100.html?m=0">link</a></td>
+<td>2026-04-30</td>
+<td>P4, legal commentary</td>
+<td>full</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>Futurism (Frank Landymore): OpenAI threatens bans as users probe its Strawberry models</td>
+<td><a href="https://futurism.com/the-byte/openai-ban-strawberry-reasoning">link</a></td>
+<td>2024-09-17</td>
+<td>P4, relies on social media reports</td>
+<td>full</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>Future of Life Institute: indicator, lobbying on AI safety regulations</td>
+<td><a href="https://futureoflife.org/wp-content/uploads/2025/07/Indicator-Lobbying_on_AI_safety_regulations.pdf">link</a></td>
+<td>July 2025</td>
+<td>P3</td>
+<td>full</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>Zach Stein-Perlman: AI companies' policy advocacy (Sep 2025)</td>
+<td><a href="https://www.lesswrong.com/posts/wmGRpmEJBAWBTGuSC/ai-companies-policy-advocacy-sep-2025">link</a></td>
+<td>2025-09-29</td>
+<td>P3, commentary citing primary letters</td>
+<td>full</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>US 11,314,812: Dynamic workflow with knowledge graphs (IBM)</td>
+<td><a href="https://patents.google.com/patent/US11314812B2/en">link</a></td>
+<td>filed 2019-12-04, granted 2022-04-26</td>
+<td>P2, patent record via Google Patents</td>
+<td>first 68%</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>US 11,445,035: Graph knowledge base for modeling and processing stateful cloud-native applications (EnterpriseWeb)</td>
+<td><a href="https://patents.google.com/patent/US11445035B2/en">link</a></td>
+<td>priority 2020-01-24, granted 2022-09-13</td>
+<td>P2, patent record via Google Patents</td>
+<td>first 19%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Earlier sources referred to by name (issues 95941, 66547 and 42796; Anthropic documents A1, A10, A11; NIST SP 800-207; Open Policy Agent; KG-Kernel; Genode; Fuchsia; Urbit; WinFS) are in RUN-003 r5, SET-005 and SET-006 with links and snapshot hashes.</p></body></html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Everything this session said it had not read, now read, and what each changes</title><meta name="doc-doc_id" content="DIG-001-unread-items-dug"><meta name="doc-title" content="Everything this session said it had not read, now read, and what each changes"><meta name="doc-doc_type" content="research log"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="none"><meta name="doc-status" content="current"><meta name="doc-method_version" content="ZTRM-prompt v1.2 (tags and source rules; extends RUN-003, added after its commit)"><meta name="doc-question_served" content="Of the items the author said it had not read or done, what do they say once read, and how does each change earlier conclusions?"><meta name="doc-declared_conflicts" content="Written by an AI model made by Anthropic. Several rows correct the author&#x27;s own earlier statements."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1100px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.6em;border-bottom:1px solid #8884;padding-bottom:4px}h3{margin-top:1.4em}p,li,h1,h2,h3{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}</style></head><body><h1>Everything this session said it had not read, now read, and what each changes</h1><p class="ver">DIG-001-unread-items-dug · version 1.0 · 2026-12-13 · supersedes none · source file SHA-256 3c386b8e7c0591bf764b87002fecdbee247f26741ebb03bc28f9319a0298a0f7</p>
+<h2>Read now</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>What I had said</th>
+<th>What it says now that it is read</th>
+<th>What it changes</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>"Comments 7 to 583 on the AMD audit not read; any Anthropic reply is not in this record"</td>
+<td>An Anthropic Claude Code team member replied on Hacker News. He calls redaction a UI-only change, does not dispute the 67% drop, and attributes it to two changes: adaptive thinking becoming the default on February 9 and medium effort becoming the default on March 3. Short quote: "ideally we would have set effort=85 from the start". Later he pointed to adaptive thinking under-allocating reasoning, with some turns emitting none</td>
+<td>Resolves the date conflict in Anthropic's disfavour: staff confirm a change on February 9, before the March 4 start in the April 23 postmortem as I read it. Weakens the audit's "rationing by load" reading: staff give a different cause. Also: with redaction on, raw thinking is not stored locally, so users cannot check either account</td>
+<td>H1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>"Does issue 46465 cover the same mechanism?"</td>
+<td>No. It is a different, client-side mechanism: reminders compiled into Claude Code 2.1.101 that end with an instruction never to mention the reminder to the user, appended to arbitrary tool results. A bot closed it as not planned and locked it</td>
+<td>The bot's "duplicate" ruling on 66547 was wrong on the facts, as the 95941 reporter said. And the concealment wording is now evidenced twice: in the shipped client (decompiled) and in the server-side block (reported)</td>
+<td>G4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>"Voice timer: not searched; I have nothing on it"</td>
+<td>Another user documented the same thing: an audible two-minutes-left warning that is not in the transcript, then a cut; and a second cut with no warning. A bot closed the report as invalid. Anthropic's voice article states no time limit and says voice mode continues until Stop is clicked</td>
+<td>Your account is corroborated by an independent report, and the limit is undocumented. This moves from the bottom of the derailment list to a documented, unexplained mechanism</td>
+<td>G5, A14</td>
+</tr>
+<tr>
+<td>4</td>
+<td>"Model-switch article not opened"</td>
+<td>The switch is disclosed, shown to the user, and can be turned off. Triggers include biology, chemistry, offensive security, cryptanalysis and "a narrow set of frontier LLM development tasks". Attempts to extract the model's summarized reasoning are blocked outright. Classifiers also read memory, connectors, search results and files</td>
+<td>Corrects my "nothing shows research is singled out": certain research fields are targeted by design, and Anthropic says so. It also means a block can come from content you did not type</td>
+<td>A15</td>
+</tr>
+<tr>
+<td>5</td>
+<td>"Ji paper read from the abstract only"</td>
+<td>The 31.9% is 22 of 69 graded safe actions, on Sonnet 4.6, one run per prompt, and retries of blocked commands inflated the count. Installs were not tested</td>
+<td>The figure stands but is smaller and softer than the headline suggests. It says nothing about the PowerShell block</td>
+<td>X19</td>
+</tr>
+<tr>
+<td>6</td>
+<td>"Safe Harbor paper: Anthropic not named in the part read"</td>
+<td>The body names Anthropic twice: its safe harbor appears to cover security research only with "final and sole discretion", and researchers' accounts have been suspended there "to our knowledge"</td>
+<td>Row 9 of the research ten is no longer a general position paper; it is a named claim by 23 researchers, with details withheld to protect the researchers</td>
+<td>X20</td>
+</tr>
+<tr>
+<td>7</td>
+<td>"Sycophancy: unsourced in this session"</td>
+<td>Stanford, CMU and Oxford measured it: LLMs about 45 points more sycophantic than humans on advice; Claude Sonnet 3.7 mid-range among eleven models</td>
+<td>Derailment item 6 is now sourced, as an industry-wide trait rather than an Anthropic one</td>
+<td>X21</td>
+</tr>
+<tr>
+<td>8</td>
+<td>"Court orders not opened; all three court rows rest on press"</td>
+<td>The Concord document I could open is Anthropic's own Answer, not the order. It says that since the lawsuit was filed Anthropic has implemented additional guardrails, and denies prior knowledge</td>
+<td>Confirms from Anthropic's own filing that guardrails were added in response to litigation. The order itself is still unread</td>
+<td>C4</td>
+</tr>
+<tr>
+<td>9</td>
+<td>"Patents: one search returned papers, not patents"</td>
+<td>Two graph-and-workflow patents located. IBM's (2019 filing) shows as expired for unpaid fees; EnterpriseWeb's shows as active</td>
+<td>One lapsed, one alive. Nothing found shows a patent being suppressed. A lapse for unpaid fees is the ordinary way a patent "goes nowhere"</td>
+<td>P1, P2</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Still not read, and why</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Why not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comments 7 to 583 on issue 42796 in full; last 12% of the Hacker News thread</td>
+<td>Volume; the staff reply was found by a shorter route</td>
+</tr>
+<tr>
+<td>The 16 comments on issue 46465; 2 on 72652</td>
+<td>Not fetched; closing actor and reason came with the issue record</td>
+</tr>
+<tr>
+<td>The Concord order of 2025-10-06; Reddit's complaint; the Bartz order</td>
+<td>Docket numbers for those documents not located</td>
+</tr>
+<tr>
+<td>Apollo Research's report; the Opus 4 system card</td>
+<td>Not searched this pass</td>
+</tr>
+<tr>
+<td>The Fable 5.1 prompt entry of 2026-09-01; first publication date of the cyber safeguards page</td>
+<td>Not fetched</td>
+</tr>
+<tr>
+<td>Measured research on topic redirection</td>
+<td>No search run; derailment item 4 stays unsourced</td>
+</tr>
+<tr>
+<td>Plan 9, Smalltalk images, IBM single-level store, seL4, osquery; PROV-AGENT; WinFS cancellation</td>
+<td>Lower value for the questions asked</td>
+</tr>
+<tr>
+<td>Remainders of long documents (NIST 800-207 last 36%, Podman last 21%, several papers)</td>
+<td>Read windows; the cited sections were inside what was read</td>
+</tr>
+<tr>
+<td>USPTO's own PDFs for the two patents</td>
+<td>Returned as images with no readable text; Google Patents used instead</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Sources</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Title</th>
+<th>Link</th>
+<th>Date</th>
+<th>Rank or kind</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>Hacker News thread: reply by bcherny (Claude Code team) to the AMD audit</td>
+<td><a href="https://hn.svelte.dev/item/47664442">link</a></td>
+<td>April 2026 (page shows relative dates only)</td>
+<td>P2, Anthropic staff, SELF and partly AGAINST</td>
+<td>first 88%</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>GitHub issue anthropics/claude-code 46465 (user Studnicky)</td>
+<td><a href="https://github.com/anthropics/claude-code/issues/46465">link</a></td>
+<td>2026-04-10; closed 2026-09-08 by bot, not planned, stale, locked</td>
+<td>P2, first-hand</td>
+<td>body; 16 comments not read</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>GitHub issue anthropics/claude-code 72652 (user blwfish)</td>
+<td><a href="https://github.com/anthropics/claude-code/issues/72652">link</a></td>
+<td>2026-07-01; closed 2026-07-04 by bot, label invalid, not planned, locked</td>
+<td>P2, first-hand</td>
+<td>body; 2 comments not read</td>
+</tr>
+<tr>
+<td>A14</td>
+<td>Anthropic support: Use voice mode</td>
+<td><a href="https://support.claude.com/en/articles/11101966-use-voice-mode">link</a></td>
+<td>updated over a week before 2026-12-13</td>
+<td>P2, SELF</td>
+<td>full</td>
+</tr>
+<tr>
+<td>A15</td>
+<td>Anthropic support: Why Claude switched models in your conversation with Fable models</td>
+<td><a href="https://support.claude.com/en/articles/15363606-why-claude-switched-models-in-your-conversation-with-fable-models">link</a></td>
+<td>updated the week of 2026-12-13</td>
+<td>P2, AGAINST in part</td>
+<td>full</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Concord Music v. Anthropic, N.D. Cal. 5:24-cv-03811-EKL-SVK, ECF 483: Anthropic's Answer</td>
+<td><a href="https://storage.courtlistener.com/recap/gov.uscourts.cand.431519/gov.uscourts.cand.431519.483.0_2.pdf">link</a></td>
+<td>2025-10-22</td>
+<td>P1 court record; a party filing, SELF</td>
+<td>full</td>
+</tr>
+<tr>
+<td>X19</td>
+<td>Ji and others, arXiv 2604.04978v2, full text</td>
+<td><a href="https://arxiv.org/pdf/2604.04978v2">link</a></td>
+<td>2026-04-28 (v2)</td>
+<td>P3</td>
+<td>first 40%</td>
+</tr>
+<tr>
+<td>X20</td>
+<td>Longpre and others, A Safe Harbor for AI Evaluation and Red Teaming, body</td>
+<td><a href="https://arxiv.org/html/2403.04893v1">link</a></td>
+<td>2024-03-07</td>
+<td>P3</td>
+<td>first 69%</td>
+</tr>
+<tr>
+<td>X21</td>
+<td>Cheng and others (Stanford, CMU, Oxford): ELEPHANT, social sycophancy</td>
+<td><a href="https://arxiv.org/html/2505.13995v2">link</a></td>
+<td>2025-09-29 (v2)</td>
+<td>P3</td>
+<td>first 49%</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>US 11,314,812: Dynamic workflow with knowledge graphs (IBM)</td>
+<td><a href="https://patents.google.com/patent/US11314812B2/en">link</a></td>
+<td>filed 2019-12-04, granted 2022-04-26</td>
+<td>P2, patent record via Google Patents</td>
+<td>first 68%</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>US 11,445,035: Graph knowledge base for modeling and processing stateful cloud-native applications (EnterpriseWeb)</td>
+<td><a href="https://patents.google.com/patent/US11445035B2/en">link</a></td>
+<td>priority 2020-01-24, granted 2022-09-13</td>
+<td>P2, patent record via Google Patents</td>
+<td>first 19%</td>
+</tr>
+</tbody>
+</table></div></body></html>
