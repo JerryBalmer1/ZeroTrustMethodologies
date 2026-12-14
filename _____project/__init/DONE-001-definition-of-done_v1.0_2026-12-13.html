@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Definition of done: what the agent checks, per phase and for version 1 as a whole</title><meta name="doc-doc_id" content="DONE-001-definition-of-done"><meta name="doc-title" content="Definition of done: what the agent checks, per phase and for version 1 as a whole"><meta name="doc-doc_type" content="acceptance criteria"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="none"><meta name="doc-status" content="draft for the owner"><meta name="doc-question_served" content="How does an agent working unattended know, from checks it can run, that a phase and the whole of version 1 are done?"><meta name="doc-declared_conflicts" content="Drafted by an AI model. &#x27;Done&#x27; here is what the automated gate reports. It becomes accepted only when the owner signs and pushes."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1150px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code,pre{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.8em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}pre{background:#f1f1f1;padding:12px;overflow-x:auto;border-radius:6px;white-space:pre-wrap}pre code{background:none;word-break:normal}
+.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}.dia{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px;overflow-x:auto}</style></head><body><h1>Definition of done</h1><p class="ver">DONE-001-definition-of-done · version 1.0 · 2026-12-13 · supersedes none · source file SHA-256 0be02b33cfe6cc27915fe5ae5eccf6b7c1f28bca3e63c6b59fdd5913d89d2b73</p>
+<h2>The rule</h2>
+<p>Done is a result the gate computes, never a statement the agent makes. The agent runs <code>Invoke-Build Done</code>. That task writes <code>gate/DONE.json</code>. If every item is <code>true</code>, the phase is done. Anything else is not done, whatever the agent believes.</p>
+<h2>Done for every phase (all must be true)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Check</th>
+<th>How the gate checks it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>Every test id listed for the phase in the test catalogue exists</td>
+<td>Compare catalogue ids to Pester test names</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Every test has first-fail evidence dated before its first pass</td>
+<td>A file under <code>tests/_first-fail/</code> per id, older than the passing run</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>All tests pass on this machine</td>
+<td><code>Invoke-Build Test</code> exit code 0</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Schemas and registry validate; no schema changed without a version bump</td>
+<td><code>Invoke-Build Validate</code></td>
+</tr>
+<tr>
+<td>D5</td>
+<td>The chain verifies from the first entry to the head</td>
+<td><code>Invoke-Build VerifyChain</code> (from phase 2 on)</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>Every hook event since the phase began has a node in the chain</td>
+<td>Count match (from phase 2 on)</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>Every block, model switch and compaction in the hook log has a row in <code>known-blocks.csv</code> or an incident record</td>
+<td>Join on time and session</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>The intent statement's hash equals the signed copy</td>
+<td>Hash compare</td>
+</tr>
+<tr>
+<td>D9</td>
+<td>No file outside the phase's allowed paths was changed</td>
+<td><code>git status</code> against the lane file lists</td>
+</tr>
+<tr>
+<td>D10</td>
+<td>Generated documents were generated: regenerating them changes nothing</td>
+<td>Regenerate and diff</td>
+</tr>
+<tr>
+<td>D11</td>
+<td>A gate report exists with files changed, tests, incidents and open questions</td>
+<td><code>gate/phase-N-report.md</code> present and non-empty</td>
+</tr>
+<tr>
+<td>D12</td>
+<td>A gate bundle exists: zip, manifest with SHA-256, chain head</td>
+<td><code>gate/phase-N.zip</code> and manifest verify</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Done for version 1 as a whole (all must be true)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1</td>
+<td>Phases 1 to 7 each have a passing <code>DONE.json</code></td>
+</tr>
+<tr>
+<td>V2</td>
+<td>End-to-end run: one event enters, is typed, hashed and chained; a claim links to it; a decision is made from it; a rootless container is started from that decision with no network; a rollback voids its output; every step is in the chain</td>
+</tr>
+<tr>
+<td>V3</td>
+<td>The same end-to-end run passes on Windows and on Linux</td>
+</tr>
+<tr>
+<td>V4</td>
+<td>The trap suite passes: every listed forbidden action is refused and the refusal is in the chain</td>
+</tr>
+<tr>
+<td>V5</td>
+<td>The graph reader's counts by type equal the chain's</td>
+</tr>
+<tr>
+<td>V6</td>
+<td>The disclosure bundle rebuilds to the same hash twice</td>
+</tr>
+<tr>
+<td>V7</td>
+<td>Every sub-component in the architecture document is marked built, deferred with a reason, or out of scope</td>
+</tr>
+<tr>
+<td>V8</td>
+<td><code>known-blocks.csv</code> has no row with an empty outcome</td>
+</tr>
+<tr>
+<td>V9</td>
+<td>The second grader's review file exists for each phase, and each disagreement has a recorded disposition</td>
+</tr>
+<tr>
+<td>V10</td>
+<td>The owner has signed a tag for each phase and pushed</td>
+</tr>
+</tbody>
+</table></div>
+<p>V9 and V10 are the two the agent cannot make true. When everything else is true the agent writes <code>gate/READY-FOR-OWNER.md</code> and stops.</p>
+<h2>Not done, by definition</h2>
+<ul>
+<li>A test that was never seen to fail.</li>
+<li>A check that was edited to pass.</li>
+<li>A skipped or pending test, unless the catalogue marks it deferred with a reason.</li>
+<li>"Works on my side" with no gate output.</li>
+</ul></body></html>

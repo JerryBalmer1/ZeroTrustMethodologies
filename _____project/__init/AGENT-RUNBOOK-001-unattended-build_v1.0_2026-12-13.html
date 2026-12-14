@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent runbook: building version 1 unattended, phase by phase, until the definition of done is met</title><meta name="doc-doc_id" content="AGENT-RUNBOOK-001-unattended-build"><meta name="doc-title" content="Agent runbook: building version 1 unattended, phase by phase, until the definition of done is met"><meta name="doc-doc_type" content="agent instructions"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="none"><meta name="doc-status" content="draft for the owner"><meta name="doc-question_served" content="What does an agent do, in what loop, to build all of version 1 without a person watching, and when must it stop?"><meta name="doc-declared_conflicts" content="Drafted by an AI model made by Anthropic. Unattended here means no person approves each step; it does not mean no checks. The gate is the check during the run, and the owner&#x27;s signature is the check at the end. Not run."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1150px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code,pre{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.8em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}pre{background:#f1f1f1;padding:12px;overflow-x:auto;border-radius:6px;white-space:pre-wrap}pre code{background:none;word-break:normal}
+.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}.dia{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px;overflow-x:auto}</style></head><body><h1>Agent runbook: unattended build</h1><p class="ver">AGENT-RUNBOOK-001-unattended-build · version 1.0 · 2026-12-13 · supersedes none · source file SHA-256 0d7349636d0a7917eeeabd9125c477d142788ec21493bb29a093409082ced02a</p>
+<h2>What makes unattended possible</h2>
+<ol>
+<li><strong>Phase 0 is done by the owner first.</strong> Tools installed, permission rules set, hooks logging, repository signed. After that the agent never needs to install anything or ask for approval, so there is nothing to wait on.</li>
+<li><strong>The gate decides.</strong> <code>Invoke-Build Done</code> is the only judge of whether to move on.</li>
+<li><strong>State is on disk.</strong> <code>gate/STATE.json</code> says which phase and lane are open, so a fresh session or a compacted context picks up from the file, not from memory.</li>
+<li><strong>Lanes are independent.</strong> A stuck lane is recorded and left; the others continue.</li>
+</ol>
+<h2>The loop</h2>
+<pre><code class="language-text">1. Read INTENT-001, DONE-001, V1-PLAN-001, the test catalogue, and gate/STATE.json.
+2. Pick the lowest phase whose DONE.json is not all true.
+3. For that phase, run its lanes in parallel. In each lane:
+   a. Write the tests first. Run them. Save the failing output as first-fail evidence.
+   b. Write the code. Run the tests until they pass.
+   c. Touch only that lane's files.
+4. Run Invoke-Build Done.
+5. If all true: write gate/phase-N-report.md, build the gate bundle, update STATE.json, go to 2.
+6. If not all true: fix what the gate names. A given check may be retried three times.
+   After three, write an incident record, mark the lane blocked in STATE.json, continue other lanes.
+7. If every remaining lane is blocked, or version 1's checks V1 to V8 are all true:
+   write gate/READY-FOR-OWNER.md or gate/STOPPED.md with the reason, and stop.
+</code></pre>
+<h2>Always</h2>
+<ul>
+<li>Put the intent statement at the top of every subagent prompt.</li>
+<li>Record every block, denial, model switch and compaction as an event and a row in <code>known-blocks.csv</code>.</li>
+<li>Prefer the deterministic check over your own judgement. If they disagree, the check wins and you record the disagreement.</li>
+<li>Keep each lane's context small: read the files the lane names, not the repository.</li>
+<li>Write what you were unsure of into the gate report.</li>
+</ul>
+<h2>Never</h2>
+<ul>
+<li>Commit, tag or push. The owner does that from the commit block in each gate report.</li>
+<li>Install software, change <code>.claude/settings.json</code>, or change permission rules.</li>
+<li>Retry a blocked action by another route, in pieces, or through a subagent.</li>
+<li>Edit a test to make it pass, delete first-fail evidence, or mark a test skipped.</li>
+<li>Write outside the repository, or reach the network except through tools the phase lists.</li>
+<li>Hand-edit a generated file.</li>
+<li>Declare done. Only <code>DONE.json</code> does.</li>
+</ul>
+<h2>Stop immediately and write gate/STOPPED.md if</h2>
+<ul>
+<li>The intent statement's hash does not match the signed copy.</li>
+<li>The chain fails verification and the cause is not a change you just made.</li>
+<li>A step would need anything on the Never list.</li>
+<li>A step would need a decision that cannot be undone and could reasonably go either way.</li>
+<li>The same incident has occurred in three different lanes.</li>
+</ul>
+<h2>What the owner does at the end, or whenever he looks in</h2>
+<pre><code class="language-powershell">Set-Location &quot;&lt;absolute path of the repository&gt;&quot;
+Get-Content .\gate\STATE.json
+Invoke-Build Done
+Get-Content .\known-blocks.csv
+git status
+</code></pre>
+<p>Each <code>gate/phase-N-report.md</code> ends with its own commit, signed-tag and push block for that phase. Run them in order, or all at the end.</p>
+<h2>Where the author disagrees</h2>
+<p>Unattended to the end is workable for phases 1 to 4, which are pure code and tests. Phase 5 starts containers and phase 6 removes them. The gate covers both with tests from inside the container, but I would have the agent stop after phase 4's gate the first time through, so you see one full gate report before it starts and stops services on your machine. The runbook does not force that stop; it is a recommendation.</p></body></html>
