@@ -1,0 +1,30 @@
+
+Id  Result Check
+--  ------ -----
+C1  PASS   all 1 valid vectors match the reference bytes and hash
+C2  PASS   all 1 invalid vectors are rejected
+H1  FAIL   an untouched chain verifies against its head
+H2  PASS   no expected head means not valid (fail closed)
+H3  FAIL   an edited entry is detected
+H4  PASS   a deleted middle entry is detected
+H5  PASS   reordered entries are detected
+H6  FAIL   a truncated tail is detected by the head check
+H7  FAIL   a truncated tail WOULD pass if the old head were trusted (why the signed head is needed)
+H8  FAIL   an appended forged entry with a wrong link is detected
+H9  PASS   a missing chain file is not valid
+H10 PASS   a non-UTC or sub-second time is refused at append
+H11 PASS   an event with no actor is refused at append
+R1  FAIL   8 writers x 25 appends give one unforked chain of 200
+E1  FAIL   a logged decision under a manifest rule, with derived unit text, is allowed
+E2  FAIL   a decision hash that is not in the chain is refused
+E3  FAIL   a record that is not a start action is refused
+E4  FAIL   a decision naming a rule outside the signed manifest is refused
+E5  FAIL   unit text with the network opened is refused
+E6  FAIL   unit text with an added volume is refused
+E7  FAIL   a wrong chain head is refused
+E8  FAIL   a rule file edited after the manifest was signed is refused
+E9  FAIL   a tampered chain is refused even with a real decision hash
+E10 PASS   the derived unit has no Volume, Mount, AddCapability or PodmanArgs line
+
+
+PASS 9 of 24

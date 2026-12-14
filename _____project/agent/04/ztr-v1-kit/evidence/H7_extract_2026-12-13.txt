@@ -1,0 +1,7 @@
+source_no: H7
+title: OWASP Threat Modeling Cheat Sheet
+url: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
+retrieved: 2026-12-13 (this session)
+NOTE: the author's condensed transcription of what the tool returned. Not original page bytes.
+
+OWASP Threat Modeling Cheat Sheet. Four questions: what are we working on, what can go wrong, what are we going to do about it, did we do a good enough job. Steps: system modeling with trust boundaries; threat identification (STRIDE); response: mitigate, eliminate, transfer, accept; review and validation.

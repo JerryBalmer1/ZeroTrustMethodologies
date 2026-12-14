@@ -1,0 +1,19 @@
+# Quadlet unit template for a ztr service (rootless: ~/.config/containers/systemd/). Produced by ConvertTo-ZtrUnitText. Do not hand-edit.
+[Unit]
+Description=ztr-svc-<target> decision <decision hash>
+
+[Container]
+Image=<name>@sha256:<64 hex>      # must be digest-pinned AND listed in the signed image manifest
+ContainerName=ztr-svc-<target>
+Network=none
+ReadOnly=true
+ReadOnlyTmpfs=true
+DropCapability=all
+NoNewPrivileges=true
+PidsLimit=256
+User=65534
+Label=ztr.decision=<decision hash>
+# Deliberately absent: Volume=, Mount=, AddCapability=, PodmanArgs=, SeccompProfile=, SecurityLabelDisable=, Unmask=.
+
+[Service]
+Restart=on-failure

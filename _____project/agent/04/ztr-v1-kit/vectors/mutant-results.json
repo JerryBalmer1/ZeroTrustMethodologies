@@ -1,0 +1,80 @@
+{
+ "M1 does not sort keys": [
+  "nested objects sorted at every level",
+  "upper before lower in key order",
+  "accepts: float",
+  "accepts: exponent",
+  "accepts: null",
+  "accepts: negative zero",
+  "accepts: integer past 2^53-1",
+  "accepts: string in NFD",
+  "accepts: key with underscore",
+  "accepts: key starting with digit",
+  "accepts: non-ASCII key",
+  "accepts: duplicate key",
+  "accepts: nested null",
+  "accepts: nested float"
+ ],
+ "M2 escapes non-ASCII": [
+  "non-ASCII value in NFC, kept as UTF-8",
+  "astral character"
+ ],
+ "M3 keeps the hash field": [
+  "hash field ignored when present",
+  "accepts: top level array"
+ ],
+ "M4 lenient parser (floats, null, duplicates)": [
+  "accepts: float",
+  "accepts: exponent",
+  "accepts: null",
+  "accepts: negative zero",
+  "accepts: integer past 2^53-1",
+  "accepts: string in NFD",
+  "accepts: key with underscore",
+  "accepts: key starting with digit",
+  "accepts: non-ASCII key",
+  "accepts: duplicate key",
+  "accepts: nested null",
+  "accepts: nested float"
+ ],
+ "M5 normalizes NFD instead of rejecting": [
+  "accepts: string in NFD"
+ ],
+ "M6 default separators": [
+  "nested objects sorted at every level",
+  "same, keys reversed",
+  "arrays keep their order",
+  "array order differs, so hash differs",
+  "hash field ignored when present",
+  "hash field absent",
+  "non-ASCII value in NFC, kept as UTF-8",
+  "control characters escaped",
+  "quote and backslash escaped",
+  "largest safe integer",
+  "negative integer",
+  "booleans",
+  "empty object and array",
+  "insignificant whitespace in input",
+  "same without whitespace",
+  "upper before lower in key order",
+  "astral character"
+ ],
+ "M7 sorts arrays too": [
+  "arrays keep their order",
+  "accepts: null",
+  "accepts: string in NFD",
+  "accepts: key with underscore",
+  "accepts: key starting with digit",
+  "accepts: non-ASCII key",
+  "accepts: nested null"
+ ],
+ "M8 case-insensitive key sort": [
+  "upper before lower in key order",
+  "accepts: null",
+  "accepts: string in NFD",
+  "accepts: key with underscore",
+  "accepts: key starting with digit",
+  "accepts: non-ASCII key",
+  "accepts: nested null"
+ ]
+}

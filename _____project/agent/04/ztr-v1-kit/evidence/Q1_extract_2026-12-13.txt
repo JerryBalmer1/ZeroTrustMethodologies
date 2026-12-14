@@ -1,0 +1,7 @@
+source_no: Q1
+title: Anthropic, Claude Code: Hooks reference
+url: https://code.claude.com/docs/en/hooks
+retrieved: 2026-12-13 (this session)
+NOTE: the author's condensed transcription of what the tool returned. Not original page bytes.
+
+Hooks reference, characters 200,000 to 300,000. SubagentStart: agent_id, agent_type; cannot block subagent creation; can add additionalContext. PreCompact: trigger, custom_instructions; can block. PostCompact: no decision control. Stop: can block. PreModelSwitch: from_model, to_model, source; exit 2 or decision block cancels the switch; does not run for switches Claude Code makes itself such as automatic fallback or resume. Interactive sessions hold back hooks from every settings file until the trust dialog is accepted. UserPromptExpansion and PreSkillShellCommand were not in this part.

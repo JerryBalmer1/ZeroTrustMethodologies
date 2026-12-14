@@ -1,0 +1,78 @@
+{
+  "rule": "RFC 8785 JSON Canonicalization Scheme, restricted: integers and strings only, ASCII property names; the hash field is removed before canonicalizing; SHA-256 over the UTF-8 bytes; lowercase hex",
+  "computedWith": "Python 3.13 json.dumps(sort_keys=True, separators=(',',':'), ensure_ascii=False)",
+  "vectors": [
+    {
+      "name": "base",
+      "record": {
+        "id": "n-0001",
+        "type": "source",
+        "typeVersion": 1,
+        "actor": "jerry",
+        "model": "none",
+        "provider": "none",
+        "time": "2026-12-13T00:00:00Z",
+        "data": {
+          "title": "Example source",
+          "rank": "P2"
+        }
+      },
+      "canonical": "{\"actor\":\"jerry\",\"data\":{\"rank\":\"P2\",\"title\":\"Example source\"},\"id\":\"n-0001\",\"model\":\"none\",\"provider\":\"none\",\"time\":\"2026-12-13T00:00:00Z\",\"type\":\"source\",\"typeVersion\":1}",
+      "sha256": "baa42bea9c15efa766e5a55aeb989d97c91055c494568b71d54a6d9c79e685eb"
+    },
+    {
+      "name": "same fields, reversed key order",
+      "record": {
+        "data": {
+          "title": "Example source",
+          "rank": "P2"
+        },
+        "time": "2026-12-13T00:00:00Z",
+        "provider": "none",
+        "model": "none",
+        "actor": "jerry",
+        "typeVersion": 1,
+        "type": "source",
+        "id": "n-0001"
+      },
+      "canonical": "{\"actor\":\"jerry\",\"data\":{\"rank\":\"P2\",\"title\":\"Example source\"},\"id\":\"n-0001\",\"model\":\"none\",\"provider\":\"none\",\"time\":\"2026-12-13T00:00:00Z\",\"type\":\"source\",\"typeVersion\":1}",
+      "sha256": "baa42bea9c15efa766e5a55aeb989d97c91055c494568b71d54a6d9c79e685eb"
+    },
+    {
+      "name": "one byte changed",
+      "record": {
+        "id": "n-0001",
+        "type": "source",
+        "typeVersion": 1,
+        "actor": "jerry",
+        "model": "none",
+        "provider": "none",
+        "time": "2026-12-13T00:00:00Z",
+        "data": {
+          "title": "Example source.",
+          "rank": "P2"
+        }
+      },
+      "canonical": "{\"actor\":\"jerry\",\"data\":{\"rank\":\"P2\",\"title\":\"Example source.\"},\"id\":\"n-0001\",\"model\":\"none\",\"provider\":\"none\",\"time\":\"2026-12-13T00:00:00Z\",\"type\":\"source\",\"typeVersion\":1}",
+      "sha256": "8a442347ac9b07f443167bfe1ef556b1167d810027dad78b59d900bb50222a17"
+    },
+    {
+      "name": "non-ASCII value",
+      "record": {
+        "id": "n-0001",
+        "type": "source",
+        "typeVersion": 1,
+        "actor": "jerry",
+        "model": "none",
+        "provider": "none",
+        "time": "2026-12-13T00:00:00Z",
+        "data": {
+          "title": "Tucson — café",
+          "rank": "P2"
+        }
+      },
+      "canonical": "{\"actor\":\"jerry\",\"data\":{\"rank\":\"P2\",\"title\":\"Tucson — café\"},\"id\":\"n-0001\",\"model\":\"none\",\"provider\":\"none\",\"time\":\"2026-12-13T00:00:00Z\",\"type\":\"source\",\"typeVersion\":1}",
+      "sha256": "b81f7622cc8738a3ee477849053d0311f696742add46ed7db6defbf7ee96c91d"
+    }
+  ]
+}

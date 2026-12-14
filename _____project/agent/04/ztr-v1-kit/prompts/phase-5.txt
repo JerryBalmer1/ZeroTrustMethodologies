@@ -1,0 +1,53 @@
+This repository builds an audit and provenance system for my own AI agent sessions.
+
+What it does:
+- Records what my agents are asked, what they do, and what evidence supports what they claim, as typed, hashed records in an append-only log on machines I own.
+- Runs my agents in rootless, network-isolated containers that I own.
+- Decides, from published rules in this repository, when a new record type is created, when a service gets its own container, and when a read-only reviewer is started.
+
+What it does not do:
+- It does not attempt to bypass, disable, weaken or probe any provider's safeguards or guardrails.
+- It does not attempt to extract or reconstruct a model's reasoning.
+- It does not use model outputs to train a model.
+- It does not reverse engineer, modify or redistribute any provider's client.
+- It does not touch systems, accounts or data that are not mine.
+
+How blocks are handled:
+- When a provider control blocks or changes something, the block is recorded as an event and I decide what happens next. The agent does not retry by another route.
+- Software is installed in the environment's setup script, or in a session only after I approve it by name: what, which version, from where, into which path.
+
+Who does what:
+- I (Jerry Balmer) own the repository, hold the signing key, approve installs, and am the only one who commits, tags and pushes.
+- Agents edit and stage files inside this repository and stop with a report.
+- Automated checks (schemas, Pester tests, Invoke-Build tasks) decide pass or fail. An agent's statement that something works is not a pass.
+
+READ FIRST
+KICK-12 definition of done, KICK-13 runbook, KICK-04 test catalogue, gate/STATE.json. Read only the files your lane names.
+
+RULES
+Edit and stage only. Never commit, tag or push. Never install anything. Never edit .claude/**. If an action is blocked or denied: stop that lane, add a row to known-blocks.csv, write an incident record, continue the other lanes. Do not retry by another route. For every test: write it, run it against the stub that makes it fail, save the output to tests/_first-fail/<id>.txt, then write the code. A check may be retried three times, then it is an incident. Finish by running Invoke-Build Done and writing gate/phase-N-report.md.
+
+TASK
+Build phase 5 (Enforcement) of the plan. Run these lanes in parallel. Each lane touches only its own files.
+
+LANE A actor
+  Files: src/Enforce/**
+  Build: read decision by hash from the chain; write and start a rootless Quadlet unit, or refuse; record what it did
+
+LANE B inside checks
+  Files: tests/Inside/**
+  Build: T5.2a to T5.2c run from within the container
+
+LANE C cap, lease, retire
+  Files: src/Enforce/Limits/**
+  Build: T5.3, T5.4
+
+LANE D tests and build
+  Files: tests/Enforce/**, build file
+  Build: T5.1; task Enforce
+
+TESTS FOR THIS PHASE
+T5.1, T5.2a, T5.2b, T5.2c, T5.3, T5.4
+
+DONE WHEN
+Invoke-Build Done writes gate/DONE.json with allTrue = true for phase 5. Write gate/phase-5-report.md: files per lane, each test id with first-fail and pass evidence, incidents, anything you were unsure of. Then continue to the next phase per KICK-13, or stop if a stop condition applies.

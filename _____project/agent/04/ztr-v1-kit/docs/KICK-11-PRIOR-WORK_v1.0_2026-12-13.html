@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prior work and differences: who built which piece, what this does differently, what to reuse</title><meta name="doc-doc_id" content="KICK-11-prior-work"><meta name="doc-title" content="Prior work and differences: who built which piece, what this does differently, what to reuse"><meta name="doc-doc_type" content="prior work"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="none"><meta name="doc-status" content="draft for the owner"><meta name="doc-method_version" content="ZTRM-prompt v1.2 (tags and source rules)"><meta name="doc-question_served" content="What already exists, where does this build differ, and what should be reused instead of built?"><meta name="doc-declared_conflicts" content="Written by an AI model made by Anthropic. Not run on the owner&#x27;s machine. Anthropic documents cited are that company&#x27;s statements about itself. One session of searching; several plausible precedents were not searched."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1150px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code,pre{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.8em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}pre{background:#f1f1f1;padding:12px;overflow-x:auto;border-radius:6px;white-space:pre-wrap}pre code{background:none;word-break:normal}
+.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}.dia{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px;overflow-x:auto;margin:8px 0}</style></head><body><h1>Prior work and differences: who built which piece, what this does differently, what to reuse</h1><p class="ver">KICK-11-prior-work · version 1.0 · 2026-12-13 · supersedes none · source file SHA-256 4cd01e3dbc02bdb108c6c9577ff5a465f13789db95f13d01968c8786af402f71</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Who</th>
+<th>What to take</th>
+<th>Where this build differs</th>
+<th>Reuse or build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Canonical JSON</td>
+<td>RFC 8785 (S5)</td>
+<td>The rule itself</td>
+<td>Restricted to integers, strings, ASCII names</td>
+<td>Reuse the rule; build a small implementation and test against vectors</td>
+</tr>
+<tr>
+<td>Event envelope</td>
+<td>CloudEvents (S4)</td>
+<td>Required attributes</td>
+<td>Adds actor, model, provider, hash, prev</td>
+<td>Reuse</td>
+</tr>
+<tr>
+<td>Provenance vocabulary</td>
+<td>W3C PROV (S3)</td>
+<td>Six relations</td>
+<td>Adds evidential and decision relations</td>
+<td>Reuse the names</td>
+</tr>
+<tr>
+<td>Append-only log with proofs</td>
+<td>RFC 6962 (S6)</td>
+<td>Signed head, consistency proof</td>
+<td>Version 1 uses a simple hash chain</td>
+<td>Reuse later</td>
+</tr>
+<tr>
+<td>Trusted timestamp</td>
+<td>RFC 3161 (S7)</td>
+<td>Proof of existence at a time</td>
+<td>Version 1 uses a push record</td>
+<td>Reuse later</td>
+</tr>
+<tr>
+<td>Claim-to-evidence graph</td>
+<td>LEDGER (S16)</td>
+<td>Node and edge types; the reviewer walk</td>
+<td>Theirs traces one session for review; this is a standing record with kill conditions</td>
+<td>Reuse the vocabulary</td>
+</tr>
+<tr>
+<td>Trace taxonomy</td>
+<td>Agent Traces survey (S15)</td>
+<td>Relation types; granularity levels</td>
+<td>—</td>
+<td>Reuse the vocabulary</td>
+</tr>
+<tr>
+<td>Agent infrastructure functions</td>
+<td>Chan and others (S13, S14)</td>
+<td>Identifiers, logs, oversight, rollback</td>
+<td>Theirs is the deployer's view; this is the user's own side</td>
+<td>Reuse the names</td>
+</tr>
+<tr>
+<td>Policy decision and enforcement split</td>
+<td>NIST SP 800-207 (S2)</td>
+<td>The split</td>
+<td>—</td>
+<td>Reuse</td>
+</tr>
+<tr>
+<td>Policy as queried data</td>
+<td>Open Policy Agent (S17)</td>
+<td>Structured query in, decision out</td>
+<td>Version 1 keeps rules in PowerShell data</td>
+<td>Reuse later</td>
+</tr>
+<tr>
+<td>Children on demand with a cap</td>
+<td>Elixir DynamicSupervisor (S18)</td>
+<td>The cap and its error</td>
+<td>—</td>
+<td>Reuse the idea</td>
+</tr>
+<tr>
+<td>Idle and retire</td>
+<td>KEDA (S19)</td>
+<td>Cooldown default of 300 seconds</td>
+<td>—</td>
+<td>Reuse the default</td>
+</tr>
+<tr>
+<td>Locked-down units</td>
+<td>Podman Quadlet (S20)</td>
+<td>Unit keys</td>
+<td>—</td>
+<td>Reuse</td>
+</tr>
+<tr>
+<td>Graph-native agent runtime</td>
+<td>Named as missing by a 2026 survey (S27)</td>
+<td>Its list of needed functions</td>
+<td>This build covers logging, permissions, rollback; not scheduling at scale</td>
+<td>Build</td>
+</tr>
+</tbody>
+</table></div>
+<p>Searched once and not found: a system joining typed records, a hash chain, the parent rule and a claims layer. Not searched: Plan 9, Smalltalk images, IBM single-level store, seL4, osquery.</p>
+<h2>Sources</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Title</th>
+<th>Link</th>
+<th>Date or version</th>
+<th>Rank or kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S2</td>
+<td>NIST SP 800-207, Zero Trust Architecture</td>
+<td><a href="https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-207.pdf">link</a></td>
+<td>2020-08</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>W3C PROV-DM</td>
+<td><a href="https://www.w3.org/TR/prov-dm/">link</a></td>
+<td>2013-04-30</td>
+<td>P2 standard</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>CloudEvents specification</td>
+<td><a href="https://github.com/cloudevents/spec/blob/main/cloudevents/spec.md">link</a></td>
+<td>1.0.3-wip</td>
+<td>P2 standard</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>RFC 8785, JSON Canonicalization Scheme</td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc8785">link</a></td>
+<td>2020-06</td>
+<td>P2, informational RFC</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>RFC 6962, Certificate Transparency</td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc6962">link</a></td>
+<td>2013-06</td>
+<td>P2, experimental RFC, obsoleted by RFC 9162</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>RFC 3161, Time-Stamp Protocol</td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc3161">link</a></td>
+<td>2001-08</td>
+<td>P2, standards track</td>
+</tr>
+<tr>
+<td>S13</td>
+<td>Chan and others, Visibility into AI Agents</td>
+<td><a href="https://arxiv.org/html/2401.13138v6">link</a></td>
+<td>2024-05-17</td>
+<td>P3</td>
+</tr>
+<tr>
+<td>S14</td>
+<td>Chan and others, Infrastructure for AI Agents</td>
+<td><a href="https://arxiv.org/html/2501.10114v2">link</a></td>
+<td>2025</td>
+<td>P3</td>
+</tr>
+<tr>
+<td>S15</td>
+<td>Wang and others, From Agent Traces to Trust</td>
+<td><a href="https://arxiv.org/html/2606.04990v4">link</a></td>
+<td>2026-06-28</td>
+<td>P3</td>
+</tr>
+<tr>
+<td>S16</td>
+<td>Kim, Miao, Liu, LEDGER</td>
+<td><a href="https://arxiv.org/pdf/2608.18398">link</a></td>
+<td>2026</td>
+<td>P3</td>
+</tr>
+<tr>
+<td>S17</td>
+<td>Open Policy Agent, Philosophy</td>
+<td><a href="https://openpolicyagent.org/docs/philosophy">link</a></td>
+<td>current page</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>S18</td>
+<td>Elixir DynamicSupervisor</td>
+<td><a href="https://elixir.hexdocs.pm/DynamicSupervisor.html">link</a></td>
+<td>v1.20.5</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>S19</td>
+<td>KEDA ScaledObject specification</td>
+<td><a href="https://keda.sh/docs/2.18/reference/scaledobject-spec">link</a></td>
+<td>v2.18</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>S20</td>
+<td>Podman Quadlet</td>
+<td><a href="https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html">link</a></td>
+<td>latest</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>S27</td>
+<td>Graph Engineering in the Era of LLM Agents</td>
+<td><a href="https://arxiv.org/pdf/2608.21156">link</a></td>
+<td>2026</td>
+<td>P3</td>
+</tr>
+</tbody>
+</table></div></body></html>

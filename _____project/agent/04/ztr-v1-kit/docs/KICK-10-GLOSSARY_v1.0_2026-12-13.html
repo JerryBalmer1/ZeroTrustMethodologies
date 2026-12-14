@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glossary: proper names, one-line definitions and the source that defines each</title><meta name="doc-doc_id" content="KICK-10-glossary"><meta name="doc-title" content="Glossary: proper names, one-line definitions and the source that defines each"><meta name="doc-doc_type" content="glossary"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="none"><meta name="doc-status" content="draft for the owner"><meta name="doc-method_version" content="ZTRM-prompt v1.2 (tags and source rules)"><meta name="doc-question_served" content="What does each term mean and where is it defined?"><meta name="doc-declared_conflicts" content="Written by an AI model made by Anthropic. Not run on the owner&#x27;s machine. Anthropic documents cited are that company&#x27;s statements about itself."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1150px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code,pre{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.8em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}pre{background:#f1f1f1;padding:12px;overflow-x:auto;border-radius:6px;white-space:pre-wrap}pre code{background:none;word-break:normal}
+.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}.dia{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px;overflow-x:auto;margin:8px 0}</style></head><body><h1>Glossary: proper names, one-line definitions and the source that defines each</h1><p class="ver">KICK-10-glossary · version 1.0 · 2026-12-13 · supersedes none · source file SHA-256 1111aa09ea047b2190dbd0b06d94edf673e87c0bef739443beb8a78ccc6bafcb</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>Defining source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Activity log</td>
+<td>A record of certain inputs and outputs kept for attribution and forensics</td>
+<td>S13</td>
+</tr>
+<tr>
+<td>Agent identifier</td>
+<td>Indicates whether and which AI agent is involved in an interaction</td>
+<td>S13</td>
+</tr>
+<tr>
+<td>Append-only log</td>
+<td>A log that only grows; RFC 6962 defines one as a single, ever-growing Merkle tree</td>
+<td>S6</td>
+</tr>
+<tr>
+<td>Attestation</td>
+<td>A verifiable claim about how a piece of software was produced</td>
+<td>S10 (purpose only; format not on the page read)</td>
+</tr>
+<tr>
+<td>Canonical form</td>
+<td>A single byte sequence for a JSON value: sorted properties, no whitespace, UTF-8</td>
+<td>S5</td>
+</tr>
+<tr>
+<td>Capability</td>
+<td>An unforgeable reference that both names a thing and carries the right to use it</td>
+<td>not opened: the defining paper could not be fetched</td>
+</tr>
+<tr>
+<td>Claim-to-evidence graph</td>
+<td>Layered graph letting a reviewer walk from a claim to its supporting records</td>
+<td>S16</td>
+</tr>
+<tr>
+<td>CloudEvents</td>
+<td>A specification for event envelopes; id, source, specversion and type are required</td>
+<td>S4</td>
+</tr>
+<tr>
+<td>Compensating transaction</td>
+<td>A step that reverses the effect of an earlier completed step</td>
+<td>S12</td>
+</tr>
+<tr>
+<td>Consistency proof</td>
+<td>Nodes showing an earlier tree is a prefix of a later one</td>
+<td>S6</td>
+</tr>
+<tr>
+<td>Entity, activity, agent</td>
+<td>A thing with fixed aspects; something that occurs over time; something that bears responsibility</td>
+<td>S3</td>
+</tr>
+<tr>
+<td>Identity binding</td>
+<td>Linking an agent or its actions to a legal identity</td>
+<td>S14</td>
+</tr>
+<tr>
+<td>Incident reporting</td>
+<td>Collecting and responding to events that could cause harm</td>
+<td>S14</td>
+</tr>
+<tr>
+<td>JSON Schema</td>
+<td>A JSON-based format for describing the structure of JSON data</td>
+<td>S8</td>
+</tr>
+<tr>
+<td>Lease</td>
+<td>A lock that expires</td>
+<td>not opened this session</td>
+</tr>
+<tr>
+<td>Oversight layer</td>
+<td>Lets an actor intervene in an agent's actions</td>
+<td>S14</td>
+</tr>
+<tr>
+<td>Policy decision point (policy engine)</td>
+<td>Makes the decision to grant, deny or revoke access</td>
+<td>S2 section 3</td>
+</tr>
+<tr>
+<td>Policy enforcement point</td>
+<td>Enables, monitors and terminates connections</td>
+<td>S2 section 3</td>
+</tr>
+<tr>
+<td>Provenance (SLSA)</td>
+<td>Information about where, when and how something was produced</td>
+<td>S9</td>
+</tr>
+<tr>
+<td>Quadlet</td>
+<td>Podman's systemd generator for .container and related unit files</td>
+<td>S20</td>
+</tr>
+<tr>
+<td>Reference monitor</td>
+<td>All references by any program are checked against authorised types of reference; tamper proof, always invoked, small enough to verify</td>
+<td>S1 pp. 9 to 10</td>
+</tr>
+<tr>
+<td>Rollback</td>
+<td>Voiding or undoing an agent's actions</td>
+<td>S14</td>
+</tr>
+<tr>
+<td>Saga</td>
+<td>A coordinated sequence of local transactions that completes or is undone step by step</td>
+<td>S12</td>
+</tr>
+<tr>
+<td>Signed tree head</td>
+<td>A log's signed hash and size with a timestamp</td>
+<td>S6</td>
+</tr>
+<tr>
+<td>Span, trace</td>
+<td>A unit of work; the path of a request made of linked spans</td>
+<td>S11</td>
+</tr>
+<tr>
+<td>Supervisor (dynamic)</td>
+<td>Starts children on demand and can cap them</td>
+<td>S18</td>
+</tr>
+<tr>
+<td>Time-stamp token</td>
+<td>A signed proof that a datum existed at an instant</td>
+<td>S7 section 1</td>
+</tr>
+<tr>
+<td>Typed provenance relation</td>
+<td>Support, depend-on, contradict, invalidate, trigger, update</td>
+<td>S15</td>
+</tr>
+<tr>
+<td>Unified trace schema</td>
+<td>One schema across tools; called a central open problem</td>
+<td>S15</td>
+</tr>
+<tr>
+<td>Zero trust tenets</td>
+<td>Access per session with least privilege; trust continually evaluated</td>
+<td>S2 section 2.1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two terms are marked not opened. Their definitions are the author's and UNSOURCED.</p>
+<h2>Sources</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Title</th>
+<th>Link</th>
+<th>Date or version</th>
+<th>Rank or kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Anderson, Computer Security Technology Planning Study</td>
+<td><a href="https://apps.dtic.mil/sti/pdfs/AD0758206.pdf">link</a></td>
+<td>1972-10</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>NIST SP 800-207, Zero Trust Architecture</td>
+<td><a href="https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-207.pdf">link</a></td>
+<td>2020-08</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>W3C PROV-DM</td>
+<td><a href="https://www.w3.org/TR/prov-dm/">link</a></td>
+<td>2013-04-30</td>
+<td>P2 standard</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>CloudEvents specification</td>
+<td><a href="https://github.com/cloudevents/spec/blob/main/cloudevents/spec.md">link</a></td>
+<td>1.0.3-wip</td>
+<td>P2 standard</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>RFC 8785, JSON Canonicalization Scheme</td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc8785">link</a></td>
+<td>2020-06</td>
+<td>P2, informational RFC</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>RFC 6962, Certificate Transparency</td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc6962">link</a></td>
+<td>2013-06</td>
+<td>P2, experimental RFC, obsoleted by RFC 9162</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>RFC 3161, Time-Stamp Protocol</td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc3161">link</a></td>
+<td>2001-08</td>
+<td>P2, standards track</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>JSON Schema core, draft 2020-12</td>
+<td><a href="https://json-schema.org/draft/2020-12/json-schema-core">link</a></td>
+<td>2022-06-16</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>S9</td>
+<td>SLSA provenance v1.0</td>
+<td><a href="https://slsa.dev/spec/v1.0/provenance">link</a></td>
+<td>v1.0 (retired; v1.2 current)</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>in-toto attestation framework</td>
+<td><a href="https://github.com/in-toto/attestation">link</a></td>
+<td>repository page</td>
+<td>P2; format detail not on the page read</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>OpenTelemetry, traces</td>
+<td><a href="https://opentelemetry.io/docs/concepts/signals/traces/">link</a></td>
+<td>current page</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>S12</td>
+<td>Richardson, Saga pattern</td>
+<td><a href="https://microservices.io/patterns/data/saga.html">link</a></td>
+<td>current page</td>
+<td>P3</td>
+</tr>
+<tr>
+<td>S13</td>
+<td>Chan and others, Visibility into AI Agents</td>
+<td><a href="https://arxiv.org/html/2401.13138v6">link</a></td>
+<td>2024-05-17</td>
+<td>P3</td>
+</tr>
+<tr>
+<td>S14</td>
+<td>Chan and others, Infrastructure for AI Agents</td>
+<td><a href="https://arxiv.org/html/2501.10114v2">link</a></td>
+<td>2025</td>
+<td>P3</td>
+</tr>
+<tr>
+<td>S15</td>
+<td>Wang and others, From Agent Traces to Trust</td>
+<td><a href="https://arxiv.org/html/2606.04990v4">link</a></td>
+<td>2026-06-28</td>
+<td>P3</td>
+</tr>
+<tr>
+<td>S16</td>
+<td>Kim, Miao, Liu, LEDGER</td>
+<td><a href="https://arxiv.org/pdf/2608.18398">link</a></td>
+<td>2026</td>
+<td>P3</td>
+</tr>
+<tr>
+<td>S18</td>
+<td>Elixir DynamicSupervisor</td>
+<td><a href="https://elixir.hexdocs.pm/DynamicSupervisor.html">link</a></td>
+<td>v1.20.5</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>S20</td>
+<td>Podman Quadlet</td>
+<td><a href="https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html">link</a></td>
+<td>latest</td>
+<td>P2</td>
+</tr>
+</tbody>
+</table></div></body></html>

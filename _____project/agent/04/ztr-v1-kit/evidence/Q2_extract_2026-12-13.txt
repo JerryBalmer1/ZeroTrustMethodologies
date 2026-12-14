@@ -1,0 +1,7 @@
+source_no: Q2
+title: Anthropic, Claude Code: Run Claude Code programmatically (headless)
+url: https://code.claude.com/docs/en/headless
+retrieved: 2026-12-13 (this session)
+NOTE: the author's condensed transcription of what the tool returned. Not original page bytes.
+
+Run Claude Code programmatically. -p runs non-interactively. Without --bare, -p discovers and loads hooks, skills, commands, subagents, MCP servers, memory and CLAUDE.md as an interactive session would, and runs a project's hooks even in a folder never trusted. With --bare, hooks do not run, including hooks passed with --settings; Claude receives prompts without the system reminders Claude Code would add. --bare is described as the recommended mode for scripted calls that do not need hooks and a future default for -p. --continue and --resume continue a conversation; --resume accepts a transcript path. --system-prompt replaces the default prompt; --append-system-prompt adds to it. -p runs start in Manual mode when nothing sets a mode (v2.1.302 or later).

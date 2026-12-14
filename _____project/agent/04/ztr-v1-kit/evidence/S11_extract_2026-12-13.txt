@@ -1,0 +1,7 @@
+source_no: S11
+title: OpenTelemetry, traces
+url: https://opentelemetry.io/docs/concepts/signals/traces/
+retrieved: 2026-12-13 (this session)
+NOTE: the author's condensed transcription of what the tool returned. Not original page bytes.
+
+OpenTelemetry traces. A trace is the path of a request through an application, made of spans; a span is a unit of work with a trace id, span id and parent. First 90% read.

@@ -1,0 +1,184 @@
+{
+ "rule": "ztr canonical form v1.1: RFC 8785 restricted (see CANON-001). hash = SHA-256 of canonical bytes, lowercase hex.",
+ "valid": [
+  {
+   "name": "nested objects sorted at every level",
+   "input": "{\"b\":{\"z\":1,\"a\":2},\"a\":\"x\"}",
+   "canonical": "{\"a\":\"x\",\"b\":{\"a\":2,\"z\":1}}",
+   "sha256": "a2930a6f51db0dd90026dd96782a8f8db523502b0f6005c2c355219a03693592"
+  },
+  {
+   "name": "same, keys reversed",
+   "input": "{\"a\":\"x\",\"b\":{\"a\":2,\"z\":1}}",
+   "canonical": "{\"a\":\"x\",\"b\":{\"a\":2,\"z\":1}}",
+   "sha256": "a2930a6f51db0dd90026dd96782a8f8db523502b0f6005c2c355219a03693592"
+  },
+  {
+   "name": "arrays keep their order",
+   "input": "{\"a\":[3,1,2]}",
+   "canonical": "{\"a\":[3,1,2]}",
+   "sha256": "d934227f5a9f29b31bd6a8ceed3213dd498a07ce32bdfa9ae2488de0c0ab68f1"
+  },
+  {
+   "name": "array order differs, so hash differs",
+   "input": "{\"a\":[1,2,3]}",
+   "canonical": "{\"a\":[1,2,3]}",
+   "sha256": "730bc329ebcd24c6c9663ca4bb0e199a090dbf9d9d1058651d8560236abb1095"
+  },
+  {
+   "name": "hash field ignored when present",
+   "input": "{\"a\":1,\"hash\":\"ffff\"}",
+   "canonical": "{\"a\":1}",
+   "sha256": "015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862"
+  },
+  {
+   "name": "hash field absent",
+   "input": "{\"a\":1}",
+   "canonical": "{\"a\":1}",
+   "sha256": "015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862"
+  },
+  {
+   "name": "non-ASCII value in NFC, kept as UTF-8",
+   "input": "{\"a\":\"caf\u00e9 \u2014 Tucson\"}",
+   "canonical": "{\"a\":\"caf\u00e9 \u2014 Tucson\"}",
+   "sha256": "dee08a0414a6b3239b1f32b8c3e686dbb5a8e635168aa1f17b106ebf034ff10e"
+  },
+  {
+   "name": "control characters escaped",
+   "input": "{\"a\":\"line1\\nline2\\ttab\\u0001\"}",
+   "canonical": "{\"a\":\"line1\\nline2\\ttab\\u0001\"}",
+   "sha256": "8a3925747a6f430d92f7adb84afc451d29f4870190bff3b41f2e44decaab3ffd"
+  },
+  {
+   "name": "quote and backslash escaped",
+   "input": "{\"a\":\"say \\\"hi\\\" \\\\ path\"}",
+   "canonical": "{\"a\":\"say \\\"hi\\\" \\\\ path\"}",
+   "sha256": "0e9a3a3d8cee1c055f7e0d1864292503cc3604d7250d59bdb92ad8e9a589729a"
+  },
+  {
+   "name": "largest safe integer",
+   "input": "{\"a\":9007199254740991}",
+   "canonical": "{\"a\":9007199254740991}",
+   "sha256": "a9af4cfcb37cc6c571d3b396a59af5f6e42c8ea43d06cafc89705e3fb495649d"
+  },
+  {
+   "name": "negative integer",
+   "input": "{\"a\":-42}",
+   "canonical": "{\"a\":-42}",
+   "sha256": "0c809a3f1cd2add72903578157eb7625042a4734f47c02ce0e07cd77c27eb5d6"
+  },
+  {
+   "name": "booleans",
+   "input": "{\"a\":true,\"b\":false}",
+   "canonical": "{\"a\":true,\"b\":false}",
+   "sha256": "cf5ce5d22cc0da3c5aa620a9652583597ad367d1e69a668b4ddceecaf010d5a8"
+  },
+  {
+   "name": "empty object and array",
+   "input": "{\"a\":{},\"b\":[]}",
+   "canonical": "{\"a\":{},\"b\":[]}",
+   "sha256": "aeeba1e56a144077f89e26c930dad7cf933e9383cfb8e33ddff618233b29be76"
+  },
+  {
+   "name": "insignificant whitespace in input",
+   "input": "{ \"a\" : 1 ,\n \"b\" : [ 1 , 2 ] }",
+   "canonical": "{\"a\":1,\"b\":[1,2]}",
+   "sha256": "8baa73198470c7bb4c3ce142a8fd651affc0310d878bb9bd159e37a573fb4874"
+  },
+  {
+   "name": "same without whitespace",
+   "input": "{\"a\":1,\"b\":[1,2]}",
+   "canonical": "{\"a\":1,\"b\":[1,2]}",
+   "sha256": "8baa73198470c7bb4c3ce142a8fd651affc0310d878bb9bd159e37a573fb4874"
+  },
+  {
+   "name": "upper before lower in key order",
+   "input": "{\"b\":1,\"B\":2,\"a\":3,\"A\":4}",
+   "canonical": "{\"A\":4,\"B\":2,\"a\":3,\"b\":1}",
+   "sha256": "07ef08f01b496e1c02f78ac6ff33df9938cec88da07c3c15b317776325597d79"
+  },
+  {
+   "name": "astral character",
+   "input": "{\"a\":\"\ud83d\udd12\"}",
+   "canonical": "{\"a\":\"\ud83d\udd12\"}",
+   "sha256": "a4d03c2fe8e6af5721ff2e2d997b70a11dd0db2a51f045f3843cd2f83c5cf7dc"
+  }
+ ],
+ "invalid": [
+  {
+   "name": "float",
+   "input": "{\"a\":1.5}",
+   "reason": "float or non-finite number"
+  },
+  {
+   "name": "exponent",
+   "input": "{\"a\":1e3}",
+   "reason": "float or non-finite number"
+  },
+  {
+   "name": "null",
+   "input": "{\"a\":null}",
+   "reason": "null"
+  },
+  {
+   "name": "negative zero",
+   "input": "{\"a\":-0}",
+   "reason": "negative zero"
+  },
+  {
+   "name": "integer past 2^53-1",
+   "input": "{\"a\":9007199254740992}",
+   "reason": "integer out of range"
+  },
+  {
+   "name": "string in NFD",
+   "input": "{\"a\":\"cafe\u0301\"}",
+   "reason": "string not NFC"
+  },
+  {
+   "name": "key with underscore",
+   "input": "{\"a_b\":1}",
+   "reason": "bad key 'a_b'"
+  },
+  {
+   "name": "key starting with digit",
+   "input": "{\"1a\":1}",
+   "reason": "bad key '1a'"
+  },
+  {
+   "name": "non-ASCII key",
+   "input": "{\"caf\u00e9\":1}",
+   "reason": "bad key 'caf\u00e9'"
+  },
+  {
+   "name": "duplicate key",
+   "input": "{\"a\":1,\"a\":2}",
+   "reason": "duplicate key a"
+  },
+  {
+   "name": "lone surrogate",
+   "input": "{\"a\":\"\\ud800\"}",
+   "reason": "lone surrogate"
+  },
+  {
+   "name": "top level array",
+   "input": "[1,2]",
+   "reason": "top level must be an object"
+  },
+  {
+   "name": "nested null",
+   "input": "{\"a\":[1,null]}",
+   "reason": "null"
+  },
+  {
+   "name": "nested float",
+   "input": "{\"a\":{\"b\":0.1}}",
+   "reason": "float or non-finite number"
+  },
+  {
+   "name": "not JSON",
+   "input": "{\"a\":}",
+   "reason": "not JSON: Expecting value: line 1 column 6 (char 5"
+  }
+ ]
+}

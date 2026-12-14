@@ -1,0 +1,7 @@
+source_no: H4
+title: Podman: Quadlet unit files
+url: https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html
+retrieved: 2026-12-13 (this session)
+NOTE: the author's condensed transcription of what the tool returned. Not original page bytes.
+
+Quadlet [Container] keys confirmed: PodmanArgs (extra arguments passed directly to podman run), ReadOnlyTmpfs (default true), Tmpfs, SeccompProfile, PidsLimit, User (numeric UID), UserNS, Mount, Mask, Unmask, SecurityLabelDisable, AddCapability, DropCapability (from the default set, or all), NoNewPrivileges, Network, ReadOnly, Volume, RunInit.

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ztr:edge:1",
+  "title": "Edge",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "typeVersion",
+    "actor",
+    "model",
+    "provider",
+    "time",
+    "hash",
+    "from",
+    "to",
+    "kind"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)*$"
+    },
+    "typeVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "actor": {
+      "type": "string",
+      "minLength": 1,
+      "description": "who or what made this record: a person, an agent id, or a tool"
+    },
+    "model": {
+      "type": "string",
+      "description": "model identifier, or 'none' when no model was involved"
+    },
+    "provider": {
+      "type": "string",
+      "description": "provider, or 'none'"
+    },
+    "time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "from": {
+      "type": "string",
+      "minLength": 1
+    },
+    "to": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "used",
+        "wasGeneratedBy",
+        "wasAttributedTo",
+        "wasAssociatedWith",
+        "wasDerivedFrom",
+        "actedOnBehalfOf",
+        "supports",
+        "contradicts",
+        "invalidates",
+        "decidedFrom",
+        "enforces",
+        "voids"
+      ]
+    },
+    "data": {
+      "type": "object"
+    }
+  }
+}

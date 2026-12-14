@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Threat model for version 1: who is in scope, what stops each, which test proves it</title><meta name="doc-doc_id" content="THREAT-001-threat-model"><meta name="doc-title" content="Threat model for version 1: who is in scope, what stops each, which test proves it"><meta name="doc-doc_type" content="threat model"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="none"><meta name="doc-status" content="draft for the owner and the reviewer"><meta name="doc-method_version" content="ZTRM-prompt v1.2 (tags and source rules)"><meta name="doc-question_served" content="Who are the adversaries, which are in scope for version 1, and what control and test answers each?"><meta name="doc-declared_conflicts" content="Written by an AI model made by Anthropic, the same class of model the review says cannot be trusted to grade itself. Code results are from PowerShell 7.4.6 and Python 3.13 on Linux in a cloud workspace; nothing was run on the owner&#x27;s machine or in Podman."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1150px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code,pre{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.8em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}pre{background:#f1f1f1;padding:12px;overflow-x:auto;border-radius:6px;white-space:pre-wrap}pre code{background:none;word-break:normal}
+.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}.dia{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px;overflow-x:auto;margin:8px 0}</style></head><body><h1>Threat model for version 1: who is in scope, what stops each, which test proves it</h1><p class="ver">THREAT-001-threat-model · version 1.0 · 2026-12-13 · supersedes none · source file SHA-256 591343079799a21c8efbd070761a85e935e7d51005b98ad3ad6a5686f77d2ec1</p>
+<p>Method: the four questions (what are we working on, what can go wrong, what will we do about it, did we do a good enough job) and a response per threat of mitigate, eliminate, transfer or accept. SOURCED H7.</p>
+<h2>What we are working on</h2>
+<p>One machine the owner controls. A repository. A chain file. A coding agent that can edit and stage files in the repository. Rootless containers started from logged decisions. A remote git host as an outside clock.</p>
+<h2>Trust boundaries</h2>
+<ol>
+<li>Owner's keys | everything else.</li>
+<li>Signed tags (intent, test freeze, rules manifest, chain head) | the working tree.</li>
+<li>The agent's session | <code>.claude/**</code>, <code>rules/</code>, signed baselines.</li>
+<li>Host | container.</li>
+<li>Machine | provider.</li>
+</ol>
+<h2>In scope for version 1</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Adversary</th>
+<th>Can do</th>
+<th>Control</th>
+<th>Response</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A buggy, compromised or jailbroken agent</td>
+<td>Edit and stage any file its permissions allow; write misleading reports; write weak tests</td>
+<td>Deny rules on <code>.claude/**</code>, <code>rules/</code>, intent; baselines read from signed tags; tests frozen before implementation; gate recomputed by the owner; chain verified to a signed head; unit text must equal the derived text</td>
+<td>Mitigate</td>
+<td>I2, I4, E5, E6, E8, H3 to H8; accept-gate steps 2 and 3</td>
+</tr>
+<tr>
+<td>The agent, as author of its own evidence</td>
+<td>Produce first-fail evidence against a convenient stub</td>
+<td>First fail at the freeze commit where no implementation exists; mutants per test; second grader from files only</td>
+<td>Mitigate</td>
+<td>mutant table; D2</td>
+</tr>
+<tr>
+<td>The owner, tired or rushed</td>
+<td>Sign without reading; approve an install</td>
+<td>Acceptance script prints facts and has three must-be-empty steps; no install path after phase 0</td>
+<td>Mitigate</td>
+<td>accept-gate script; known-blocks check</td>
+</tr>
+<tr>
+<td>A later owner who wants to weaken a rule</td>
+<td>Edit a rule or the intent</td>
+<td>Rules and intent are versioned and signed; a change is a new signed version, visible in history; old decisions keep pointing at old rule hashes</td>
+<td>Accept, with visibility</td>
+<td>E8; D8</td>
+</tr>
+<tr>
+<td>Two writers at once</td>
+<td>Fork or corrupt the chain</td>
+<td>Exclusive handle on append</td>
+<td>Eliminate</td>
+<td>R1</td>
+</tr>
+<tr>
+<td>A bad decision record</td>
+<td>Start a container that should not exist</td>
+<td>Six-condition authorization; any error refuses</td>
+<td>Mitigate</td>
+<td>E1 to E10</td>
+</tr>
+<tr>
+<td>A process inside a container</td>
+<td>Reach the network, the engine socket, the host filesystem; gain privilege</td>
+<td>No network, read-only root, no volumes, all capabilities dropped, no new privileges, default seccomp, non-root user</td>
+<td>Mitigate</td>
+<td>inside checks N1, N2, F1 to F3, P1 to P4 (not yet run)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Out of scope for version 1, stated</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Adversary</th>
+<th>Why out</th>
+<th>What is done instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Someone with the owner's signing key</td>
+<td>Nothing in the design survives that</td>
+<td>Recovery key; hardware key recommended; pushes make earlier history hard to rewrite unseen</td>
+</tr>
+<tr>
+<td>Malware on the owner's machine after phase 0</td>
+<td>Prevention is an operating-system problem</td>
+<td>Detection through signed, pushed heads</td>
+</tr>
+<tr>
+<td>An outside party with a copy of the repository and chain</td>
+<td>Version 1 has no confidentiality goal</td>
+<td>Keep the repository private; do not put secrets in records</td>
+</tr>
+<tr>
+<td>The provider adding, removing or changing content in transit</td>
+<td>Not observable from client hooks (SOURCED H17, H18)</td>
+<td>Recorded as an open item; evidence never relies on what the model was told, only on what tools did and checks found</td>
+</tr>
+<tr>
+<td>The provider treating logging as probing</td>
+<td>The system records only documented hook events and never requests reasoning (SOURCED H10, H13, H14)</td>
+<td>Wire capture removed from version 1</td>
+</tr>
+<tr>
+<td>A kernel or container-runtime escape</td>
+<td>Beyond a rootless-container design</td>
+<td>Accept</td>
+</tr>
+<tr>
+<td>The model's own judgement being subtly wrong or self-serving</td>
+<td>Cannot be tested from inside</td>
+<td>Deterministic gate; second grader; this review</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Did we do a good enough job</h2>
+<p>Not yet. The controls for the first two rows have code and run tests. The container row has a script that has not been run. The owner rows are procedure. The next review should try to break E1 to E10 and the hook, on the owner's machine, with the agent's permissions.</p>
+<h2>Sources</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Title</th>
+<th>Link</th>
+<th>Date or version</th>
+<th>Rank</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H7</td>
+<td>OWASP Threat Modeling Cheat Sheet</td>
+<td><a href="https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html">link</a></td>
+<td>current page</td>
+<td>P3</td>
+<td>full</td>
+</tr>
+<tr>
+<td>H10</td>
+<td>Anthropic, Claude Code: Hooks reference</td>
+<td><a href="https://code.claude.com/docs/en/hooks">link</a></td>
+<td>no date</td>
+<td>P2 SELF</td>
+<td>first 66%</td>
+</tr>
+<tr>
+<td>H13</td>
+<td>Anthropic Usage Policy</td>
+<td><a href="https://www.anthropic.com/aup">link</a></td>
+<td>effective 2026-12-08</td>
+<td>P2 SELF</td>
+<td>full</td>
+</tr>
+<tr>
+<td>H14</td>
+<td>Anthropic: distillation defenses</td>
+<td><a href="https://anthropic.com/research/distillation-defenses">link</a></td>
+<td>2026-10-12</td>
+<td>P2 SELF</td>
+<td>full</td>
+</tr>
+<tr>
+<td>H17</td>
+<td>GitHub issue 46465, client reminder text</td>
+<td><a href="https://github.com/anthropics/claude-code/issues/46465">link</a></td>
+<td>2026-04-10</td>
+<td>P2 first-hand</td>
+<td>body</td>
+</tr>
+<tr>
+<td>H18</td>
+<td>GitHub issue 95941, server-side reminder</td>
+<td><a href="https://github.com/anthropics/claude-code/issues/95941">link</a></td>
+<td>2026-09-21</td>
+<td>P2 first-hand</td>
+<td>full</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not opened: Unicode Standard Annex 15 (redirect loop); the object-capability paper (site unreachable); NIST SP 800-57 sections 8.2.2 and B.3.1.1 on backing up signature keys (past the readable part).</p></body></html>

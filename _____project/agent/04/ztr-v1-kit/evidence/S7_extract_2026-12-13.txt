@@ -1,0 +1,7 @@
+source_no: S7
+title: RFC 3161, Time-Stamp Protocol
+url: https://www.rfc-editor.org/rfc/rfc3161
+retrieved: 2026-12-13 (this session)
+NOTE: the author's condensed transcription of what the tool returned. Not original page bytes.
+
+RFC 3161, August 2001, standards track, updated by RFC 5816. A time-stamping authority issues signed tokens that provide proof of existence of a datum at an instant in time (section 1).

@@ -1,0 +1,7 @@
+source_no: S5
+title: RFC 8785, JSON Canonicalization Scheme
+url: https://www.rfc-editor.org/rfc/rfc8785
+retrieved: 2026-12-13 (this session)
+NOTE: the author's condensed transcription of what the tool returned. Not original page bytes.
+
+RFC 8785, June 2020, informational. Properties sorted recursively by UTF-16 code units (3.2.3); no whitespace between tokens (3.2.1); numbers per ECMAScript, NaN and Infinity are errors (3.2.2.3); result encoded in UTF-8 (3.2.4).

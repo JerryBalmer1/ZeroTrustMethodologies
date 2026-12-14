@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ztr:gate-state:1",
+  "title": "gate/STATE.json",
+  "type": "object",
+  "required": [
+    "version",
+    "intentHash",
+    "phases",
+    "updated"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "intentHash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "phases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "phase",
+          "status",
+          "lanes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "phase": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7
+          },
+          "status": {
+            "enum": [
+              "not_started",
+              "in_progress",
+              "done",
+              "blocked"
+            ]
+          },
+          "lanes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "lane",
+                "status",
+                "attempts"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "lane": {
+                  "type": "string"
+                },
+                "status": {
+                  "enum": [
+                    "not_started",
+                    "in_progress",
+                    "done",
+                    "blocked"
+                  ]
+                },
+                "attempts": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "incident": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

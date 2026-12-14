@@ -1,0 +1,7 @@
+source_no: H10
+title: Anthropic, Claude Code: Hooks reference
+url: https://code.claude.com/docs/en/hooks
+retrieved: 2026-12-13 (this session)
+NOTE: the author's condensed transcription of what the tool returned. Not original page bytes.
+
+Claude Code hooks, characters 100,000 to 200,000. UserPromptSubmit: input field prompt; can block with exit code 2 or decision block. InstructionsLoaded: file_path, memory_type, load_reason; cannot block. SessionStart: source, optional model; cannot block. PostToolUse: tool_name, tool_input, tool_response, tool_use_id. PermissionDenied: tool_name, tool_input, tool_use_id, reason. PreModelSwitch: decision block cancels the switch (events table).

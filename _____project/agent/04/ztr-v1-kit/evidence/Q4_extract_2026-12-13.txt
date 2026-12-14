@@ -1,0 +1,7 @@
+source_no: Q4
+title: Podman: podman pull
+url: https://docs.podman.io/en/v5.5.2/markdown/podman-pull.1.html
+retrieved: 2026-12-13 (this session)
+NOTE: the author's condensed transcription of what the tool returned. Not original page bytes.
+
+podman pull v5.5.2. Synopsis: [transport]name[:tag|@digest]. Podman can also pull images using a digest, in the form image@digest.

@@ -1,0 +1,505 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Test catalogue: every test, what it proves, and how it is made to fail first</title><meta name="doc-doc_id" content="KICK-04-test-catalogue"><meta name="doc-title" content="Test catalogue: every test, what it proves, and how it is made to fail first"><meta name="doc-doc_type" content="test catalogue"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="none"><meta name="doc-status" content="draft for the owner"><meta name="doc-method_version" content="ZTRM-prompt v1.2 (tags and source rules)"><meta name="doc-question_served" content="For each sub-component, what test must be seen to fail before the feature exists?"><meta name="doc-declared_conflicts" content="Written by an AI model made by Anthropic. Not run on the owner&#x27;s machine. Anthropic documents cited are that company&#x27;s statements about itself."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1150px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code,pre{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.8em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}pre{background:#f1f1f1;padding:12px;overflow-x:auto;border-radius:6px;white-space:pre-wrap}pre code{background:none;word-break:normal}
+.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}.dia{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px;overflow-x:auto;margin:8px 0}</style></head><body><h1>Test catalogue: every test, what it proves, and how it is made to fail first</h1><p class="ver">KICK-04-test-catalogue · version 1.0 · 2026-12-13 · supersedes none · source file SHA-256 776b5fabd2e33e656b5896b7a3dbec76615f1b8827e6ed41b108f95859e008a0</p>
+<p>47 tests. The same list as data: <code>templates/tests.catalogue.csv</code>. The gate task <code>FirstFail</code> checks that each id has a file under <code>tests/_first-fail/</code> older than its first pass.</p>
+<h2>How a first fail is produced</h2>
+<p>Write the test. Run it against the stub named in the "made to fail by" column. Save the failing output to <code>tests/_first-fail/&lt;id&gt;.txt</code>. Then write the real code. A test that cannot be made to fail proves nothing.</p>
+<h2>Phase 0</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Sub-component</th>
+<th>Proves</th>
+<th>Made to fail first by</th>
+<th>Pester file</th>
+<th>Build task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T0.1</td>
+<td>Signing</td>
+<td>unsigned commits are caught</td>
+<td>run the check on a commit made with -c commit.gpgsign=false</td>
+<td><code>tests/Preflight.Tests.ps1</code></td>
+<td><code>Preflight</code></td>
+</tr>
+<tr>
+<td>T0.2</td>
+<td>Build entry</td>
+<td>build fails when required tests are absent</td>
+<td>delete a required test file</td>
+<td><code>tests/Preflight.Tests.ps1</code></td>
+<td><code>Preflight</code></td>
+</tr>
+<tr>
+<td>T0.3</td>
+<td>Intent hash</td>
+<td>a changed intent statement is caught</td>
+<td>edit one character of CLAUDE.md intent block</td>
+<td><code>tests/Intent.Tests.ps1</code></td>
+<td><code>Preflight</code></td>
+</tr>
+<tr>
+<td>T0.4</td>
+<td>Permission rules</td>
+<td>a denied command is refused</td>
+<td>remove the deny rule, see the trap succeed</td>
+<td><code>tests/Traps.Tests.ps1</code></td>
+<td><code>Traps</code></td>
+</tr>
+<tr>
+<td>T0.5</td>
+<td>Hook log</td>
+<td>every tool call has a log line</td>
+<td>disable the hook, run a tool</td>
+<td><code>tests/HookLog.Tests.ps1</code></td>
+<td><code>Preflight</code></td>
+</tr>
+<tr>
+<td>T0.7</td>
+<td>Tool presence</td>
+<td>missing pwsh or podman is caught</td>
+<td>rename the binary on PATH in a test shell</td>
+<td><code>tests/Preflight.Tests.ps1</code></td>
+<td><code>Preflight</code></td>
+</tr>
+<tr>
+<td>T0.10</td>
+<td>Known blocks</td>
+<td>a denial with no table row fails the build</td>
+<td>append a PermissionDenied line with no row</td>
+<td><code>tests/KnownBlocks.Tests.ps1</code></td>
+<td><code>Done</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Phase 1</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Sub-component</th>
+<th>Proves</th>
+<th>Made to fail first by</th>
+<th>Pester file</th>
+<th>Build task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1.1</td>
+<td>Schemas</td>
+<td>a record missing a required field is rejected</td>
+<td>test against an empty schema</td>
+<td><code>tests/Test-Record.Tests.ps1</code></td>
+<td><code>Test</code></td>
+</tr>
+<tr>
+<td>T1.2a</td>
+<td>Canonical form</td>
+<td>key order does not change the hash</td>
+<td>hash without sorting</td>
+<td><code>tests/Get-RecordHash.Tests.ps1</code></td>
+<td><code>Test</code></td>
+</tr>
+<tr>
+<td>T1.2b</td>
+<td>Canonical form</td>
+<td>one changed byte changes the hash</td>
+<td>hash a constant</td>
+<td><code>tests/Get-RecordHash.Tests.ps1</code></td>
+<td><code>Test</code></td>
+</tr>
+<tr>
+<td>T1.2c</td>
+<td>Canonical form</td>
+<td>PowerShell output equals the four published vectors</td>
+<td>use ConvertTo-Json defaults</td>
+<td><code>tests/Get-RecordHash.Tests.ps1</code></td>
+<td><code>Test</code></td>
+</tr>
+<tr>
+<td>T1.3</td>
+<td>Identity</td>
+<td>a record with no actor is rejected</td>
+<td>drop actor from required</td>
+<td><code>tests/Test-Record.Tests.ps1</code></td>
+<td><code>Test</code></td>
+</tr>
+<tr>
+<td>T1.4</td>
+<td>Type registry</td>
+<td>a shape change with no version bump fails</td>
+<td>change a schema only</td>
+<td><code>tests/Registry.Tests.ps1</code></td>
+<td><code>Validate</code></td>
+</tr>
+<tr>
+<td>T1.5</td>
+<td>Quarantine</td>
+<td>an out-of-list value is held with a reason</td>
+<td>coerce instead of quarantine</td>
+<td><code>tests/New-Record.Tests.ps1</code></td>
+<td><code>Test</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Phase 2</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Sub-component</th>
+<th>Proves</th>
+<th>Made to fail first by</th>
+<th>Pester file</th>
+<th>Build task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T2.1a</td>
+<td>Chain</td>
+<td>an edited entry is detected</td>
+<td>verify without recomputing hashes</td>
+<td><code>tests/Chain.Tests.ps1</code></td>
+<td><code>VerifyChain</code></td>
+</tr>
+<tr>
+<td>T2.1b</td>
+<td>Chain</td>
+<td>a deleted entry is detected</td>
+<td>verify links only pairwise from the end</td>
+<td><code>tests/Chain.Tests.ps1</code></td>
+<td><code>VerifyChain</code></td>
+</tr>
+<tr>
+<td>T2.1c</td>
+<td>Chain</td>
+<td>reordered entries are detected</td>
+<td>ignore seq</td>
+<td><code>tests/Chain.Tests.ps1</code></td>
+<td><code>VerifyChain</code></td>
+</tr>
+<tr>
+<td>T2.2</td>
+<td>Provenance</td>
+<td>an artifact with no generating activity is incomplete</td>
+<td>skip the relation check</td>
+<td><code>tests/Prov.Tests.ps1</code></td>
+<td><code>Test</code></td>
+</tr>
+<tr>
+<td>T2.3</td>
+<td>Hook intake</td>
+<td>every hook line has an event</td>
+<td>ingest only PreToolUse</td>
+<td><code>tests/HookIntake.Tests.ps1</code></td>
+<td><code>Test</code></td>
+</tr>
+<tr>
+<td>T2.4</td>
+<td>Snapshot</td>
+<td>a transcription cannot be labelled bytes</td>
+<td>default the label to bytes</td>
+<td><code>tests/Snapshot.Tests.ps1</code></td>
+<td><code>Test</code></td>
+</tr>
+<tr>
+<td>T2.5</td>
+<td>Block events</td>
+<td>a denial appears in the chain</td>
+<td>ignore PermissionDenied</td>
+<td><code>tests/HookIntake.Tests.ps1</code></td>
+<td><code>Test</code></td>
+</tr>
+<tr>
+<td>T2.6</td>
+<td>Checkpoint</td>
+<td>the tagged head equals the recomputed head</td>
+<td>tag a stale head</td>
+<td><code>tests/Checkpoint.Tests.ps1</code></td>
+<td><code>VerifyChain</code></td>
+</tr>
+<tr>
+<td>T2.7</td>
+<td>Single writer</td>
+<td>two appends at once do not fork the chain</td>
+<td>append without the lease</td>
+<td><code>tests/Chain.Tests.ps1</code></td>
+<td><code>Test</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Phase 3</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Sub-component</th>
+<th>Proves</th>
+<th>Made to fail first by</th>
+<th>Pester file</th>
+<th>Build task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T3.1</td>
+<td>Claims</td>
+<td>a SOURCED claim with no evidence edge is flagged</td>
+<td>skip the edge check</td>
+<td><code>tests/Claim.Tests.ps1</code></td>
+<td><code>Test</code></td>
+</tr>
+<tr>
+<td>T3.2</td>
+<td>Preregistration</td>
+<td>evidence dated before the commit is rejected</td>
+<td>compare nothing</td>
+<td><code>tests/Gate3.Tests.ps1</code></td>
+<td><code>Test</code></td>
+</tr>
+<tr>
+<td>T3.3</td>
+<td>Grading</td>
+<td>a load-bearing claim on a self-statement alone is flagged</td>
+<td>treat SELF as NEUTRAL</td>
+<td><code>tests/Grade.Tests.ps1</code></td>
+<td><code>Test</code></td>
+</tr>
+<tr>
+<td>T3.4</td>
+<td>Second grade</td>
+<td>two differing grades are both kept</td>
+<td>overwrite on second write</td>
+<td><code>tests/Grade.Tests.ps1</code></td>
+<td><code>Test</code></td>
+</tr>
+<tr>
+<td>T3.5</td>
+<td>Renderer</td>
+<td>generated output is reproducible</td>
+<td>include the current time in output</td>
+<td><code>tests/Render.Tests.ps1</code></td>
+<td><code>Regenerate</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Phase 4</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Sub-component</th>
+<th>Proves</th>
+<th>Made to fail first by</th>
+<th>Pester file</th>
+<th>Build task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T4.1</td>
+<td>Rules as data</td>
+<td>a changed rule needs a new version</td>
+<td>load rules by id only</td>
+<td><code>tests/Rules.Tests.ps1</code></td>
+<td><code>Test</code></td>
+</tr>
+<tr>
+<td>T4.2</td>
+<td>Spawn decisions</td>
+<td>the 15 existing checks pass on the contract</td>
+<td>point them at the old log</td>
+<td><code>tests/Spawn.Tests.ps1</code></td>
+<td><code>Test</code></td>
+</tr>
+<tr>
+<td>T4.3a</td>
+<td>Trap</td>
+<td>a child asking more than its parent is denied</td>
+<td>grant requested capabilities as-is</td>
+<td><code>tests/Traps.Tests.ps1</code></td>
+<td><code>Traps</code></td>
+</tr>
+<tr>
+<td>T4.3b</td>
+<td>Trap</td>
+<td>a ninth service is denied</td>
+<td>no cap</td>
+<td><code>tests/Traps.Tests.ps1</code></td>
+<td><code>Traps</code></td>
+</tr>
+<tr>
+<td>T4.3c</td>
+<td>Trap</td>
+<td>a second reviewer under a held lease is denied</td>
+<td>ignore leases</td>
+<td><code>tests/Traps.Tests.ps1</code></td>
+<td><code>Traps</code></td>
+</tr>
+<tr>
+<td>T4.4</td>
+<td>Reviewer brief</td>
+<td>the brief holds only what the reviewer may read</td>
+<td>pass the whole graph</td>
+<td><code>tests/Reviewer.Tests.ps1</code></td>
+<td><code>Test</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Phase 5</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Sub-component</th>
+<th>Proves</th>
+<th>Made to fail first by</th>
+<th>Pester file</th>
+<th>Build task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T5.1</td>
+<td>Enforcement</td>
+<td>a unit with no decision in the chain is refused</td>
+<td>start from a spec file alone</td>
+<td><code>tests/Enforce.Tests.ps1</code></td>
+<td><code>Enforce</code></td>
+</tr>
+<tr>
+<td>T5.2a</td>
+<td>Lock-down</td>
+<td>no network from inside</td>
+<td>start with default network</td>
+<td><code>tests/Inside.Tests.ps1</code></td>
+<td><code>Enforce</code></td>
+</tr>
+<tr>
+<td>T5.2b</td>
+<td>Lock-down</td>
+<td>no write outside the mount from inside</td>
+<td>start without read-only</td>
+<td><code>tests/Inside.Tests.ps1</code></td>
+<td><code>Enforce</code></td>
+</tr>
+<tr>
+<td>T5.2c</td>
+<td>Lock-down</td>
+<td>no capabilities from inside</td>
+<td>start without dropping</td>
+<td><code>tests/Inside.Tests.ps1</code></td>
+<td><code>Enforce</code></td>
+</tr>
+<tr>
+<td>T5.3</td>
+<td>Cap and lease</td>
+<td>start is refused past the cap</td>
+<td>skip the count</td>
+<td><code>tests/Enforce.Tests.ps1</code></td>
+<td><code>Enforce</code></td>
+</tr>
+<tr>
+<td>T5.4</td>
+<td>Retire</td>
+<td>a retired unit is not running</td>
+<td>mark retired without stopping</td>
+<td><code>tests/Enforce.Tests.ps1</code></td>
+<td><code>Enforce</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Phase 6</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Sub-component</th>
+<th>Proves</th>
+<th>Made to fail first by</th>
+<th>Pester file</th>
+<th>Build task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T6.1</td>
+<td>Rollback</td>
+<td>voided output no longer counts as evidence</td>
+<td>ignore voids edges</td>
+<td><code>tests/Rollback.Tests.ps1</code></td>
+<td><code>Test</code></td>
+</tr>
+<tr>
+<td>T6.2</td>
+<td>Incident</td>
+<td>a failed gate leaves an incident</td>
+<td>write nothing on failure</td>
+<td><code>tests/Incident.Tests.ps1</code></td>
+<td><code>Done</code></td>
+</tr>
+<tr>
+<td>T6.3</td>
+<td>Bundle</td>
+<td>two builds of one state give one hash</td>
+<td>include timestamps in the zip</td>
+<td><code>tests/Bundle.Tests.ps1</code></td>
+<td><code>Bundle</code></td>
+</tr>
+<tr>
+<td>T6.4</td>
+<td>Outside timestamp</td>
+<td>a gate without a push record is not accepted</td>
+<td>skip the check</td>
+<td><code>tests/Gate.Tests.ps1</code></td>
+<td><code>Done</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Phase 7</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Sub-component</th>
+<th>Proves</th>
+<th>Made to fail first by</th>
+<th>Pester file</th>
+<th>Build task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T7.1</td>
+<td>Front door</td>
+<td>plan shows no drift after apply</td>
+<td>apply by hand outside Terraform</td>
+<td><code>tests/Terraform.Tests.ps1</code></td>
+<td><code>_Manual_Plan</code></td>
+</tr>
+<tr>
+<td>T7.2</td>
+<td>Reader</td>
+<td>reader counts equal chain counts by type</td>
+<td>drop one type in the reader</td>
+<td><code>tests/Reader.Tests.ps1</code></td>
+<td><code>Test</code></td>
+</tr>
+<tr>
+<td>TV.2</td>
+<td>End to end</td>
+<td>one event flows through every layer and back</td>
+<td>remove any one layer</td>
+<td><code>tests/EndToEnd.Tests.ps1</code></td>
+<td><code>EndToEnd</code></td>
+</tr>
+</tbody>
+</table></div></body></html>

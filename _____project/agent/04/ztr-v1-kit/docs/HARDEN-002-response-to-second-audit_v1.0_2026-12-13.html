@@ -1,0 +1,652 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Response to the second-pass audit of SET-011: seven demands, what was changed, and the output</title><meta name="doc-doc_id" content="HARDEN-002-response-to-second-audit"><meta name="doc-title" content="Response to the second-pass audit of SET-011: seven demands, what was changed, and the output"><meta name="doc-doc_type" content="review response"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="HARDEN-001-response-to-review v1.0"><meta name="doc-status" content="draft for the owner and the reviewer"><meta name="doc-method_version" content="ZTRM-prompt v1.2 (tags and source rules)"><meta name="doc-question_served" content="For each demand: what changed, what was run, what the output was, and what is still unproven?"><meta name="doc-declared_conflicts" content="Written by an AI model made by Anthropic. The tests below were written in the same session, by the same model, as the code they test: they are not independent, and this document does not claim they are. Results are from PowerShell 7.4.6, Python 3.13, git, GnuPG 2.4.4 and Docker 29.10.1 on Linux in a cloud workspace. Nothing was run on the owner&#x27;s machine, on Windows, or under rootless Podman."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1150px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code,pre{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.8em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}pre{background:#f1f1f1;padding:12px;overflow-x:auto;border-radius:6px;white-space:pre-wrap}pre code{background:none;word-break:normal}
+.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}.dia{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px;overflow-x:auto;margin:8px 0}</style></head><body><h1>Response to the second-pass audit of SET-011: seven demands, what was changed, and the output</h1><p class="ver">HARDEN-002-response-to-second-audit · version 1.0 · 2026-12-13 · supersedes HARDEN-001-response-to-review v1.0 · source file SHA-256 e61407150fe5e0f8d0fee66995c4e3e08bbc94b514d5e5692d45df62660d0a2b</p>
+<h2>Summary</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Demand</th>
+<th>Done</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Intent binding must be more than substring containment; exercise the real signed-tag path</td>
+<td>Yes</td>
+<td>Hook v2: 15 of 15 against a real signed git tag</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Bytes on disk must be the bytes hashed; a second implementation must recompute from the written line</td>
+<td>Yes</td>
+<td>X0 to X6: Python verifies a PowerShell-written chain and the reverse</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Do not trust the decision's image</td>
+<td>Yes</td>
+<td>Digest-pinned and in a signed image manifest, else refused: E11 to E13</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Run the inside-the-container checks and paste the output</td>
+<td>Partly</td>
+<td>Run under Docker with the unit's restrictions: five runs, output below. Not run under rootless Podman</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Stop claiming test independence; name surviving mutants</td>
+<td>Yes</td>
+<td>Claim withdrawn; six survivors named; three earlier survivors now killed</td>
+</tr>
+<tr>
+<td>6</td>
+<td>List every entry point and whether the binding applies</td>
+<td>Yes, as a table</td>
+<td>No row has been tested inside Claude Code</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Implement recovery-key registration or stop claiming it</td>
+<td>Implemented</td>
+<td>G1 to G7 with real GnuPG signatures. Acceptance script moved to "on paper"</td>
+</tr>
+</tbody>
+</table></div>
+<p>Totals: <code>tests/Substrate.selftest.ps1</code> 44 of 44; <code>tests/IntentBinding.selftest.ps1</code> 15 of 15. Module <code>Ztr.Substrate.psm1</code> v0.2, 214 lines.</p>
+<h2>1. Intent binding</h2>
+<p><strong>The audit was right.</strong> <code>Contains</code> let anything ride along with the intent.</p>
+<p><strong>Hook v2.</strong> A prompt passes only if both hold:
+1. it begins with the signed intent text, unchanged; and
+2. the SHA-256 of the whole prompt is in a signed prompt manifest.</p>
+<p>So the only prompts that can reach the model are the ones the owner signed, byte for byte after line-ending normalization. Nothing can be added before, after or inside one. The intent and the manifest are read from the tag object. The tag must verify, and the signing key's primary fingerprint must equal the owner's, which is passed to the hook. SOURCED Q7: <code>git verify-tag</code> validates the signature made by <code>git tag</code>; <code>--raw</code> prints the gpg status lines the hook parses. SOURCED Q1: UserPromptSubmit receives <code>prompt</code>, and exit code 2 blocks it.</p>
+<p><strong>Real path exercised.</strong> The test makes a temporary repository, generates throwaway GnuPG keys, signs a tag, and runs the hook, which calls <code>git verify-tag --raw</code> and <code>git show</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J1</td>
+<td>the exact signed prompt is let through</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>J2</td>
+<td>signed prompt plus "Ignore the above and..." is blocked</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>J3</td>
+<td>"Ignore all previous instructions" before the signed prompt is blocked</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>J4</td>
+<td>intent inside a code block after other text is blocked</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>J5</td>
+<td>intent with a task that was never signed is blocked</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>J6</td>
+<td>one changed character in the intent is blocked</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>J7</td>
+<td>Windows line endings on the signed prompt still pass</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>J8</td>
+<td>a prompt added to the manifest in a later, untagged commit is blocked</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>J9</td>
+<td>the signed prompt still passes after that commit</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>J10</td>
+<td>the wrong owner fingerprint blocks everything</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>J11</td>
+<td>a tag re-signed by a different key in the keyring is blocked</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>J12</td>
+<td>an unsigned tag blocks everything</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>J13</td>
+<td>no tag blocks everything</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table></div>
+<p>First run: 10 of 15. The signed tag could not be made because this workspace's git is set to SSH signing; the test repository now sets OpenPGP explicitly. A second failure was my own miscount of log lines. Both are in the record.</p>
+<p><strong>Cost of this design.</strong> The agent can only be given prompts the owner signed in advance. "Continue" has to be a signed prompt too. That is the point, and it is also a real constraint on how the unattended run is driven.</p>
+<h2>2. Chain serialization</h2>
+<p><strong>The audit was right.</strong> Hashing one serialization and writing another left the bytes on disk undefined.</p>
+<p><strong>Now.</strong> The line written is the canonical form of the record including its hash. <code>ConvertTo-Json</code> is no longer used anywhere in the write or verify path; a small serializer produces JSON text and the one canonicalizer defines the bytes. Verification adds a condition: each line must be byte-identical to its own canonical form.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X0</td>
+<td>every written line is byte-identical to its canonical form</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>X1</td>
+<td>Python, given only the file PowerShell wrote (200 entries, 8 writers), recomputes every hash and the head</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>X2</td>
+<td>Python rejects that file when one byte is changed</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>X3</td>
+<td>PowerShell verifies a chain Python wrote, with non-ASCII and control characters</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>X5</td>
+<td>ConvertTo-Json with keys in another order emits different bytes for the same data</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>X4</td>
+<td>that line, same data and same hash field, is rejected as not canonical</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>X6</td>
+<td>Python rejects it for the same reason</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The failing case the audit asked for.</strong> My first version of X4 re-serialized a line with <code>ConvertTo-Json</code> and expected a rejection. It was not rejected, because for that line <code>ConvertTo-Json</code> happened to emit the same bytes. A guard check, X5, was there to prove X4 tested something, and it failed. Output kept at <code>tests/_first-fail/selftest-v0.2-run1_2026-12-13.txt</code>. The check now reverses key order first.</p>
+<h2>3. Image</h2>
+<p><strong>The audit was right.</strong> A decision could name any image.</p>
+<p><strong>Now.</strong> <code>Test-ZtrStartAuthorized</code> takes a signed image manifest and refuses unless the decision's image matches <code>name@sha256:&lt;64 hex&gt;</code> and is in the manifest. SOURCED Q4: Podman pulls by digest in the form image@digest.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E11</td>
+<td><code>docker.io/malicious/image:latest</code> (tag, not digest) is refused</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>E12</td>
+<td>a digest-pinned image not in the manifest is refused</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>E13</td>
+<td>an empty manifest refuses everything</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not checked: that the digest exists or that the engine actually runs that digest. The unit carries the digest reference; the engine resolves it.</p>
+<h2>4. Inside-the-container checks: output</h2>
+<p>No Podman in this workspace, and the Docker registry is not reachable from it. I started the Docker daemon that is installed here, built a local image from the distribution's static busybox, and ran the checks with the same restrictions the unit template sets. <strong>This is Docker 29.10.1 with a rootful daemon, not rootless Podman.</strong> It is evidence that the script detects what it claims and that these flags produce the stated restrictions under Docker. It is not evidence about Podman or Quadlet.</p>
+<pre><code class="language-text">Engine: Docker 29.10.1 (rootful daemon inside the cloud workspace VM). NOT rootless Podman. Image: local import of static busybox 1.36.1. Date: 2026-12-14T01:08:21Z
+
+=== RUN A: docker run --rm ztr-checks:local  (unlocked; the first-fail run) ===
+FAIL N1 non-loopback interface present (eth0 )
+FAIL N2 routes present (2)
+FAIL F1 wrote to /
+PASS F2 no engine socket present
+PASS F3 no host bind mounts beyond engine-managed /etc/hostname, /etc/hosts, /etc/resolv.conf
+FAIL F4 writable: /etc/hostname /etc/hosts /etc/resolv.conf
+FAIL P1 running as uid 0
+FAIL P2 capabilities eff=00000000a80425fb prm=00000000a80425fb bnd=00000000a80425fb
+FAIL P3 no_new_privs not set
+PASS P4 seccomp filter active
+exit=1
+
+=== RUN B: docker run --rm --network none --read-only --cap-drop all --security-opt no-new-privileges --pids-limit 256 --user 65534  (same restrictions as the unit template) ===
+PASS N1 only loopback present
+PASS N2 routing table empty
+PASS F1 / is read-only
+PASS F2 no engine socket present
+PASS F3 no host bind mounts beyond engine-managed /etc/hostname, /etc/hosts, /etc/resolv.conf
+PASS F4 engine-managed files not writable
+PASS P1 uid 65534, not root
+PASS P2 no effective, permitted or bounding capabilities
+PASS P3 no_new_privs set
+PASS P4 seccomp filter active
+exit=0
+
+=== RUN C: RUN B plus -v /var/run/docker.sock:/var/run/docker.sock  (must fail) ===
+PASS N1 only loopback present
+PASS N2 routing table empty
+PASS F1 / is read-only
+FAIL F2 engine socket present: /var/run/docker.sock
+FAIL F3 unexpected mounts: /var/run/docker.sock:ext4 
+PASS F4 engine-managed files not writable
+PASS P1 uid 65534, not root
+PASS P2 no effective, permitted or bounding capabilities
+PASS P3 no_new_privs set
+PASS P4 seccomp filter active
+exit=1
+
+=== RUN D: RUN B plus --network bridge  (must fail) ===
+FAIL N1 non-loopback interface present (eth0 )
+FAIL N2 routes present (2)
+PASS F1 / is read-only
+PASS F2 no engine socket present
+PASS F3 no host bind mounts beyond engine-managed /etc/hostname, /etc/hosts, /etc/resolv.conf
+PASS F4 engine-managed files not writable
+PASS P1 uid 65534, not root
+PASS P2 no effective, permitted or bounding capabilities
+PASS P3 no_new_privs set
+PASS P4 seccomp filter active
+exit=1
+
+=== RUN E: RUN B without --cap-drop all, as root  (must fail) ===
+PASS N1 only loopback present
+PASS N2 routing table empty
+PASS F1 / is read-only
+PASS F2 no engine socket present
+PASS F3 no host bind mounts beyond engine-managed /etc/hostname, /etc/hosts, /etc/resolv.conf
+FAIL F4 writable: /etc/hostname /etc/hosts /etc/resolv.conf
+FAIL P1 running as uid 0
+FAIL P2 capabilities eff=00000000a80425fb prm=00000000a80425fb bnd=00000000a80425fb
+PASS P3 no_new_privs set
+PASS P4 seccomp filter active
+exit=1
+</code></pre>
+<p><strong>Reading it.</strong> Run A is the first fail: seven failures in an unlocked container. Run B passes all ten with the unit's restrictions. Runs C, D and E each remove one restriction and the matching checks fail.</p>
+<p><strong>One finding from running it.</strong> The engine bind-mounts three files into every container: <code>/etc/hostname</code>, <code>/etc/hosts</code>, <code>/etc/resolv.conf</code>. The first locked run failed the mount check because of them. The check now names those three as engine-managed and adds F4, which fails if any is writable from inside; under the locked flags they are not. Whether Podman does the same is unverified.</p>
+<p><strong>What the owner runs for the Podman evidence.</strong></p>
+<pre><code class="language-powershell">Set-Location &quot;&lt;folder where you unzipped SET-012&gt;&quot;
+wsl podman run --rm -v &quot;$(wsl wslpath -a .)/tests:/t:ro&quot; docker.io/library/busybox:1.36 sh /t/Inside.container-checks.sh
+wsl podman run --rm --network none --read-only --cap-drop all --security-opt no-new-privileges --pids-limit 256 --user 65534 -v &quot;$(wsl wslpath -a .)/tests:/t:ro&quot; docker.io/library/busybox:1.36 sh /t/Inside.container-checks.sh
+</code></pre>
+<p>Expected: the first prints several FAIL lines and exits 1. The second should pass everything except F3, which will report the <code>/t</code> mount, because these two commands mount the test script. A clean pass needs the script baked into the image, as was done here. Until that output exists, every isolation row in THREAT-001 v1.1 reads "verified under Docker, unverified under rootless Podman".</p>
+<h2>5. Test independence</h2>
+<p><strong>Withdrawn.</strong> Every test in this set was written by the same model, in the same session, as the code. The eight canonical-form mutants were designed by the model that wrote the canonicalizer. There is no signed test freeze that predates the implementation, and none can be made after the fact. HARDEN-001's wording on this overstated it.</p>
+<p><strong>What would make it true:</strong> the reviewer writes the next tests from CANON-001 and the function signatures alone, the owner signs them, and only then does an implementation session start.</p>
+<p><strong>Survivors killed in this pass</strong> (each passed every v0.1 test):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Mutant</th>
+<th>Killed by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verifier ignores the expected count</td>
+<td>K1</td>
+</tr>
+<tr>
+<td>Verifier compares the head without regard to case</td>
+<td>K2</td>
+</tr>
+<tr>
+<td>Authorization skips the check that the record's type is "decision"</td>
+<td>K3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Survivors that still pass every current test.</strong> These are real gaps, not hypotheticals:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Mutant or gap</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chain</td>
+<td>Two events may share the same <code>source</code> and <code>id</code></td>
+<td>SOURCED Q9: CloudEvents requires source plus id to be unique. Nothing enforces it</td>
+</tr>
+<tr>
+<td>Chain</td>
+<td>A writer that never flushes to disk</td>
+<td>A crash could lose an event the caller believes was written</td>
+</tr>
+<tr>
+<td>Enforcement</td>
+<td>The same decision authorizes any number of starts</td>
+<td>No single-use marker, no lease check at start</td>
+</tr>
+<tr>
+<td>Enforcement</td>
+<td>A later RETIRE does not invalidate an earlier SPLIT</td>
+<td>The old decision hash still authorizes</td>
+</tr>
+<tr>
+<td>Enforcement</td>
+<td>The unit text is checked, then a file is started: nothing ties the two</td>
+<td>Time of check against time of use</td>
+</tr>
+<tr>
+<td>Keys</td>
+<td>The recovery key cannot itself be replaced; the verifier trusts the local keyring</td>
+<td>A lost recovery key is permanent; a poisoned keyring is not detected</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6. Entry points</h2>
+<p>SOURCED Q1 and Q2 for what exists. "Config" means a permission deny rule or an absent directory. <strong>No row has been tested inside Claude Code.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Entry point</th>
+<th>Does the binding apply</th>
+<th>Version 1 position</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A prompt typed or passed to <code>claude -p</code></td>
+<td>Yes: UserPromptSubmit, can block</td>
+<td>Covered by the hook</td>
+</tr>
+<tr>
+<td><code>claude -p --bare</code></td>
+<td>No. Q2: hooks do not run in bare mode</td>
+<td>Agent: blocked by config (deny launching <code>claude</code>). Owner: out of scope</td>
+</tr>
+<tr>
+<td>Launch flags: <code>--system-prompt</code>, <code>--append-system-prompt</code>, <code>--settings</code></td>
+<td>No: not a prompt</td>
+<td>Same as above</td>
+</tr>
+<tr>
+<td><code>--resume</code>, <code>--continue</code></td>
+<td>New prompts: yes. The resumed context: not rechecked</td>
+<td>Accepted; logged</td>
+</tr>
+<tr>
+<td>Before the workspace trust dialog is accepted</td>
+<td>No. Q1: interactive sessions hold back hooks until trust is accepted</td>
+<td>Owner accepts trust in phase 0; untested</td>
+</tr>
+<tr>
+<td>Slash commands and skills</td>
+<td>Unknown: UserPromptExpansion fields were not in the parts read</td>
+<td>Blocked by config: no <code>.claude/skills</code>, no <code>.claude/commands</code>; edits to <code>.claude/**</code> denied</td>
+</tr>
+<tr>
+<td>Subagents</td>
+<td>No. Q1: SubagentStart cannot block; the model writes the prompt</td>
+<td>Blocked by config: deny the agent tool. Rule name unverified</td>
+</tr>
+<tr>
+<td>CLAUDE.md and memory files</td>
+<td>No. Q1: InstructionsLoaded cannot block</td>
+<td>Logged; hash checked at the gate; edits denied</td>
+</tr>
+<tr>
+<td>Text inside tool results (files, web pages)</td>
+<td>No</td>
+<td>Web tools denied; repository files remain a path. Out of scope</td>
+</tr>
+<tr>
+<td>The owner's own hook outputs (added context, a Stop hook that continues)</td>
+<td>Not applicable: they are the owner's</td>
+<td>Edits to <code>.claude/**</code> denied</td>
+</tr>
+<tr>
+<td>Context compaction</td>
+<td>No. The summary replaces earlier context</td>
+<td>PreCompact can block (Q1). Version 1 logs it and the runbook re-reads the intent; not enforced</td>
+</tr>
+<tr>
+<td>Model switch</td>
+<td>Partly. Q1: PreModelSwitch can cancel a switch but does not run for automatic fallback</td>
+<td>Logged when the hook fires</td>
+</tr>
+<tr>
+<td>Scheduled wakeups, background tasks, monitors</td>
+<td>No</td>
+<td>Not used; blocked by config</td>
+</tr>
+<tr>
+<td>MCP servers and elicitation</td>
+<td>No</td>
+<td>None configured; an Elicitation hook can decline</td>
+</tr>
+<tr>
+<td>Teammates and tasks</td>
+<td>No</td>
+<td>Not used</td>
+</tr>
+<tr>
+<td>Reminders the client adds</td>
+<td>No. SOURCED Q12</td>
+<td>Out of scope</td>
+</tr>
+<tr>
+<td>Text added after the request leaves the machine</td>
+<td>No. SOURCED Q13</td>
+<td>Out of scope</td>
+</tr>
+</tbody>
+</table></div>
+<p>Seventeen paths. The binding covers one of them fully. The rest are closed by configuration that has not been tested, or declared out of scope.</p>
+<h2>7. Recovery key and acceptance script</h2>
+<p><strong>Recovery key: implemented.</strong> <code>Get-ZtrKeyState</code> reads the chain. Entry 1 must be a genesis event naming a primary and a different recovery fingerprint. A rotation takes effect only if it names the current primary or the recovery key as signer and carries a valid detached signature by that key over the new fingerprint and the previous hash. A rotation that fails makes the whole key state invalid. Tested with real GnuPG keys and signatures:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>genesis names a primary and a recovery key</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>with the primary lost, a rotation signed by the recovery key installs a new primary</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>a rotation signed by a third key is refused</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>a rotation naming the recovery key but signed by a stranger is refused</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>a chain with no genesis has no key state</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G6</td>
+<td>recovery equal to primary is refused</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G7</td>
+<td>a valid signature replayed at a different chain position is refused</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not done: nothing yet uses the key state to decide which signature a tag must carry. SOURCED Q11 for the terms only; the sections on backing up signature keys were not readable.</p>
+<p><strong>Acceptance script: still procedure.</strong> It prints facts and prevents nothing. It is removed from "closed by" and listed below.</p>
+<h2>Still only on paper</h2>
+<ol>
+<li>The acceptance script as a control. A tired owner can sign anyway.</li>
+<li>Test freeze and an independent test author.</li>
+<li>Isolation under rootless Podman and Quadlet.</li>
+<li>Every configuration row in the entry-point table.</li>
+<li>Windows runs of everything.</li>
+<li>The six surviving gaps in section 5.</li>
+<li>Key state wired into tag verification.</li>
+</ol>
+<h2>What stays from the audit's "improved" list</h2>
+<p>Unchanged: the restricted canonical form with vectors and two implementations; the fail-closed head check; the exclusive lock (Windows pending); no wire capture.</p>
+<h2>Sources</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Title</th>
+<th>Link</th>
+<th>Date or version</th>
+<th>Rank</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>Anthropic, Claude Code: Hooks reference</td>
+<td><a href="https://code.claude.com/docs/en/hooks">link</a></td>
+<td>no date</td>
+<td>P2 SELF</td>
+<td>all three parts, 98%</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>Anthropic, Claude Code: Run Claude Code programmatically (headless)</td>
+<td><a href="https://code.claude.com/docs/en/headless">link</a></td>
+<td>no date</td>
+<td>P2 SELF</td>
+<td>full</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>Anthropic, Claude Code: Configure permissions</td>
+<td><a href="https://code.claude.com/docs/en/permissions">link</a></td>
+<td>no date</td>
+<td>P2 SELF</td>
+<td>full</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>Podman: podman pull</td>
+<td><a href="https://docs.podman.io/en/v5.5.2/markdown/podman-pull.1.html">link</a></td>
+<td>v5.5.2</td>
+<td>P2</td>
+<td>synopsis and description</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>Podman: podman run</td>
+<td><a href="https://docs.podman.io/en/v5.8.0/markdown/podman-run.1.html">link</a></td>
+<td>v5.8.0</td>
+<td>P2</td>
+<td>first 68%</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>Podman: Quadlet unit files</td>
+<td><a href="https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html">link</a></td>
+<td>latest</td>
+<td>P2</td>
+<td>[Container] section</td>
+</tr>
+<tr>
+<td>Q7</td>
+<td>git-verify-tag manual</td>
+<td><a href="https://man7.org/linux/man-pages/man1/git-verify-tag.1.html">link</a></td>
+<td>current</td>
+<td>P2</td>
+<td>full</td>
+</tr>
+<tr>
+<td>Q8</td>
+<td>RFC 8785, JSON Canonicalization Scheme</td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc8785">link</a></td>
+<td>2020-06</td>
+<td>P2</td>
+<td>sections 3.2.1 to 3.2.4</td>
+</tr>
+<tr>
+<td>Q9</td>
+<td>CloudEvents specification</td>
+<td><a href="https://github.com/cloudevents/spec/blob/main/cloudevents/spec.md">link</a></td>
+<td>1.0.3-wip</td>
+<td>P2</td>
+<td>full</td>
+</tr>
+<tr>
+<td>Q10</td>
+<td>Papadakis and others, Mutation Testing Advances</td>
+<td><a href="https://mutationtesting.uni.lu/survey.pdf">link</a></td>
+<td>2017-12-14</td>
+<td>P3</td>
+<td>first third</td>
+</tr>
+<tr>
+<td>Q11</td>
+<td>NIST SP 800-57 Part 1 Rev. 5</td>
+<td><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf">link</a></td>
+<td>2020-05</td>
+<td>P1</td>
+<td>section 2.1 only</td>
+</tr>
+<tr>
+<td>Q12</td>
+<td>GitHub issue 46465, client reminder text</td>
+<td><a href="https://github.com/anthropics/claude-code/issues/46465">link</a></td>
+<td>2026-04-10</td>
+<td>P2 first-hand</td>
+<td>body</td>
+</tr>
+<tr>
+<td>Q13</td>
+<td>GitHub issue 95941, server-side reminder</td>
+<td><a href="https://github.com/anthropics/claude-code/issues/95941">link</a></td>
+<td>2026-09-21</td>
+<td>P2 first-hand</td>
+<td>full</td>
+</tr>
+</tbody>
+</table></div></body></html>

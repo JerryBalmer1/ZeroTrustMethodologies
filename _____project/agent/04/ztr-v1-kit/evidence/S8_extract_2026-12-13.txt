@@ -1,0 +1,7 @@
+source_no: S8
+title: JSON Schema core, draft 2020-12
+url: https://json-schema.org/draft/2020-12/json-schema-core
+retrieved: 2026-12-13 (this session)
+NOTE: the author's condensed transcription of what the tool returned. Not original page bytes.
+
+JSON Schema core, draft-bhutton-json-schema-01, 16 June 2022. A JSON-based format for describing the structure of JSON data. $schema names the dialect; $id gives the canonical URI; assertion keywords yield a single boolean result. First 60% read.

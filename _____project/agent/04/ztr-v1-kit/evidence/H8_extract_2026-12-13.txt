@@ -1,0 +1,7 @@
+source_no: H8
+title: git-verify-tag manual
+url: https://man7.org/linux/man-pages/man1/git-verify-tag.1.html
+retrieved: 2026-12-13 (this session)
+NOTE: the author's condensed transcription of what the tool returned. Not original page bytes.
+
+git-verify-tag: validates the gpg signature created by git tag. Options --raw, -v. The page says nothing about exit behaviour.

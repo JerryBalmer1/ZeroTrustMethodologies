@@ -1,0 +1,19 @@
+flowchart TD
+  P0[Phase 0: prerequisites<br/>repo, signing, build tasks, intent statement,<br/>permissions, hooks log, environment preflight] --> P1
+  P1[Phase 1: contract, layers 1 and 2<br/>node, edge, event schemas, one hash rule, type registry] --> P2
+  P2[Phase 2: one chain, layer 3<br/>append-only log, PROV relations,<br/>hook and snapshot intake, wire capture] --> P3
+  P2 --> P4
+  P3[Phase 3: claims, layer 4<br/>claim and evidence nodes, kill conditions, second grader]
+  P4[Phase 4: decisions, layer 5<br/>rules and spawn logic on the contract, policy as data, trap suite] --> P5
+  P5[Phase 5: enforcement, layer 0<br/>actor that turns a logged decision into<br/>a rootless Podman unit, or refuses]
+  P3 --> P6
+  P5 --> P6
+  P6[Phase 6: response, layer 6<br/>rollback, incident record, disclosure bundle, outside timestamp] --> P7
+  P7[Phase 7: front door<br/>Terraform module in __agent.harness, graph reader and render]
+  G{{Gate after every phase:<br/>tests failed first, then pass; manifest hashed;<br/>Jerry signs, commits, pushes}}
+  P1 -.-> G
+  P2 -.-> G
+  P3 -.-> G
+  P4 -.-> G
+  P5 -.-> G
+  P6 -.-> G

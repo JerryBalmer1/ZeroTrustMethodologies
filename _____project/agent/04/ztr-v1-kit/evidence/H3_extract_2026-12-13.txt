@@ -1,0 +1,7 @@
+source_no: H3
+title: Podman: podman run
+url: https://docs.podman.io/en/v5.8.0/markdown/podman-run.1.html
+retrieved: 2026-12-13 (this session)
+NOTE: the author's condensed transcription of what the tool returned. Not original page bytes.
+
+podman run v5.8.0, first 68%. --network none: creates a network namespace but does not configure network interfaces for it. --cap-drop: drop Linux capabilities. --security-opt no-new-privileges: processes cannot gain privileges through execve (setuid, file capabilities). seccomp=unconfined turns confinement off; otherwise the default profile applies. --read-only mounts the root filesystem read-only; with read-only-tmpfs true, tmpfs is mounted on /run, /tmp, /var/tmp. --pids-limit default 2048. The --userns and --volume sections were past the part read.

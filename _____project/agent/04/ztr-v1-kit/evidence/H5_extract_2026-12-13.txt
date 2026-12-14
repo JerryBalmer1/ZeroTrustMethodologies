@@ -1,0 +1,7 @@
+source_no: H5
+title: Papadakis, Kintis, Zhang, Jia, Le Traon, Harman: Mutation Testing Advances
+url: https://mutationtesting.uni.lu/survey.pdf
+retrieved: 2026-12-13 (this session)
+NOTE: the author's condensed transcription of what the tool returned. Not original page bytes.
+
+Papadakis, Kintis, Zhang, Jia, Le Traon, Harman, Mutation Testing Advances, preprint 2017-12-14, first 34%. Mutants are artificial defects made by altering syntax (sec. 2). A mutant is killed or detected when a test distinguishes it. Mutation score is the ratio of mutants killed. Equivalent mutants are semantically equivalent to the original (sec. 5).

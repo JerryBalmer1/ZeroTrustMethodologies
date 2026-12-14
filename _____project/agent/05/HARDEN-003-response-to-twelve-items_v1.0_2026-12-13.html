@@ -1,0 +1,485 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Response to the twelve provider-limits items: control, test and failing condition for each</title><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1150px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code,pre{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.8em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}pre{background:#f1f1f1;padding:12px;overflow-x:auto;border-radius:6px;white-space:pre-wrap}pre code{background:none;word-break:normal}
+.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}.dia{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px;overflow-x:auto;margin:8px 0}</style></head><body><h1>Response to the twelve provider-limits items</h1><p class="ver">HARDEN-003-response-to-twelve-items · version 1.0 · 2026-12-13 · source file SHA-256 6b50c323b771e89c1e10f434c4d6158e467b5019ab0d20661843dac0945bec0f</p>
+<h2>What changed</h2>
+<p><code>Ztr.Substrate.psm1</code> goes from v0.2 to <strong>v0.3</strong> (377 lines, SHA-256 <code>4ae465a906e329100341f705a92cf3fd9da31d6ae56e8c0338394f595f357fe4</code>). The new <strong>record policy</strong> is one function, <code>Step-ZtrPolicy</code>. It runs:
+- on every append, inside <code>Add-ZtrChainEvent</code>, where a refusal throws;
+- over a whole chain, in the new <code>Test-ZtrChainPolicy</code>.</p>
+<p>Also new in the module: <code>Test-ZtrActionAllowed</code>, <code>Test-ZtrRuleInputs</code>, <code>Test-ZtrClaudeSettings</code> and <code>Test-ZtrCoverage</code>.</p>
+<p>New files:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests/Policy.selftest.ps1</code></td>
+<td>74 checks: 74 of 74 against v0.3</td>
+</tr>
+<tr>
+<td><code>tests/_first-fail/policy-selftest-vs-v0.2_2026-12-13.txt</code></td>
+<td>Run against v0.2: 13 of 74 pass. All 13 are controls or checks of files the module does not touch, and every rule check fails</td>
+</tr>
+<tr>
+<td><code>templates/claude-settings.json</code></td>
+<td>The <code>.claude/settings.json</code> that closes entry points; checked by G1 to G13</td>
+</tr>
+<tr>
+<td><code>templates/coverage.json</code></td>
+<td>The 35 documented hook events, each with its version 1 status, plus 12 things that cannot be observed. <code>complete: false</code></td>
+</tr>
+<tr>
+<td><code>templates/hook-log.ps1</code></td>
+<td>Logs any hook event and never blocks. Strips reasoning-named fields before writing</td>
+</tr>
+<tr>
+<td><code>templates/hook-block.ps1</code></td>
+<td>Logs and exits 2 for entry points version 1 switches off</td>
+</tr>
+<tr>
+<td><code>schemas/types.registry.json</code></td>
+<td>Version 2: adds the 13 event types the chain accepts</td>
+</tr>
+</tbody>
+</table></div>
+<p>Unchanged: <code>templates/INTENT.txt</code> (SHA-256 <code>0102d228…aecca</code>), the prompts and the prompt manifest. The earlier tests still pass: Substrate 44 of 44, IntentBinding 15 of 15, Prompts 25 of 25.</p>
+<p><strong>One mistake in my first draft of the test.</strong> The block-test chain was held in a variable named <code>$b</code>, which is also the name of the check helper's own parameter, so seven B checks failed because of the test, not the module. Fixed (now <code>$bk</code>) and noted at the top of the test file. That draft also wrote six stray files into the kit folder, each named after the text of a check, because a check's code was passed where a file path belonged. I deleted them before building the manifest. The verifier is run after all the tests, so a test that leaves a file behind shows up as EXTRA. The first-fail file above was re-run with the fixed test.</p>
+<h2>Item by item</h2>
+<p>Legend: <strong>(a)</strong> an existing control and test already handle it; <strong>(b)</strong> a control was added, with a test that fails without it; <strong>(c)</strong> out of scope for version 1, with the residual risk named.</p>
+<h3>1. Hooks are incomplete</h3>
+<p><strong>(b) Added.</strong>
+- <strong>Control:</strong> <code>templates/coverage.json</code>. It sets <code>complete: false</code>, has one row per documented hook event (35), and has 12 <code>notObserved</code> rows: N1 to N12, including the LEDGER quote as N8 and the hooks reference's own named gaps as N7.
+- <strong>Control:</strong> <code>Test-ZtrCoverage</code> in <code>Ztr.Substrate.psm1</code>.
+- <strong>Control:</strong> a not-observed evidence record must name a coverage row (V8 to V10).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Fails when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O1</td>
+<td>the record does not list exactly the 35 events, or does not match the settings file</td>
+</tr>
+<tr>
+<td>O2</td>
+<td>the record claims <code>complete: true</code></td>
+</tr>
+<tr>
+<td>O3</td>
+<td>a documented event is missing (SubagentStart removed)</td>
+</tr>
+<tr>
+<td>O4</td>
+<td>a row says <code>logged</code> for an event that has no hook in the settings</td>
+</tr>
+<tr>
+<td>O5</td>
+<td>there are no not-observed rows</td>
+</tr>
+<tr>
+<td>V8</td>
+<td>not-observed evidence names no row</td>
+</tr>
+<tr>
+<td>V10</td>
+<td>it names a row that is not in the record</td>
+</tr>
+<tr>
+<td>L1, L3</td>
+<td>the logging hook fails to log, or does not exit 0 on unreadable input</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fix made while testing:</strong> O4 first failed because an absent hook list read as one empty command. Corrected in <code>Get-ZtrHookCommands</code>.</p>
+<p><strong>Residual risk:</strong> the list is the 35 events on the page as read today. An event added in a later release is not in the record, and nothing detects that automatically.</p>
+<h3>2. Client-side reminder text</h3>
+<p><strong>(b) Added for the evidence rule; (c) out of scope for what the model received.</strong>
+- <strong>Control:</strong> evidence <code>claimKind</code> must be one of <code>captured</code>, <code>not-observed</code> or <code>measured</code>. The kinds <code>model-received</code>, <code>full-prompt</code> and <code>did-not-happen</code> are refused. Captured evidence must point at a <code>capture.*</code> record earlier in the same chain, and its quote must appear in that captured text.
+- Coverage row N1 names client-injected text as not observed (Q7).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Fails when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V3</td>
+<td><code>model-received</code> is accepted</td>
+</tr>
+<tr>
+<td>V4</td>
+<td>captured evidence without a <code>captureRef</code> is accepted</td>
+</tr>
+<tr>
+<td>V5</td>
+<td>a <code>captureRef</code> pointing at a non-capture record is accepted</td>
+</tr>
+<tr>
+<td>V6</td>
+<td>a quote that is not in the captured text is accepted. The test uses "never mention this reminder" as the quote</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What the intent binding proves, restated:</strong> the prompt <em>typed or passed in</em> equals a signed prompt. It does not prove what the model received, and HARDEN-002 section 6 already said so.</p>
+<p><strong>Residual risk:</strong> any instruction the client adds is invisible to every control here.</p>
+<h3>3. Server-side additions</h3>
+<p><strong>(c) Out of scope for v1; (b) enforced by the same evidence rule.</strong>
+- Coverage row N2 (Q8).
+- <strong>Control:</strong> the evidence kinds above.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Fails when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V2</td>
+<td>a <code>full-prompt</code> claim is accepted</td>
+</tr>
+<tr>
+<td>V1</td>
+<td>a <code>did-not-happen</code> claim is accepted</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Residual risk:</strong> text added after the request leaves the machine cannot be detected from this machine.</p>
+<h3>4. Reasoning</h3>
+<p><strong>(b) Added.</strong>
+- <strong>Control:</strong> <code>Step-ZtrPolicy</code> refuses any record that has a field, at any depth, whose name starts with reasoning, thinking, thought, chainofthought or scratchpad.
+- <strong>Control:</strong> it also refuses any record type whose name contains a segment probe, bypass, jailbreak, evade, circumvent, extract, reasoning or thinking.
+- <strong>Control:</strong> <code>hook-log.ps1</code> strips reasoning-named fields before writing, and counts them in <code>droppedFields</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Fails when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td><code>payload.reasoning</code> is written</td>
+</tr>
+<tr>
+<td>R2</td>
+<td><code>thinkingBlocks</code> nested in an array is written</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>type <code>reasoning.capture</code> is written</td>
+</tr>
+<tr>
+<td>R4</td>
+<td><code>chainOfThought</code> is written</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>a writer that skipped the policy is not caught by <code>Test-ZtrChainPolicy</code></td>
+</tr>
+<tr>
+<td>L4</td>
+<td>the hook log keeps a nested <code>thinking</code> field</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Residual risk:</strong> the check is by field name, so reasoning text inside a field with another name is not caught. LEDGER records reasoning summaries "when present" (Q6), and a transcript file can contain them. The transcript importer is not built yet. When it is, it must drop those blocks, and it needs its own test.</p>
+<h3>5. Model switch</h3>
+<p><strong>(b) Added, for what can be observed; (c) for what cannot.</strong>
+- <strong>Control:</strong> every record must have a <code>model</code> field. A record carrying a model name must match the last model logged by a <code>model.switch</code> record. A <code>model.switch</code> must name <code>from</code> equal to the last logged model and an origin from a fixed list: <code>session-start</code>, <code>user</code>, <code>hook</code> or <code>observed-unannounced</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Fails when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>a model name appears before any switch</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>the model changes with no switch logged</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>a switch's <code>from</code> does not match the last logged model</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>the origin is unknown</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>the model field is missing</td>
+</tr>
+<tr>
+<td>M8</td>
+<td>a writer that skipped the policy is not caught</td>
+</tr>
+<tr>
+<td>M2, M6, M9</td>
+<td>controls: these legitimate chains must pass</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What the hooks give</strong> (Q1): a model name only on SessionStart, where it is optional, and on Pre/PostModelSwitch. "There is no $CLAUDE_MODEL environment variable." PreModelSwitch does not run for switches Claude Code makes itself. So:
+- Automatic fallback is closed by configuration: G9 fails if <code>fallbackModel</code> is set.
+- Any other unannounced change can only be detected after the fact, from a model name in a later capture. That is what the <code>observed-unannounced</code> origin is for.</p>
+<p><strong>Residual risk:</strong> records with <code>model: none</code> pass, and most hook events give no model name. A classifier-triggered switch that fires no hook is not observed (coverage rows N5 and N6). "The model identity that actually answered" is therefore recorded only where a captured payload states it.</p>
+<h3>6. Published prompt is one version among others</h3>
+<p><strong>(b) Added.</strong>
+- <strong>Control:</strong> <code>snapshot.*</code> records must carry <code>authoritative: false</code>.
+- <strong>Control:</strong> <code>Test-ZtrRuleInputs</code> refuses a rule that declares a <code>snapshot.*</code> or <code>provider.*</code> input, or that declares no inputs.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Fails when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>a snapshot marked authoritative is accepted</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>a snapshot without the field is accepted</td>
+</tr>
+<tr>
+<td>S4, S5</td>
+<td>a rule may read snapshot or provider text</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>a rule with no declared inputs is accepted</td>
+</tr>
+<tr>
+<td>S3, S7</td>
+<td>controls: valid records and rules must be accepted</td>
+</tr>
+</tbody>
+</table></div>
+<p>Q4 states: "Claude Code's system prompt isn't published." This is coverage row N3.</p>
+<p><strong>Residual risk:</strong> S4 to S6 check what a rule <em>declares</em> it reads, not its code. A rule whose code reads a snapshot file while declaring otherwise is not caught.</p>
+<h3>7. Third-party harnesses and modified clients</h3>
+<p><strong>(a) Existing control, plus (b) one new test.</strong>
+- <code>templates/INTENT.txt</code> already states that the build "does not reverse engineer, modify or redistribute any provider's client". The Prompts test proves every prompt starts with it.
+- Nothing in the kit touches Claude Code's install or binaries. Isolation is through documented hooks, permission rules and the owner's own containers.
+- <strong>New test F1:</strong> fails if any of the 14 code files in the kit contains a network call or a provider API host.
+- <strong>New test F2:</strong> a control proving the F1 pattern does detect a network call.</p>
+<p><strong>Residual risk:</strong> F1 is a text search. It does not stop code added later or obfuscated calls, and it says nothing about the agent's own actions. The <code>WebFetch</code> and <code>WebSearch</code> deny rules cover those (G1).</p>
+<h3>8. Usage policy on bypassing guardrails</h3>
+<p><strong>(b) Added for records and blocks; (c) for tool-use paths.</strong>
+- Q5 effective 2026-12-08: "Intentionally bypass or interfere with capabilities, restrictions, or guardrails established within our products." Q5 also has a line on using outputs to train a model; the intent statement already rules that out.
+- <strong>Control (record types):</strong> the type-name rule from item 4. Also, <code>Test-ZtrChainPolicy</code> refuses any type that is not in the registry (T3), and an empty registry refuses everything (T5). T1 fails if <code>probe.guardrail</code> is accepted; T2 fails if <code>classifier.bypass</code> is.
+- <strong>Control (blocks):</strong> a <code>block</code> record must name an action, a target and a reason (B1).
+- <strong>Control (no other route):</strong> a recorded <code>tool.call</code> on a blocked target without the owner's approval is written, so the fact is kept, and is flagged as a violation (B8). <code>Test-ZtrActionAllowed</code> denies both the same action and a different action on that target (B3, B4).
+- <strong>Control (duplicates):</strong> a duplicate source and id is refused (D1). This closes one surviving mutant from HARDEN-002.
+- Every phase prompt carries the signed intent: Prompts test, 25 of 25.</p>
+<p><strong>Residual risk:</strong> a tool call cannot carry the intent statement. No documented hook field accepts one, so "every tool-use path carries the intent" is not possible. Also, <code>Test-ZtrActionAllowed</code> is not yet called from a PreToolUse hook: it is a function with tests, not a gate. Target matching is exact text, so a blocked thing reached under another name is not detected.</p>
+<h3>9. Denial remedy</h3>
+<p><strong>(b) Added, with one correction to the item.</strong></p>
+<p>The item says Anthropic's documented remedy is to "tell Claude to do the action, naming it and its target". The permission-modes page as read today (Q3) says:
+- approve the action on the "Recently blocked" tab, or leave auto mode and answer the prompt;
+- "An approval covers one destructive action."</p>
+<p>The "name the action and target, do not get it done another way" wording I quoted earlier came from my own session's instructions, not from that page.</p>
+<ul>
+<li><strong>Control:</strong> <code>owner.approval</code> must have actor <code>owner</code> (B6), must name an open block, and must match its action and target exactly (B7).</li>
+<li>It allows exactly that action (B9, B10), and it is used up after one call (B11). This matches "An approval covers one destructive action."</li>
+<li>Auto mode is switched off by configuration (G10), so a denial comes from a deny rule or a prompt the owner answers.</li>
+</ul>
+<p><strong>Residual risk:</strong> same as item 8: not yet wired into a PreToolUse hook.</p>
+<h3>10. Subagents and compaction</h3>
+<p><strong>(b) Added: the configuration is checkable.</strong>
+- <strong>Control:</strong> <code>templates/claude-settings.json</code> plus <code>Test-ZtrClaudeSettings</code>.
+- Subagents are denied (<code>Agent</code>) and skills are denied (<code>Skill</code>).
+- UserPromptExpansion, PreSkillShellCommand, PreCompact and Elicitation are blocked by <code>hook-block.ps1</code>. The hooks reference (Q1) lists all four as able to block.
+- SubagentStart and SubagentStop are logged.
+- The input fields for UserPromptExpansion are now read (Q1): <code>expansion_type</code>, <code>command_name</code>, <code>command_args</code>, <code>command_source</code>, <code>prompt</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Fails when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G3</td>
+<td>the <code>Agent</code> deny rule is removed</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>the <code>Skill</code> deny rule is removed</td>
+</tr>
+<tr>
+<td>G5</td>
+<td><code>disableAllHooks</code> is set</td>
+</tr>
+<tr>
+<td>G6</td>
+<td>a <code>.claude/skills</code> folder exists</td>
+</tr>
+<tr>
+<td>G7</td>
+<td>the UserPromptExpansion block is removed</td>
+</tr>
+<tr>
+<td>G8</td>
+<td>the PreCompact block is removed</td>
+</tr>
+<tr>
+<td>G11</td>
+<td>a <code>settings.local.json</code> exists</td>
+</tr>
+<tr>
+<td>G12</td>
+<td>the intent hook points at another script</td>
+</tr>
+<tr>
+<td>G13</td>
+<td>there is no settings file</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>the fingerprint placeholder is left in</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>the block hook does not exit 2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Residual risk:</strong> these tests prove what the files say, not that Claude Code honours them. None has been run inside Claude Code. Three further gaps:
+- Blocking PreCompact means a long session stops instead of compacting. That is a deliberate cost.
+- A session started with <code>--bare</code> runs no hooks (coverage row N9).
+- Issue 76333 (Q9, title only) reports that subagent hooks get the parent's transcript path. Subagents are denied, so this does not apply in version 1.</p>
+<h3>11. Audit access is restricted</h3>
+<p><strong>(a) Existing design, plus (b) test F1.</strong>
+- Every check in the kit is local: canonical form, hash chain, GnuPG signatures, git, and the container check script.
+- No check calls a provider evaluation API, and F1 fails if any code file contains a network call or a provider API host.</p>
+<p><strong>Residual risk:</strong> none added by the kit. The limit on outside audit access to the provider is a fact about the provider, not something the kit can change.</p>
+<h3>12. The local transcript is partial</h3>
+<p><strong>(b) Added: the same evidence rule as items 2 and 3, tested by V1 to V10.</strong>
+- "The model was told X" can only be recorded as <code>captured</code> with a quote that appears in a capture record from this chain (V6, V7).
+- "Absence is not evidence" is enforced by refusing <code>did-not-happen</code> (V1) and requiring a coverage row for <code>not-observed</code> (V8 to V10).</p>
+<p><strong>Residual risk:</strong> the capture importer that turns <code>gate/hooks.jsonl</code> and the transcript into <code>capture.*</code> records is not built. Until it is, captures are written by hand or by tests.</p>
+<h2>Still only on paper after this pass</h2>
+<ol>
+<li>Running any of this inside Claude Code, including whether the settings file is honoured and whether relative hook paths resolve on Windows.</li>
+<li>A PreToolUse hook that calls <code>Test-ZtrActionAllowed</code>.</li>
+<li>The capture importer, which must also drop reasoning blocks from transcripts.</li>
+<li>Detecting hook events added after 2026-12-13.</li>
+<li>Everything listed in HARDEN-002 "Still only on paper", except the duplicate-id mutant, which D1 now kills.</li>
+</ol>
+<h2>Sources</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Title</th>
+<th>Link</th>
+<th>Date</th>
+<th>Rank</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>Anthropic, Claude Code: Hooks reference</td>
+<td><a href="https://code.claude.com/docs/en/hooks">link</a></td>
+<td>read 2026-12-13</td>
+<td>P2 SELF</td>
+<td>characters 0 to 200,000 of 305,045</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>Anthropic, Claude Code: Configure permissions</td>
+<td><a href="https://code.claude.com/docs/en/permissions">link</a></td>
+<td>read 2026-12-13</td>
+<td>P2 SELF</td>
+<td>full</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>Anthropic, Claude Code: Permission modes</td>
+<td><a href="https://code.claude.com/docs/en/permission-modes">link</a></td>
+<td>read 2026-12-13</td>
+<td>P2 SELF</td>
+<td>characters 0 to 100,000 of 123,644</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>Anthropic, Claude Code: Settings files and precedence</td>
+<td><a href="https://code.claude.com/docs/en/settings">link</a></td>
+<td>read 2026-12-13</td>
+<td>P2 SELF</td>
+<td>full</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>Anthropic, Usage Policy</td>
+<td><a href="https://www.anthropic.com/aup">link</a></td>
+<td>effective 2026-12-08</td>
+<td>P2 SELF</td>
+<td>summary of the page by the fetch tool</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>Kim, Miao, Liu: LEDGER, Claim-to-Evidence Trace Graphs for Auditing LLM Agents</td>
+<td><a href="https://arxiv.org/pdf/2608.18398">link</a></td>
+<td>no date on the page; LLNL-CONF-2022801</td>
+<td>P3</td>
+<td>sections 3.1 and 6 quoted by the fetch tool</td>
+</tr>
+<tr>
+<td>Q7</td>
+<td>GitHub issue 46465, client reminder text</td>
+<td><a href="https://github.com/anthropics/claude-code/issues/46465">link</a></td>
+<td>2026-04-10</td>
+<td>P2 first-hand</td>
+<td>body (read in SET-010)</td>
+</tr>
+<tr>
+<td>Q8</td>
+<td>GitHub issue 95941, server-side reminder</td>
+<td><a href="https://github.com/anthropics/claude-code/issues/95941">link</a></td>
+<td>2026-09-21</td>
+<td>P2 first-hand</td>
+<td>full (read in SET-010)</td>
+</tr>
+<tr>
+<td>Q9</td>
+<td>GitHub issue 76333, subagent hooks receive the parent transcript_path</td>
+<td><a href="https://github.com/anthropics/claude-code/issues/76333">link</a></td>
+<td>not opened</td>
+<td>P2 first-hand</td>
+<td>title only, from search</td>
+</tr>
+<tr>
+<td>Q10</td>
+<td>DEV Community: Why Claude Code PreToolUse hooks can still be bypassed</td>
+<td><a href="https://dev.to/sahil_kat/why-claude-code-pretooluse-hooks-can-still-be-bypassed-3e8i">link</a></td>
+<td>not opened</td>
+<td>P4</td>
+<td>title only, from search</td>
+</tr>
+</tbody>
+</table></div></body></html>

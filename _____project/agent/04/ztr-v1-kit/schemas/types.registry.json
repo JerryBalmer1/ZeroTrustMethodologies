@@ -1,0 +1,55 @@
+{
+  "registryVersion": 1,
+  "types": [
+    {
+      "type": "source",
+      "version": 1,
+      "kind": "node"
+    },
+    {
+      "type": "claim",
+      "version": 1,
+      "kind": "node"
+    },
+    {
+      "type": "evidence",
+      "version": 1,
+      "kind": "node"
+    },
+    {
+      "type": "hypothesis",
+      "version": 1,
+      "kind": "node"
+    },
+    {
+      "type": "decision",
+      "version": 1,
+      "kind": "node"
+    },
+    {
+      "type": "service",
+      "version": 1,
+      "kind": "node"
+    },
+    {
+      "type": "incident",
+      "version": 1,
+      "kind": "node"
+    },
+    {
+      "type": "agent",
+      "version": 1,
+      "kind": "node"
+    },
+    {
+      "type": "artifact",
+      "version": 1,
+      "kind": "node"
+    },
+    {
+      "type": "activity",
+      "version": 1,
+      "kind": "node"
+    }
+  ]
+}

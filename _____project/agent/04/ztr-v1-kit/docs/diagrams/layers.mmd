@@ -1,0 +1,12 @@
+flowchart BT
+  L0["Layer 0: reference monitor<br/>enforcement point, rootless sandbox, capability, egress proxy"]
+  L1["Layer 1: identity and attestation<br/>hash, signature, timestamp, agent and model identity"]
+  L2["Layer 2: ontology<br/>schemas, event envelope, type registry, quarantine"]
+  L3["Layer 3: provenance<br/>one append-only hash chain, PROV relations, hook and wire intake"]
+  L4["Layer 4: claims and evidence<br/>claim, evidence, supports and contradicts, kill condition"]
+  L5["Layer 5: oversight<br/>policy decision point, rules as data, reviewer, lease, supervisor"]
+  L6["Layer 6: response<br/>incident record, rollback, disclosure bundle, outside timestamp"]
+  L1 --> L2 --> L3 --> L4 --> L6
+  L3 --> L5 --> L6
+  L5 -- "decision, by hash" --> L0
+  L0 -- "what it did, as events" --> L3

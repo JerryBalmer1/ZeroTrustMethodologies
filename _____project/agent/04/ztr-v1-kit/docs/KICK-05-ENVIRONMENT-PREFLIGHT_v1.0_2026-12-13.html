@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Environment preflight: what must be true before feature work, with the public document each route rests on</title><meta name="doc-doc_id" content="KICK-05-environment-preflight"><meta name="doc-title" content="Environment preflight: what must be true before feature work, with the public document each route rests on"><meta name="doc-doc_type" content="preflight"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="none"><meta name="doc-status" content="draft for the owner"><meta name="doc-method_version" content="ZTRM-prompt v1.2 (tags and source rules)"><meta name="doc-question_served" content="What does the owner set up once, by which documented route, so the agent never needs an install or an approval?"><meta name="doc-declared_conflicts" content="Written by an AI model made by Anthropic. Not run on the owner&#x27;s machine. Anthropic documents cited are that company&#x27;s statements about itself. Quoted lines are short phrases as returned by the fetch tool. &#x27;A user reads&#x27; is the author&#x27;s judgement."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1150px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code,pre{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.8em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}pre{background:#f1f1f1;padding:12px;overflow-x:auto;border-radius:6px;white-space:pre-wrap}pre code{background:none;word-break:normal}
+.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}.dia{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px;overflow-x:auto;margin:8px 0}</style></head><body><h1>Environment preflight: what must be true before feature work, with the public document each route rests on</h1><p class="ver">KICK-05-environment-preflight · version 1.0 · 2026-12-13 · supersedes none · source file SHA-256 434885b3c035a048a2d5a5b2a4babdbaa338200fda7e84be91e7aa39cb08cf75</p>
+<h2>Checklist (owner runs this once)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Exact setting or command</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>PowerShell 7.4 or later</td>
+<td><code>pwsh -v</code></td>
+<td>T0.7</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Pester 6.2 or later, InvokeBuild</td>
+<td><code>Install-Module Pester, InvokeBuild -Scope CurrentUser</code></td>
+<td>T0.2</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Rootless Podman</td>
+<td><code>podman info --format '{{.Host.Security.Rootless}}'</code> returns true</td>
+<td>T0.7</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Signing</td>
+<td><code>git config commit.gpgsign true; git config tag.gpgSign true</code></td>
+<td>T0.1</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>Intent statement</td>
+<td>copy <code>templates/INTENT.txt</code> into <code>CLAUDE.md</code> and <code>README.md</code>; sign its hash in a tag</td>
+<td>T0.3</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>Permission rules</td>
+<td><code>.claude/settings.json</code>: allow the build tasks and file edits in the repo; deny network tools, package installs, git commit, git push, edits to <code>.claude/**</code></td>
+<td>T0.4</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>Hook log</td>
+<td>hooks for PreToolUse, PostToolUse, PermissionDenied, PreCompact, PreModelSwitch, Stop, each appending the input JSON to <code>gate/hooks.jsonl</code></td>
+<td>T0.5</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>Auto mode</td>
+<td>either run in manual mode for phase 0, or add <code>autoMode.environment</code> and <code>autoMode.allow</code> entries and run <code>claude auto-mode critique</code></td>
+<td>known-blocks row</td>
+</tr>
+<tr>
+<td>P9</td>
+<td>Model switch</td>
+<td>choose on or off under Settings, Capabilities; record the choice in <code>gate/STATE.json</code> notes</td>
+<td>T0.10</td>
+</tr>
+<tr>
+<td>P10</td>
+<td>Cloud sessions only</td>
+<td>setup script installs PowerShell before the session starts</td>
+<td>T0.7</td>
+</tr>
+<tr>
+<td>P11</td>
+<td>Known-blocks table</td>
+<td>copy <code>templates/known-blocks.csv</code> to the repo root</td>
+<td>T0.10</td>
+</tr>
+</tbody>
+</table></div>
+<h2>The documented route for each, and what the wording commits to</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Anthropic document</th>
+<th>Line relied on</th>
+<th>A user reads</th>
+<th>The wording commits to</th>
+<th>Outside source on the same point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P6</td>
+<td>A1</td>
+<td>"Rules are evaluated in order: deny, then ask, then allow."</td>
+<td>My deny rules always hold</td>
+<td>Rule order; says nothing about the separate classifier in auto mode</td>
+<td>S24: an outside test found the classifier never saw in-project file edits</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>A2</td>
+<td>PreToolUse "Blocks the tool call" on exit 2; events listed include PermissionDenied and PreModelSwitch</td>
+<td>I can log everything</td>
+<td>Client-side events only; the part read does not call hooks an audit feature</td>
+<td>S25: text added after the request leaves the machine is not in client records</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>A5</td>
+<td>"The policy name is only a category"</td>
+<td>A named category is a published rule</td>
+<td>The wording is unpublished and server rules can differ</td>
+<td>S24: 22 of 69 graded safe actions blocked in one test</td>
+</tr>
+<tr>
+<td>P9</td>
+<td>A7</td>
+<td>the safeguards "may sometimes block legitimate work"</td>
+<td>Rare</td>
+<td>No rate given</td>
+<td>none found for the fallback rate</td>
+</tr>
+<tr>
+<td>P10</td>
+<td>A6</td>
+<td>scripts "run as root on Ubuntu 24.04, so <code>apt install</code>" works (paraphrase of the page)</td>
+<td>I can install what I need</td>
+<td>Applies to the setup script, before the session</td>
+<td>none found</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>A4</td>
+<td>"Intentionally bypass or interfere with capabilities, restrictions, or guardrails" (restricted)</td>
+<td>Auditing my own sessions is fine</td>
+<td>The policy does not address logging, audit tooling or containers either way</td>
+<td>S23: acceptable use policies often block users from probing systems</td>
+</tr>
+<tr>
+<td>Wire record</td>
+<td>A3</td>
+<td>"Audit logging: log every model request for compliance"</td>
+<td>A logging proxy is supported</td>
+<td>For gateways an organization runs; third-party products not endorsed</td>
+<td>S25: a user ran a local logging forwarder through this variable</td>
+</tr>
+</tbody>
+</table></div>
+<h2>What preflight cannot settle</h2>
+<ul>
+<li>Whether a given action will be blocked. SOURCED A5: the policy wording is not listed.</li>
+<li>What is added to a request after it leaves the machine. SOURCED S25.</li>
+<li>Reasoning content. SOURCED A8: reasoning is summarized and extraction attempts are blocked.</li>
+</ul>
+<p>The plan does not depend on any of the three. Each is recorded when it shows up.</p>
+<h2>Sources</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Title</th>
+<th>Link</th>
+<th>Date or version</th>
+<th>Rank or kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Anthropic, Claude Code: Configure permissions</td>
+<td><a href="https://code.claude.com/docs/en/permissions">link</a></td>
+<td>no date</td>
+<td>P2 SELF</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Anthropic, Claude Code: Hooks reference</td>
+<td><a href="https://code.claude.com/docs/en/hooks">link</a></td>
+<td>no date</td>
+<td>P2 SELF</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Anthropic, Claude Code: Other LLM gateways</td>
+<td><a href="https://code.claude.com/docs/en/llm-gateway">link</a></td>
+<td>no date</td>
+<td>P2 SELF</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>Anthropic Usage Policy</td>
+<td><a href="https://www.anthropic.com/aup">link</a></td>
+<td>effective 2026-12-08</td>
+<td>P2 SELF</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>Anthropic, Claude Code: Configure auto mode</td>
+<td><a href="https://code.claude.com/docs/en/auto-mode">link</a></td>
+<td>no date</td>
+<td>P2 SELF, AGAINST in part</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>Anthropic, Claude Code: Configure cloud environments</td>
+<td><a href="https://code.claude.com/docs/en/cloud-environments">link</a></td>
+<td>no date</td>
+<td>P2 SELF</td>
+</tr>
+<tr>
+<td>A7</td>
+<td>Anthropic, Why Claude switched models</td>
+<td><a href="https://support.claude.com/en/articles/15363606-why-claude-switched-models-in-your-conversation-with-fable-models">link</a></td>
+<td>2026-12</td>
+<td>P2 SELF, AGAINST in part</td>
+</tr>
+<tr>
+<td>A8</td>
+<td>Anthropic, distillation defenses</td>
+<td><a href="https://anthropic.com/research/distillation-defenses">link</a></td>
+<td>2026-10-12</td>
+<td>P2 SELF</td>
+</tr>
+<tr>
+<td>S23</td>
+<td>Longpre and others, In-House Evaluation Is Not Enough</td>
+<td><a href="https://arxiv.org/html/2503.16861v2">link</a></td>
+<td>2025-03-25</td>
+<td>P3</td>
+</tr>
+<tr>
+<td>S24</td>
+<td>Ji and others, auto mode stress test</td>
+<td><a href="https://arxiv.org/pdf/2604.04978v2">link</a></td>
+<td>2026-04-28</td>
+<td>P3</td>
+</tr>
+<tr>
+<td>S25</td>
+<td>GitHub issue 95941, server-side reminder</td>
+<td><a href="https://github.com/anthropics/claude-code/issues/95941">link</a></td>
+<td>2026-09-21</td>
+<td>P2 first-hand</td>
+</tr>
+</tbody>
+</table></div></body></html>

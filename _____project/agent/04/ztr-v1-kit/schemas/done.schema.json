@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ztr:gate-done:1",
+  "title": "gate/DONE.json",
+  "type": "object",
+  "required": [
+    "phase",
+    "computedAt",
+    "checks",
+    "allTrue"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "phase": {
+      "type": "integer"
+    },
+    "computedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "allTrue": {
+      "type": "boolean"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "pass",
+          "detail"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(D|V)[0-9]+$"
+          },
+          "pass": {
+            "type": "boolean"
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

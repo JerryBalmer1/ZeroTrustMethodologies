@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canonical form and hash rule, version 1.1: a frozen subset of RFC 8785 with every deviation listed</title><meta name="doc-doc_id" content="CANON-001-canonical-form"><meta name="doc-title" content="Canonical form and hash rule, version 1.1: a frozen subset of RFC 8785 with every deviation listed"><meta name="doc-doc_type" content="specification"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="none"><meta name="doc-status" content="draft for the owner and the reviewer"><meta name="doc-method_version" content="ZTRM-prompt v1.2 (tags and source rules)"><meta name="doc-question_served" content="Exactly which bytes are hashed, and what input is refused?"><meta name="doc-declared_conflicts" content="Written by an AI model made by Anthropic, the same class of model the review says cannot be trusted to grade itself. Code results are from PowerShell 7.4.6 and Python 3.13 on Linux in a cloud workspace; nothing was run on the owner&#x27;s machine or in Podman."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1150px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code,pre{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.8em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}pre{background:#f1f1f1;padding:12px;overflow-x:auto;border-radius:6px;white-space:pre-wrap}pre code{background:none;word-break:normal}
+.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}.dia{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px;overflow-x:auto;margin:8px 0}</style></head><body><h1>Canonical form and hash rule, version 1.1: a frozen subset of RFC 8785 with every deviation listed</h1><p class="ver">CANON-001-canonical-form · version 1.0 · 2026-12-13 · supersedes none · source file SHA-256 2bfaff3423f2806d05edd9996325f03d1fe523e79e08b14906174e1fae41506a</p>
+<h2>Rule</h2>
+<ol>
+<li>Parse the JSON text strictly. Refuse on any parse error, comment or trailing comma.</li>
+<li>The top level must be an object. Remove its <code>hash</code> property if present. A <code>hash</code> property at any deeper level is kept.</li>
+<li>Refuse the whole record if any of these appear anywhere: null; a number that is not an integer matching <code>-?(0|[1-9][0-9]*)</code>; <code>-0</code>; an integer whose absolute value exceeds 9007199254740991; a property name not matching <code>[A-Za-z][A-Za-z0-9]*</code>; a duplicate property name in one object; a string that is not in Unicode Normalization Form C; a lone surrogate.</li>
+<li>Serialize: objects with properties sorted by ordinal code unit, at every depth; arrays in their given order; no whitespace; strings escaped as RFC 8785 section 3.2.2.2 (backslash, double quote, and control characters, with <code>\b \t \n \f \r</code> short forms and lowercase <code>\u00xx</code> otherwise; everything else literal); <code>true</code> and <code>false</code> as literals.</li>
+<li>Encode as UTF-8 with no byte order mark.</li>
+<li>Hash: SHA-256 of those bytes, lowercase hexadecimal.</li>
+</ol>
+<h2>Timestamps</h2>
+<p>The <code>time</code> field is a string matching <code>YYYY-MM-DDTHH:MM:SSZ</code>: UTC, whole seconds, literal Z. Anything else is refused at append (check H10). It is a string to the canonicalizer; PowerShell's date guessing is bypassed by reading with <code>System.Text.Json</code>.</p>
+<h2>Deviations from RFC 8785</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>RFC 8785</th>
+<th>Here</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Any JSON number, serialized per ECMAScript (3.2.2.3)</td>
+<td>Integers only</td>
+<td>Removes the number-formatting edge cases</td>
+</tr>
+<tr>
+<td>Any property name, sorted by UTF-16 code units (3.2.3)</td>
+<td>ASCII letters and digits only</td>
+<td>Makes every sort order agree</td>
+</tr>
+<tr>
+<td>null allowed</td>
+<td>Refused</td>
+<td>A missing fact is a missing field, not null</td>
+</tr>
+<tr>
+<td>No normalization requirement</td>
+<td>NFC required, else refused</td>
+<td>Two strings that look the same must not hash differently; refuse rather than silently change input</td>
+</tr>
+<tr>
+<td>Whole value</td>
+<td>Top-level <code>hash</code> removed first</td>
+<td>The hash cannot include itself</td>
+</tr>
+</tbody>
+</table></div>
+<p>SOURCED H1 for the left column. The right column is the author's restriction. The Unicode annex defining NFC could not be opened; the check uses each runtime's built-in normalization test.</p>
+<h2>Vectors</h2>
+<p><code>vectors/canon-vectors.json</code>: 17 valid cases with expected canonical text and hash, 15 invalid cases with the reason. Both <code>ref_canon.py</code> (Python) and <code>Ztr.Substrate.psm1</code> (PowerShell) pass all of them.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Valid case</th>
+<th>SHA-256 (first 16)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nested objects sorted at every level</td>
+<td><code>a2930a6f51db0dd9</code></td>
+</tr>
+<tr>
+<td>same, keys reversed</td>
+<td><code>a2930a6f51db0dd9</code></td>
+</tr>
+<tr>
+<td>arrays keep their order</td>
+<td><code>d934227f5a9f29b3</code></td>
+</tr>
+<tr>
+<td>array order differs, so hash differs</td>
+<td><code>730bc329ebcd24c6</code></td>
+</tr>
+<tr>
+<td>hash field ignored when present</td>
+<td><code>015abd7f5cc57a2d</code></td>
+</tr>
+<tr>
+<td>hash field absent</td>
+<td><code>015abd7f5cc57a2d</code></td>
+</tr>
+<tr>
+<td>non-ASCII value in NFC, kept as UTF-8</td>
+<td><code>dee08a0414a6b323</code></td>
+</tr>
+<tr>
+<td>control characters escaped</td>
+<td><code>8a3925747a6f430d</code></td>
+</tr>
+<tr>
+<td>quote and backslash escaped</td>
+<td><code>0e9a3a3d8cee1c05</code></td>
+</tr>
+<tr>
+<td>largest safe integer</td>
+<td><code>a9af4cfcb37cc6c5</code></td>
+</tr>
+<tr>
+<td>negative integer</td>
+<td><code>0c809a3f1cd2add7</code></td>
+</tr>
+<tr>
+<td>booleans</td>
+<td><code>cf5ce5d22cc0da3c</code></td>
+</tr>
+<tr>
+<td>empty object and array</td>
+<td><code>aeeba1e56a144077</code></td>
+</tr>
+<tr>
+<td>insignificant whitespace in input</td>
+<td><code>8baa73198470c7bb</code></td>
+</tr>
+<tr>
+<td>same without whitespace</td>
+<td><code>8baa73198470c7bb</code></td>
+</tr>
+<tr>
+<td>upper before lower in key order</td>
+<td><code>07ef08f01b496e1c</code></td>
+</tr>
+<tr>
+<td>astral character</td>
+<td><code>a4d03c2fe8e6af57</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Invalid case</th>
+<th>Refused because</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>float</td>
+<td>float or non-finite number</td>
+</tr>
+<tr>
+<td>exponent</td>
+<td>float or non-finite number</td>
+</tr>
+<tr>
+<td>null</td>
+<td>null</td>
+</tr>
+<tr>
+<td>negative zero</td>
+<td>negative zero</td>
+</tr>
+<tr>
+<td>integer past 2^53-1</td>
+<td>integer out of range</td>
+</tr>
+<tr>
+<td>string in NFD</td>
+<td>string not NFC</td>
+</tr>
+<tr>
+<td>key with underscore</td>
+<td>bad key 'a_b'</td>
+</tr>
+<tr>
+<td>key starting with digit</td>
+<td>bad key '1a'</td>
+</tr>
+<tr>
+<td>non-ASCII key</td>
+<td>bad key 'café'</td>
+</tr>
+<tr>
+<td>duplicate key</td>
+<td>duplicate key a</td>
+</tr>
+<tr>
+<td>lone surrogate</td>
+<td>lone surrogate</td>
+</tr>
+<tr>
+<td>top level array</td>
+<td>top level must be an object</td>
+</tr>
+<tr>
+<td>nested null</td>
+<td>null</td>
+</tr>
+<tr>
+<td>nested float</td>
+<td>float or non-finite number</td>
+</tr>
+<tr>
+<td>not JSON</td>
+<td>not JSON: Expecting value: line 1 column 6 (char 5</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Known limit</h2>
+<p>PowerShell's <code>ConvertTo-Json</code> is used only to produce JSON text for the canonicalizer, never as the canonical form. A third implementation should be tested against the vectors before it is trusted.</p>
+<h2>Sources</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Title</th>
+<th>Link</th>
+<th>Date or version</th>
+<th>Rank</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>RFC 8785, JSON Canonicalization Scheme</td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc8785">link</a></td>
+<td>2020-06</td>
+<td>P2</td>
+<td>sections 3.2.1 to 3.2.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not opened: Unicode Standard Annex 15 (redirect loop); the object-capability paper (site unreachable); NIST SP 800-57 sections 8.2.2 and B.3.1.1 on backing up signature keys (past the readable part).</p></body></html>

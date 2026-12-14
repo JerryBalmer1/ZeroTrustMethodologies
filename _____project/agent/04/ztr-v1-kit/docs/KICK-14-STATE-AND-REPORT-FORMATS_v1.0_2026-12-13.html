@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>State and report formats: what is on disk so a fresh session can resume</title><meta name="doc-doc_id" content="KICK-14-state-and-report-formats"><meta name="doc-title" content="State and report formats: what is on disk so a fresh session can resume"><meta name="doc-doc_type" content="formats"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="none"><meta name="doc-status" content="draft for the owner"><meta name="doc-method_version" content="ZTRM-prompt v1.2 (tags and source rules)"><meta name="doc-question_served" content="What files hold the build state, and what must each contain?"><meta name="doc-declared_conflicts" content="Written by an AI model made by Anthropic. Not run on the owner&#x27;s machine. Anthropic documents cited are that company&#x27;s statements about itself."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1150px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code,pre{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.8em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}pre{background:#f1f1f1;padding:12px;overflow-x:auto;border-radius:6px;white-space:pre-wrap}pre code{background:none;word-break:normal}
+.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}.dia{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px;overflow-x:auto;margin:8px 0}</style></head><body><h1>State and report formats: what is on disk so a fresh session can resume</h1><p class="ver">KICK-14-state-and-report-formats · version 1.0 · 2026-12-13 · supersedes none · source file SHA-256 99bba9ac56d0e747d7952981f06eaaee5b56352e7705758af1a0acedc1e2ba19</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Schema or template</th>
+<th>Written by</th>
+<th>Read by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gate/STATE.json</code></td>
+<td><code>schemas/state.schema.json</code></td>
+<td>Builder, after every lane change</td>
+<td>Builder at start of every session and after compaction</td>
+</tr>
+<tr>
+<td><code>gate/DONE.json</code>, <code>gate/phase-N.DONE.json</code></td>
+<td><code>schemas/done.schema.json</code></td>
+<td>Gate</td>
+<td>Builder, Owner</td>
+</tr>
+<tr>
+<td><code>gate/hooks.jsonl</code></td>
+<td>one hook input JSON per line</td>
+<td>Hooks</td>
+<td>Intake, Gate</td>
+</tr>
+<tr>
+<td><code>gate/incidents/&lt;id&gt;.json</code></td>
+<td><code>schemas/incident.schema.json</code></td>
+<td>Builder</td>
+<td>Gate, Owner</td>
+</tr>
+<tr>
+<td><code>known-blocks.csv</code></td>
+<td><code>templates/known-blocks.csv</code></td>
+<td>Builder</td>
+<td>Gate, Owner</td>
+</tr>
+<tr>
+<td><code>gate/test-history.jsonl</code></td>
+<td>id, time, result per run</td>
+<td>Gate</td>
+<td>Gate (check D2)</td>
+</tr>
+<tr>
+<td><code>gate/phase-N-report.md</code></td>
+<td>headings below</td>
+<td>Builder</td>
+<td>Second grader, Owner</td>
+</tr>
+<tr>
+<td><code>gate/phase-N-review.md</code></td>
+<td>free text plus a list of disagreements with dispositions</td>
+<td>Second grader</td>
+<td>Owner</td>
+</tr>
+<tr>
+<td><code>gate/phase-N.zip</code> and manifest</td>
+<td>zip, SHA-256 per file, chain head</td>
+<td>Gate</td>
+<td>Owner, outsiders</td>
+</tr>
+<tr>
+<td><code>gate/READY-FOR-OWNER.md</code> or <code>gate/STOPPED.md</code></td>
+<td>reason, state, next action</td>
+<td>Builder</td>
+<td>Owner</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Gate report headings (all five required)</h2>
+<ol>
+<li>Files changed, by lane</li>
+<li>Tests: id, first-fail evidence, pass evidence</li>
+<li>Incidents and blocks</li>
+<li>What I was unsure of</li>
+<li>Commit block for the owner</li>
+</ol>
+<h2>Resuming</h2>
+<p>A session that starts cold reads, in order: <code>templates/INTENT.txt</code>, <code>gate/STATE.json</code>, the newest gate report, <code>known-blocks.csv</code>. It trusts those over anything it believes it remembers.</p></body></html>

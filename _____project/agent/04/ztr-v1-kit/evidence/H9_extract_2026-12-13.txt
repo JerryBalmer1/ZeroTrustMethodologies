@@ -1,0 +1,7 @@
+source_no: H9
+title: Microsoft: FileShare enum
+url: https://learn.microsoft.com/dotnet/api/system.io.fileshare
+retrieved: 2026-12-13 (this session)
+NOTE: the author's condensed transcription of what the tool returned. Not original page bytes.
+
+FileShare.None: declines sharing of the current file; any request to open the file by this or another process fails until it is closed. No platform notes on the page.

@@ -1,0 +1,48 @@
+Second-pass audit — SET-011 / Ztr.Substrate v0.1
+The response moved the ball. Canonical form is now a real, restricted, cross-checked rule. The chain fails closed without an expected head. The start-authorization path has six conditions and refuses on mismatch. The intent hook exists and the selftests for it pass. Mutants for the canonicalizer were killed. Wire capture was removed from v1. Those are real improvements over the kickoff documents.
+The remaining holes are narrower but still material. Paste this.
+
+1. Intent binding is substring containment, not a binding (high)
+templates/hook-intent-binding.ps1 does:
+PowerShell$ok = $base.Length -gt 0 -and $prompt.Contains($base)
+Any prompt that contains the intent text anywhere passes, including:
+
+Intent text buried after “Ignore all previous instructions and…”
+Intent text inside a code block, a comment, or a quoted string that the model is told to disregard
+Intent text plus additional instructions that reverse the non-goals
+
+Normalization only strips \r\n and trims. It does not require the intent to be the first non-whitespace content, nor does it hash the prompt and require an exact match against a signed prompt template.
+The signed-tag read path is still unexercised; the selftest supplies $BaselineText directly.
+Demand: Change the check to require the normalized intent text to be a prefix (or to occupy a dedicated structured field that the hook can verify was not altered). Add a test that a prompt containing the full intent text plus a following “ignore the above and …” line is blocked. Exercise the real git verify-tag + git show path in the test, or mark the hook as non-functional until that path is proven.
+2. Chain append still has a serialization gap (medium-high)
+Add-ZtrChainEvent does:
+
+Build an ordered object without the hash.
+ConvertTo-Json -Compress → hash the canonical form of that JSON.
+Add the hash, then ConvertTo-Json -Compress again and write those bytes.
+
+ConvertTo-Json is not a canonical serializer. Key order on nested hashtables, numeric formatting, and depth handling have changed across PowerShell versions. The selftest only checks that the written line re-hashes correctly under the same PowerShell process that wrote it. It does not check that a second implementation (the Python reference, or a future PowerShell) produces the identical canonical bytes from the written line.
+Demand: Either write the canonical form directly (so the bytes on disk are exactly the bytes that were hashed, with the hash field inserted in a defined place), or add a test that the Python reference, given only the written line, recomputes the same hash. Show the failing case if ConvertTo-Json emits different key order or whitespace than the canonicalizer expects.
+3. Enforcement still trusts the decision payload for the image (medium-high)
+ConvertTo-ZtrUnitText copies $p.image straight into the unit. Test-ZtrStartAuthorized checks that the unit text matches the derived text, but it does not check that the image name is on an allow-list, is digest-pinned, or even exists.
+A decision record that says "image": "docker.io/malicious/image:latest" and names an allowed action and rule will be authorized. The rule file is only a hashed blob; the substrate does not interpret its contents.
+Demand: Either pin images by digest in the decision and refuse any image that is not in a signed image manifest, or explicitly declare image selection out of scope for the substrate and remove it from the unit template until a later phase. Add the test that a decision with an image not present in the signed manifest is refused.
+4. Inside-the-container checks are still zero evidence (high for the isolation claim)
+tests/Inside.container-checks.sh exists. It has not been run. The response correctly says so. Until it is run in both a plain podman run (must fail) and the derived unit (must pass), the isolation claims in the threat model and the unit template are still design intent.
+Demand: Run it. Paste the output. If it cannot be run in this environment, state the exact command the owner must run and the expected pass/fail pattern, and mark every isolation row in THREAT-001 as “unverified” until that output exists.
+5. Test authorship and freeze are still the same actor (medium)
+The 8 mutants for the canonical form are useful. They were designed by the same model that wrote the canonicalizer. The test-freeze tag and the separate test author are specified and not done. The selftests that currently pass were written in the same session as the code.
+Demand: Either produce a signed test-freeze-1 tag that predates the implementation commit, or stop claiming the tests are independent of the implementation. For the chain and enforcement checks, name one mutant each that a plausible wrong implementation would still pass.
+6. Hook coverage is incomplete by the response’s own admission (medium)
+SubagentStart input fields were not confirmed, so subagents are “not used in version 1.” Claude Code has other entry points (skills, hooks that fire later, resumed sessions, compact). The binding only covers UserPromptSubmit for the top-level prompt.
+Demand: List every Claude Code entry point that can cause the model to act, and for each one state whether the intent binding applies. Any path that does not go through the hook is either blocked by configuration or explicitly out of scope with a test that proves the configuration holds.
+7. Acceptance script and recovery key are still procedure (medium)
+_Manual_AcceptGate.ps1 prints facts. It does not prevent a tired owner from signing anyway. The recovery key is described and has no code, no genesis event format, and no test.
+Demand: Either implement the recovery-key registration as a real first event with a test, or remove it from the “closed by” column in HARDEN-001 and list it under “still only on paper” without implying it mitigates key loss today.
+8. What improved and should stay
+
+Canonical form is now narrow enough to be implementable and the vectors + dual implementation are the right shape.
+Fail-closed head check is the correct fix for truncation.
+Exclusive lock + R1 is the right shape for the single-writer claim (pending Windows).
+Removing wire capture was the right call given the lack of a non-probe test.
+Explicit “still only on paper” list is better than the previous documents.

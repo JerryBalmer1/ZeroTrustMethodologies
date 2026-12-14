@@ -1,0 +1,7 @@
+source_no: S9
+title: SLSA provenance v1.0
+url: https://slsa.dev/spec/v1.0/provenance
+retrieved: 2026-12-13 (this session)
+NOTE: the author's condensed transcription of what the tool returned. Not original page bytes.
+
+SLSA provenance v1.0 (page marked retired; v1.2 current). Provenance is information about where, when and how something was produced: builder, buildDefinition, runDetails.

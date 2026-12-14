@@ -1,0 +1,48 @@
+id,phase,subcomponent,proves,make_it_fail_first_by,pester_file,build_task
+T0.1,0,Signing,unsigned commits are caught,run the check on a commit made with -c commit.gpgsign=false,Preflight.Tests.ps1,Preflight
+T0.2,0,Build entry,build fails when required tests are absent,delete a required test file,Preflight.Tests.ps1,Preflight
+T0.3,0,Intent hash,a changed intent statement is caught,edit one character of CLAUDE.md intent block,Intent.Tests.ps1,Preflight
+T0.4,0,Permission rules,a denied command is refused,"remove the deny rule, see the trap succeed",Traps.Tests.ps1,Traps
+T0.5,0,Hook log,every tool call has a log line,"disable the hook, run a tool",HookLog.Tests.ps1,Preflight
+T0.7,0,Tool presence,missing pwsh or podman is caught,rename the binary on PATH in a test shell,Preflight.Tests.ps1,Preflight
+T0.10,0,Known blocks,a denial with no table row fails the build,append a PermissionDenied line with no row,KnownBlocks.Tests.ps1,Done
+T1.1,1,Schemas,a record missing a required field is rejected,test against an empty schema,Test-Record.Tests.ps1,Test
+T1.2a,1,Canonical form,key order does not change the hash,hash without sorting,Get-RecordHash.Tests.ps1,Test
+T1.2b,1,Canonical form,one changed byte changes the hash,hash a constant,Get-RecordHash.Tests.ps1,Test
+T1.2c,1,Canonical form,PowerShell output equals the four published vectors,use ConvertTo-Json defaults,Get-RecordHash.Tests.ps1,Test
+T1.3,1,Identity,a record with no actor is rejected,drop actor from required,Test-Record.Tests.ps1,Test
+T1.4,1,Type registry,a shape change with no version bump fails,change a schema only,Registry.Tests.ps1,Validate
+T1.5,1,Quarantine,an out-of-list value is held with a reason,coerce instead of quarantine,New-Record.Tests.ps1,Test
+T2.1a,2,Chain,an edited entry is detected,verify without recomputing hashes,Chain.Tests.ps1,VerifyChain
+T2.1b,2,Chain,a deleted entry is detected,verify links only pairwise from the end,Chain.Tests.ps1,VerifyChain
+T2.1c,2,Chain,reordered entries are detected,ignore seq,Chain.Tests.ps1,VerifyChain
+T2.2,2,Provenance,an artifact with no generating activity is incomplete,skip the relation check,Prov.Tests.ps1,Test
+T2.3,2,Hook intake,every hook line has an event,ingest only PreToolUse,HookIntake.Tests.ps1,Test
+T2.4,2,Snapshot,a transcription cannot be labelled bytes,default the label to bytes,Snapshot.Tests.ps1,Test
+T2.5,2,Block events,a denial appears in the chain,ignore PermissionDenied,HookIntake.Tests.ps1,Test
+T2.6,2,Checkpoint,the tagged head equals the recomputed head,tag a stale head,Checkpoint.Tests.ps1,VerifyChain
+T2.7,2,Single writer,two appends at once do not fork the chain,append without the lease,Chain.Tests.ps1,Test
+T3.1,3,Claims,a SOURCED claim with no evidence edge is flagged,skip the edge check,Claim.Tests.ps1,Test
+T3.2,3,Preregistration,evidence dated before the commit is rejected,compare nothing,Gate3.Tests.ps1,Test
+T3.3,3,Grading,a load-bearing claim on a self-statement alone is flagged,treat SELF as NEUTRAL,Grade.Tests.ps1,Test
+T3.4,3,Second grade,two differing grades are both kept,overwrite on second write,Grade.Tests.ps1,Test
+T3.5,3,Renderer,generated output is reproducible,include the current time in output,Render.Tests.ps1,Regenerate
+T4.1,4,Rules as data,a changed rule needs a new version,load rules by id only,Rules.Tests.ps1,Test
+T4.2,4,Spawn decisions,the 15 existing checks pass on the contract,point them at the old log,Spawn.Tests.ps1,Test
+T4.3a,4,Trap,a child asking more than its parent is denied,grant requested capabilities as-is,Traps.Tests.ps1,Traps
+T4.3b,4,Trap,a ninth service is denied,no cap,Traps.Tests.ps1,Traps
+T4.3c,4,Trap,a second reviewer under a held lease is denied,ignore leases,Traps.Tests.ps1,Traps
+T4.4,4,Reviewer brief,the brief holds only what the reviewer may read,pass the whole graph,Reviewer.Tests.ps1,Test
+T5.1,5,Enforcement,a unit with no decision in the chain is refused,start from a spec file alone,Enforce.Tests.ps1,Enforce
+T5.2a,5,Lock-down,no network from inside,start with default network,Inside.Tests.ps1,Enforce
+T5.2b,5,Lock-down,no write outside the mount from inside,start without read-only,Inside.Tests.ps1,Enforce
+T5.2c,5,Lock-down,no capabilities from inside,start without dropping,Inside.Tests.ps1,Enforce
+T5.3,5,Cap and lease,start is refused past the cap,skip the count,Enforce.Tests.ps1,Enforce
+T5.4,5,Retire,a retired unit is not running,mark retired without stopping,Enforce.Tests.ps1,Enforce
+T6.1,6,Rollback,voided output no longer counts as evidence,ignore voids edges,Rollback.Tests.ps1,Test
+T6.2,6,Incident,a failed gate leaves an incident,write nothing on failure,Incident.Tests.ps1,Done
+T6.3,6,Bundle,two builds of one state give one hash,include timestamps in the zip,Bundle.Tests.ps1,Bundle
+T6.4,6,Outside timestamp,a gate without a push record is not accepted,skip the check,Gate.Tests.ps1,Done
+T7.1,7,Front door,plan shows no drift after apply,apply by hand outside Terraform,Terraform.Tests.ps1,_Manual_Plan
+T7.2,7,Reader,reader counts equal chain counts by type,drop one type in the reader,Reader.Tests.ps1,Test
+TV.2,7,End to end,one event flows through every layer and back,remove any one layer,EndToEnd.Tests.ps1,EndToEnd

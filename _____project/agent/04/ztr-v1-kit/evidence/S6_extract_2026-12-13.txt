@@ -1,0 +1,7 @@
+source_no: S6
+title: RFC 6962, Certificate Transparency
+url: https://www.rfc-editor.org/rfc/rfc6962
+retrieved: 2026-12-13 (this session)
+NOTE: the author's condensed transcription of what the tool returned. Not original page bytes.
+
+RFC 6962, June 2013, experimental, obsoleted by RFC 9162. A log is a single, ever-growing, append-only Merkle tree (section 3). Signed tree head: signed hash, size, timestamp (3.5). Consistency proof: an earlier tree is a prefix of a later one (2.1.2).

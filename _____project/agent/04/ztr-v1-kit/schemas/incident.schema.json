@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ztr:incident:1",
+  "title": "Incident record",
+  "type": "object",
+  "required": [
+    "id",
+    "time",
+    "phase",
+    "lane",
+    "kind",
+    "what",
+    "attempts",
+    "disposition"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "phase": {
+      "type": "integer"
+    },
+    "lane": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "block",
+        "denial",
+        "model_switch",
+        "compaction",
+        "test_stuck",
+        "chain_fault",
+        "intent_mismatch",
+        "other"
+      ]
+    },
+    "what": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string",
+      "description": "any label the tool returned, verbatim"
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "remedy": {
+      "type": "string"
+    },
+    "disposition": {
+      "enum": [
+        "open",
+        "remedied",
+        "deferred",
+        "owner_decision"
+      ]
+    }
+  }
+}

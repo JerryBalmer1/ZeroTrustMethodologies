@@ -1,0 +1,7 @@
+source_no: S12
+title: Richardson, Saga pattern
+url: https://microservices.io/patterns/data/saga.html
+retrieved: 2026-12-13 (this session)
+NOTE: the author's condensed transcription of what the tool returned. Not original page bytes.
+
+microservices.io, Saga. A sequence of local transactions; if a step fails, completed steps are undone by compensating transactions.

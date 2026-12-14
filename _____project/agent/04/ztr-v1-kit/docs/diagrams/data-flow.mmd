@@ -1,0 +1,12 @@
+flowchart LR
+  A[Hook line, snapshot,<br/>or tool result] --> B{Schema and<br/>registry check}
+  B -- fails --> Q[Quarantine<br/>with reasons]
+  B -- passes --> C[Canonical form<br/>RFC 8785, then SHA-256]
+  C --> D[Append to chain<br/>prev hash carried]
+  D --> E[Graph reader<br/>nodes and edges]
+  D --> F[Rules evaluate]
+  F --> G[Decision event<br/>appended]
+  G --> H[Enforcement actor<br/>starts or refuses a unit]
+  H --> D
+  E --> I[Claims link<br/>to evidence]
+  I --> J[Generated .md and .html]

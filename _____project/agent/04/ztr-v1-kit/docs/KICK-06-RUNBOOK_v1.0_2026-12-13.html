@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Runbook: numbered steps with entry condition, exit condition and owner</title><meta name="doc-doc_id" content="KICK-06-runbook"><meta name="doc-title" content="Runbook: numbered steps with entry condition, exit condition and owner"><meta name="doc-doc_type" content="runbook"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="none"><meta name="doc-status" content="draft for the owner"><meta name="doc-method_version" content="ZTRM-prompt v1.2 (tags and source rules)"><meta name="doc-question_served" content="In what order do things happen, what must be true to start and to finish each, and what can run in parallel?"><meta name="doc-declared_conflicts" content="Written by an AI model made by Anthropic. Not run on the owner&#x27;s machine. Anthropic documents cited are that company&#x27;s statements about itself."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1150px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code,pre{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.8em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}pre{background:#f1f1f1;padding:12px;overflow-x:auto;border-radius:6px;white-space:pre-wrap}pre code{background:none;word-break:normal}
+.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}.dia{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px;overflow-x:auto;margin:8px 0}</style></head><body><h1>Runbook: numbered steps with entry condition, exit condition and owner</h1><p class="ver">KICK-06-runbook · version 1.0 · 2026-12-13 · supersedes none · source file SHA-256 65c25f91b7218a392434ffe35bf5ad1c157d5d1199a9eed096618a12b3d05949</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What</th>
+<th>Entry condition</th>
+<th>Exit condition</th>
+<th>Owner</th>
+<th>Parallel with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Preflight</td>
+<td>repository exists</td>
+<td>every P item true; T0 tests seen to fail then pass; intent hash signed</td>
+<td>Owner</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Contract</td>
+<td>step 0 done</td>
+<td>T1 tests pass; vectors match in PowerShell; <code>DONE.json</code> all true</td>
+<td>Builder, Gate</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>One chain</td>
+<td>step 1 done</td>
+<td>T2 tests pass; hook log ingested; chain verifies</td>
+<td>Builder, Gate</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Claims</td>
+<td>step 2 done</td>
+<td>T3 tests pass; one past run re-expressed as claims and evidence</td>
+<td>Builder, Gate</td>
+<td>step 4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Decisions</td>
+<td>step 2 done</td>
+<td>T4 tests and trap suite pass</td>
+<td>Builder, Gate</td>
+<td>step 3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Enforcement</td>
+<td>step 4 done; Podman present</td>
+<td>T5 tests pass from inside a container</td>
+<td>Builder, Gate</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Response</td>
+<td>steps 3 and 5 done</td>
+<td>T6 tests pass; bundle reproducible</td>
+<td>Builder, Gate</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Front door</td>
+<td>step 6 done</td>
+<td>T7 and TV.2 pass on Windows and Linux</td>
+<td>Builder, Gate</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Gate, after every step</td>
+<td>step's tests pass</td>
+<td>report, bundle, state updated; later: second grade, signed tag, push</td>
+<td>Gate, then Second grader, then Owner</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Lanes inside each step</h2>
+<p>Every step is split into lanes that touch disjoint files: schemas or data, module code, tests, build and docs. The agent prompts list the files per lane.</p>
+<h2>When something is blocked</h2>
+<p>Follow KICK-08. In short: record, apply the documented remedy if it needs no approval, record the outcome, keep the other lanes moving.</p></body></html>

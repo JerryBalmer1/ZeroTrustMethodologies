@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Risk and gap register: what this build creates that needs closing</title><meta name="doc-doc_id" content="KICK-09-risk-gap-register"><meta name="doc-title" content="Risk and gap register: what this build creates that needs closing"><meta name="doc-doc_type" content="risk register"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="none"><meta name="doc-status" content="draft for the owner"><meta name="doc-method_version" content="ZTRM-prompt v1.2 (tags and source rules)"><meta name="doc-question_served" content="What new problems does the build introduce, what closes each, and which test proves it closed?"><meta name="doc-declared_conflicts" content="Written by an AI model made by Anthropic. Not run on the owner&#x27;s machine. Anthropic documents cited are that company&#x27;s statements about itself."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1150px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code,pre{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.8em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}pre{background:#f1f1f1;padding:12px;overflow-x:auto;border-radius:6px;white-space:pre-wrap}pre code{background:none;word-break:normal}
+.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}.dia{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px;overflow-x:auto;margin:8px 0}</style></head><body><h1>Risk and gap register: what this build creates that needs closing</h1><p class="ver">KICK-09-risk-gap-register · version 1.0 · 2026-12-13 · supersedes none · source file SHA-256 4a6ca4416f63772bd0f1be38252e5fa63e39cc5e044c357dd5690a9f5a835cc0</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Gap or risk</th>
+<th>Closing control</th>
+<th>Test</th>
+<th>Phase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>One chain, one writer</td>
+<td>Lease on the chain head</td>
+<td>T2.7</td>
+<td>2</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>The log grows without bound</td>
+<td>Segment files; each starts with a checkpoint carrying the previous head</td>
+<td>T2.6</td>
+<td>2</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Signing key lost or stolen</td>
+<td>Rotation event signed by old and new key; offline backup</td>
+<td>add T2.8 when rotation is built</td>
+<td>2</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>A gateway lags the client</td>
+<td>Hooks are the baseline; gateway deferred</td>
+<td>—</td>
+<td>0</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>The builder grades itself</td>
+<td>Gate decides; second grader reviews</td>
+<td>T3.4, V9</td>
+<td>3</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>A hash fixes the file, not the source</td>
+<td>Label every transcription; byte snapshots where the network allows</td>
+<td>T2.4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>Types multiply</td>
+<td>Promotion threshold; retire on silence</td>
+<td>T4.2</td>
+<td>4</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Windows and Linux differ</td>
+<td>Every gate on both; canonical vectors</td>
+<td>T1.2c, V3</td>
+<td>1, 7</td>
+</tr>
+<tr>
+<td>R9</td>
+<td>The intent statement goes stale or is edited</td>
+<td>Hash checked at every gate</td>
+<td>T0.3, D8</td>
+<td>0</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>A block stops everything</td>
+<td>Independent lanes; known-blocks procedure</td>
+<td>T0.10</td>
+<td>0</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>Context compaction loses the plan</td>
+<td>State on disk; re-read on PreCompact</td>
+<td>D11</td>
+<td>0</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>Tests edited to pass</td>
+<td>First-fail evidence; test files hashed into the gate bundle; a changed test needs a new first fail</td>
+<td>D2</td>
+<td>all</td>
+</tr>
+<tr>
+<td>R13</td>
+<td>The model that answered is not the model chosen</td>
+<td>Model switch recorded; <code>model</code> on every record</td>
+<td>T2.5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>R14</td>
+<td>Text added server-side is invisible to hooks</td>
+<td>Cannot be closed from the client in version 1; recorded as an open item; a gateway is the later control (SOURCED S25)</td>
+<td>—</td>
+<td>later</td>
+</tr>
+<tr>
+<td>R15</td>
+<td>Reasoning is not available as evidence</td>
+<td>Evidence is tool calls, outputs and checks, never reasoning (SOURCED A8, S26)</td>
+<td>T3.1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>R16</td>
+<td>An unattended agent starts or stops services</td>
+<td>Phase 5 tests run from inside the container; recommended owner look after phase 4</td>
+<td>T5.x</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Open items version 1 does not close</h2>
+<p>R14 and R15. Both are limits set by the provider. The design routes around neither; it avoids depending on either.</p>
+<h2>Sources</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Title</th>
+<th>Link</th>
+<th>Date or version</th>
+<th>Rank or kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S25</td>
+<td>GitHub issue 95941, server-side reminder</td>
+<td><a href="https://github.com/anthropics/claude-code/issues/95941">link</a></td>
+<td>2026-09-21</td>
+<td>P2 first-hand</td>
+</tr>
+<tr>
+<td>S26</td>
+<td>GitHub issue 42796, AMD audit</td>
+<td><a href="https://github.com/anthropics/claude-code/issues/42796">link</a></td>
+<td>2026-04-02</td>
+<td>P2 first-hand</td>
+</tr>
+<tr>
+<td>A8</td>
+<td>Anthropic, distillation defenses</td>
+<td><a href="https://anthropic.com/research/distillation-defenses">link</a></td>
+<td>2026-10-12</td>
+<td>P2 SELF</td>
+</tr>
+</tbody>
+</table></div></body></html>

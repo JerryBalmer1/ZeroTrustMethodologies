@@ -1,0 +1,12 @@
+{
+  "prompts": [
+    { "name": "continue", "sha256": "043b92b071e4a2583ace6816bd1835cd4aa8a98a09b7d6d131dad89b99c3131c" },
+    { "name": "phase-1", "sha256": "99c4392d958529298045d0bb8c71a85c97609ceae8dbc28fa8cafaee674d2959" },
+    { "name": "phase-2", "sha256": "e528c3933c31a010c2810799b8a19c79464b2865022bb894f00db1f30664421c" },
+    { "name": "phase-3", "sha256": "b04c3e9183e0d4e9f0f771dc8ed0937668287989abc39e3174cf25d9f4df0ea9" },
+    { "name": "phase-4", "sha256": "e2b7b6553dffb6cdf37710390f5d5ed334958df85c062459a6d1bbff3330b24e" },
+    { "name": "phase-5", "sha256": "ac72834a09476f2d93b0b65fbd708170619c33d3082f080cc8d03820c68fdd74" },
+    { "name": "phase-6", "sha256": "ca2b6451ebf8a078665c7836ddd63c85ce439d02a5854f15e1f3e0ec3a349492" },
+    { "name": "phase-7", "sha256": "e10885e376fd50c568953f3b079d7193e35a4e913d6810620770e81563823bb7" }
+  ]
+}

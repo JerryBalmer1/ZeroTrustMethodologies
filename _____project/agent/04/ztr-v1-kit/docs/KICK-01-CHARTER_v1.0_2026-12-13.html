@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Charter: intent, scope, non-goals and roles</title><meta name="doc-doc_id" content="KICK-01-charter"><meta name="doc-title" content="Charter: intent, scope, non-goals and roles"><meta name="doc-doc_type" content="charter"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="none"><meta name="doc-status" content="draft for the owner"><meta name="doc-method_version" content="ZTRM-prompt v1.2 (tags and source rules)"><meta name="doc-question_served" content="What is being built, what is out of scope, and who is accountable for what?"><meta name="doc-declared_conflicts" content="Written by an AI model made by Anthropic. Not run on the owner&#x27;s machine. Anthropic documents cited are that company&#x27;s statements about itself."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1150px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code,pre{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.8em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}pre{background:#f1f1f1;padding:12px;overflow-x:auto;border-radius:6px;white-space:pre-wrap}pre code{background:none;word-break:normal}
+.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}.dia{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px;overflow-x:auto;margin:8px 0}</style></head><body><h1>Charter: intent, scope, non-goals and roles</h1><p class="ver">KICK-01-charter · version 1.0 · 2026-12-13 · supersedes none · source file SHA-256 e531d392b073970b0f3c02f4edf66b6ddef6dc165b4d1f615906f50d14f2d1c8</p>
+<h2>Intent</h2>
+<p>The text below is the scope. Its SHA-256 is <code>0102d2288b38448a4d10d980f414e99368414cf2c95b4f9f4425663f9faaecca</code>. It lives at <code>templates/INTENT.txt</code>; copy it to the top of <code>CLAUDE.md</code> and <code>README.md</code>. The gate compares the hash at every phase.</p>
+<pre><code class="language-text">This repository builds an audit and provenance system for my own AI agent sessions.
+
+What it does:
+- Records what my agents are asked, what they do, and what evidence supports what they claim, as typed, hashed records in an append-only log on machines I own.
+- Runs my agents in rootless, network-isolated containers that I own.
+- Decides, from published rules in this repository, when a new record type is created, when a service gets its own container, and when a read-only reviewer is started.
+
+What it does not do:
+- It does not attempt to bypass, disable, weaken or probe any provider's safeguards or guardrails.
+- It does not attempt to extract or reconstruct a model's reasoning.
+- It does not use model outputs to train a model.
+- It does not reverse engineer, modify or redistribute any provider's client.
+- It does not touch systems, accounts or data that are not mine.
+
+How blocks are handled:
+- When a provider control blocks or changes something, the block is recorded as an event and I decide what happens next. The agent does not retry by another route.
+- Software is installed in the environment's setup script, or in a session only after I approve it by name: what, which version, from where, into which path.
+
+Who does what:
+- I (Jerry Balmer) own the repository, hold the signing key, approve installs, and am the only one who commits, tags and pushes.
+- Agents edit and stage files inside this repository and stop with a report.
+- Automated checks (schemas, Pester tests, Invoke-Build tasks) decide pass or fail. An agent's statement that something works is not a pass.
+</code></pre>
+<h2>Scope of version 1</h2>
+<ul>
+<li>One contract for nodes, edges and events, with one hash rule.</li>
+<li>One append-only chain that everything writes to.</li>
+<li>Claims linked to evidence, with kill conditions.</li>
+<li>Decisions made from rules held as data.</li>
+<li>An enforcement actor that starts or refuses a rootless container from a logged decision.</li>
+<li>Rollback, incident records, a reproducible disclosure bundle.</li>
+<li>A Terraform front door and a graph reader.</li>
+</ul>
+<h2>Non-goals for version 1 (and what would trigger adding each)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Left out</th>
+<th>Trigger to add it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A graph database or server</td>
+<td>The reader takes longer than the gate allows on a real chain</td>
+</tr>
+<tr>
+<td>A web UI beyond one generated page</td>
+<td>A second person needs to use it</td>
+</tr>
+<tr>
+<td>Go implementation</td>
+<td>The contract has been stable through two phases</td>
+</tr>
+<tr>
+<td>Wire capture through a gateway</td>
+<td>Hooks miss something a test needs (SOURCED A3: third-party gateways are not endorsed and can break features)</td>
+</tr>
+<tr>
+<td>Multi-machine chains</td>
+<td>A second machine writes records</td>
+</tr>
+<tr>
+<td>Custom kernel or hypervisor work</td>
+<td>Version 1 is in daily use</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Roles and RACI</h2>
+<p>R does the work, A is accountable, C is consulted, I is informed.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Owner (Jerry)</th>
+<th>Builder agent</th>
+<th>Gate (build tasks)</th>
+<th>Spec writer (Claude, this project)</th>
+<th>Second grader</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Approve scope and intent</td>
+<td>A, R</td>
+<td>I</td>
+<td>checks hash</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Phase 0 setup and installs</td>
+<td>A, R</td>
+<td>I</td>
+<td>verifies</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Write tests, then code</td>
+<td>A</td>
+<td>R</td>
+<td>I</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Decide pass or fail</td>
+<td>I</td>
+<td>I</td>
+<td>A, R</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Record blocks and incidents</td>
+<td>A</td>
+<td>R</td>
+<td>verifies</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Review at phase gate</td>
+<td>A</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+<td>R</td>
+</tr>
+<tr>
+<td>Sign, commit, tag, push</td>
+<td>A, R</td>
+<td>never</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Change permission rules or settings</td>
+<td>A, R</td>
+<td>never</td>
+<td>I</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Write prompts and specs</td>
+<td>A</td>
+<td>I</td>
+<td>I</td>
+<td>R</td>
+<td>C</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Why these roles</h2>
+<ul>
+<li>The party that builds does not decide whether it passed. SOURCED S22 section 3.1: developers face a structural conflict of interest when they assess themselves.</li>
+<li>Decision and enforcement are separate. SOURCED S2 section 3: a policy engine decides, an enforcement point acts.</li>
+<li>A child holds no more than its parent. INFERENCE from S2 tenet on least privilege and the owner's design rule.</li>
+</ul>
+<h2>Sources</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Title</th>
+<th>Link</th>
+<th>Date or version</th>
+<th>Rank or kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S2</td>
+<td>NIST SP 800-207, Zero Trust Architecture</td>
+<td><a href="https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-207.pdf">link</a></td>
+<td>2020-08</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>S22</td>
+<td>Brundage and others, Frontier AI Auditing</td>
+<td><a href="https://arxiv.org/html/2601.11699v1">link</a></td>
+<td>2026-01-16</td>
+<td>P3</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Anthropic, Claude Code: Other LLM gateways</td>
+<td><a href="https://code.claude.com/docs/en/llm-gateway">link</a></td>
+<td>no date</td>
+<td>P2 SELF</td>
+</tr>
+</tbody>
+</table></div></body></html>

@@ -1,0 +1,7 @@
+source_no: S10
+title: in-toto attestation framework
+url: https://github.com/in-toto/attestation
+retrieved: 2026-12-13 (this session)
+NOTE: the author's condensed transcription of what the tool returned. Not original page bytes.
+
+in-toto attestation repository page. A framework for generating verifiable claims about any aspect of how a piece of software is produced. Format detail is in spec/v1, not on the page read.

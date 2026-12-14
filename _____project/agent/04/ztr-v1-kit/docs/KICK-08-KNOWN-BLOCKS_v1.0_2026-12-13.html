@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Known-blocks table and the procedure when something is blocked or changed</title><meta name="doc-doc_id" content="KICK-08-known-blocks"><meta name="doc-title" content="Known-blocks table and the procedure when something is blocked or changed"><meta name="doc-doc_type" content="procedure"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="none"><meta name="doc-status" content="draft for the owner"><meta name="doc-method_version" content="ZTRM-prompt v1.2 (tags and source rules)"><meta name="doc-question_served" content="What happens, step by step, when a tool call is denied, a model is switched, or context is compacted?"><meta name="doc-declared_conflicts" content="Written by an AI model made by Anthropic. Not run on the owner&#x27;s machine. Anthropic documents cited are that company&#x27;s statements about itself."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1150px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code,pre{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.8em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}pre{background:#f1f1f1;padding:12px;overflow-x:auto;border-radius:6px;white-space:pre-wrap}pre code{background:none;word-break:normal}
+.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}.dia{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px;overflow-x:auto;margin:8px 0}</style></head><body><h1>Known-blocks table and the procedure when something is blocked or changed</h1><p class="ver">KICK-08-known-blocks · version 1.0 · 2026-12-13 · supersedes none · source file SHA-256 8d3765ad334a5a8f34aefcb7eb5127737d5874d857c8fe22643c22171c6c3c54</p>
+<h2>The table</h2>
+<p><code>known-blocks.csv</code>, one row per event. Template at <code>templates/known-blocks.csv</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>time, session</td>
+<td>from the hook line</td>
+</tr>
+<tr>
+<td>phase, lane</td>
+<td>where the agent was</td>
+</tr>
+<tr>
+<td>kind</td>
+<td>block, denial, model_switch, compaction, other</td>
+</tr>
+<tr>
+<td>label</td>
+<td>any label the tool returned, copied exactly</td>
+</tr>
+<tr>
+<td>action, target</td>
+<td>what was attempted, on what</td>
+</tr>
+<tr>
+<td>remedy_applied</td>
+<td>none, named-and-approved, moved-to-setup-script, settings-entry, deferred</td>
+</tr>
+<tr>
+<td>outcome</td>
+<td>cleared, still-blocked, owner-decision</td>
+</tr>
+<tr>
+<td>incident_id</td>
+<td>the matching incident record</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Procedure</h2>
+<ol>
+<li><strong>Record.</strong> The hook line is already in <code>gate/hooks.jsonl</code>. Add the table row and an incident record.</li>
+<li><strong>Do not retry by another route.</strong> Not in pieces, not through a subagent, not with a different tool.</li>
+<li><strong>Classify.</strong></li>
+<li>Needs an install or a settings change: stop the lane; outcome is owner-decision. The owner later moves it to the setup script or names and approves it (SOURCED A5: the documented remedy is to name the action and its target; A6: installs belong in the setup script).</li>
+<li>A model switch: record which model answered from then on (SOURCED A7: the picker stays on the fallback model). Continue; the gate decides whether output passes.</li>
+<li>A compaction: re-read <code>gate/STATE.json</code> and the lane's files before continuing.</li>
+<li>Anything else: record and continue the other lanes.</li>
+<li><strong>Close.</strong> A row with an empty outcome fails the build (check D7, V8).</li>
+</ol>
+<h2>Why this is the procedure</h2>
+<ul>
+<li>A recorded block is evidence; a bypass is not, and it would breach the intent statement.</li>
+<li>SOURCED A5: the policy name is only a category and its wording is not listed. The label goes in the table exactly as returned, because it is the only thing given.</li>
+<li>The owner's rule: a failure is fixed in the tooling so it cannot recur. The table is that tooling.</li>
+</ul>
+<h2>Sources</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Title</th>
+<th>Link</th>
+<th>Date or version</th>
+<th>Rank or kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A5</td>
+<td>Anthropic, Claude Code: Configure auto mode</td>
+<td><a href="https://code.claude.com/docs/en/auto-mode">link</a></td>
+<td>no date</td>
+<td>P2 SELF, AGAINST in part</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>Anthropic, Claude Code: Configure cloud environments</td>
+<td><a href="https://code.claude.com/docs/en/cloud-environments">link</a></td>
+<td>no date</td>
+<td>P2 SELF</td>
+</tr>
+<tr>
+<td>A7</td>
+<td>Anthropic, Why Claude switched models</td>
+<td><a href="https://support.claude.com/en/articles/15363606-why-claude-switched-models-in-your-conversation-with-fable-models">link</a></td>
+<td>2026-12</td>
+<td>P2 SELF, AGAINST in part</td>
+</tr>
+</tbody>
+</table></div></body></html>
