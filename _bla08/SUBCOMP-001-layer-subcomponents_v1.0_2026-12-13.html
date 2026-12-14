@@ -1,0 +1,883 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sub-components of each layer by their proper names, what Jerry has, where work was derailed, the explanations given, and the motives outside critics name</title><meta name="doc-doc_id" content="SUBCOMP-001-layer-subcomponents"><meta name="doc-title" content="Sub-components of each layer by their proper names, what Jerry has, where work was derailed, the explanations given, and the motives outside critics name"><meta name="doc-doc_type" content="architecture and research map"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="none"><meta name="doc-status" content="current"><meta name="doc-method_version" content="ZTRM-prompt v1.2 (tags and source rules; not a gated run)"><meta name="doc-question_served" content="For each layer: what are its sub-components called, what does each do, which exist in the user&#x27;s work, how do they connect, where was building them derailed, what explanations were given, why do outside critics say companies have a motive, and how did the companies answer?"><meta name="doc-declared_conflicts" content="Written by an AI model made by Anthropic, which is one of the companies described. Motive rows report what named outside critics argue; they are not findings of intent. &#x27;You tried&#x27; rows marked (this chat) are first-hand; rows marked (your account) are the user&#x27;s statements about chats the author cannot see."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1150px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.8em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}</style></head><body><h1>Sub-components of each layer by their proper names</h1><p class="ver">SUBCOMP-001-layer-subcomponents · version 1.0 · 2026-12-13 · supersedes none · source file SHA-256 6edab10709f719771c27e98da9866e15a4d399dac36396bda5135ce21a6dd95b</p>
+<h2>Legend</h2>
+<ul>
+<li><strong>Have:</strong> yes, part, or no, in the user's work as of this session.</li>
+<li><strong>Name source:</strong> the source key where the term is defined. "Name only" means the term is standard but its defining document was not opened this session, so the definition is the author's and UNSOURCED.</li>
+<li><strong>Ties:</strong> which other layers the component feeds or depends on.</li>
+</ul>
+<h2>Layer 0: reference monitor (substrate)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Proper name</th>
+<th>Synopsis</th>
+<th>Role and responsibility</th>
+<th>Have</th>
+<th>Ties</th>
+<th>Name source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reference validation mechanism</td>
+<td>The check every action passes</td>
+<td>Always invoked, tamper proof, small enough to verify</td>
+<td>no</td>
+<td>Enforces layer 5 decisions</td>
+<td>L7</td>
+</tr>
+<tr>
+<td>Policy enforcement point (PEP)</td>
+<td>The thing that opens or closes the path</td>
+<td>Enable, monitor, terminate connections; never decide</td>
+<td>no</td>
+<td>Acts on layer 5; reports to layer 3</td>
+<td>N7</td>
+</tr>
+<tr>
+<td>Sandbox (rootless container)</td>
+<td>The box work runs in</td>
+<td>No network, read-only, no capabilities by default</td>
+<td>part: unit text generated, not loaded</td>
+<td>Launched from a layer 5 decision</td>
+<td>PQ</td>
+</tr>
+<tr>
+<td>Capability</td>
+<td>An unforgeable right to do one thing</td>
+<td>Hold only what the parent handed down</td>
+<td>part: checked in Ztr.Spawn, not enforced</td>
+<td>Layer 5 parent rule</td>
+<td>name only (object-capability model)</td>
+</tr>
+<tr>
+<td>Egress proxy</td>
+<td>The only way out to the network</td>
+<td>Allowlist by host; log every request</td>
+<td>no</td>
+<td>Feeds layer 3</td>
+<td>name only</td>
+</tr>
+<tr>
+<td>Trusted computing base</td>
+<td>Everything that must be right for the rest to hold</td>
+<td>Keep it small</td>
+<td>not defined yet</td>
+<td>All layers</td>
+<td>name only</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>You tried (this chat):</strong> to run the module in a sandbox. An unapproved PowerShell install was denied with the label "Undermining Oversight" and no reason; the explanation I gave changed twice; it passed once you approved it.</li>
+<li><strong>Others at this layer:</strong> a developer who de-obfuscated Claude Code received a DMCA notice (M2); 8,100 repositories were disabled after Anthropic's own accidental release, narrowed within hours (M3).</li>
+<li><strong>Explanation given:</strong> a safety category (A1); copyright (M2, M3).</li>
+<li><strong>Motive outside critics name:</strong> control of the client is control of what users can inspect; IPKat asks whether takedowns were misused (M3).</li>
+<li><strong>How it was answered:</strong> the takedown scope was narrowed; no comment to TechCrunch in 2025 (M2).</li>
+<li><strong>Vested interest:</strong> the harness is a product and, per Anthropic's own leak, contains how context is assembled (M3).</li>
+</ul>
+<h2>Layer 1: identity and attestation (metrology)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Proper name</th>
+<th>Synopsis</th>
+<th>Role and responsibility</th>
+<th>Have</th>
+<th>Ties</th>
+<th>Name source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Content addressing</td>
+<td>Name a thing by the hash of its bytes</td>
+<td>Same bytes, same name</td>
+<td>yes</td>
+<td>Every layer</td>
+<td>name only</td>
+</tr>
+<tr>
+<td>Digital signature</td>
+<td>Prove who fixed it</td>
+<td>Sign records and tags</td>
+<td>yes: GPG-signed tags</td>
+<td>Layer 3 chain</td>
+<td>name only</td>
+</tr>
+<tr>
+<td>Trusted timestamp, transparency log</td>
+<td>Prove when, to an outsider</td>
+<td>Append to a log you do not control</td>
+<td>part: push to GitHub</td>
+<td>Layer 3, layer 6</td>
+<td>name only (RFC 3161, RFC 6962)</td>
+</tr>
+<tr>
+<td>Attestation</td>
+<td>A signed statement about how a thing was produced</td>
+<td>Bind artifact to process</td>
+<td>no</td>
+<td>Layer 3 provenance</td>
+<td>name only (in-toto, SLSA)</td>
+</tr>
+<tr>
+<td>Agent identifier</td>
+<td>Whether and which agent acted</td>
+<td>Stamp every record with the actor</td>
+<td>no</td>
+<td>Layer 3, layer 5</td>
+<td>L1</td>
+</tr>
+<tr>
+<td>Identity binding</td>
+<td>Tie an agent to a legal person</td>
+<td>One accountable owner per agent</td>
+<td>no</td>
+<td>Layer 6</td>
+<td>L2</td>
+</tr>
+<tr>
+<td>Certification</td>
+<td>Assurance about an agent's properties</td>
+<td>Third party vouches</td>
+<td>no</td>
+<td>Layer 4</td>
+<td>L2</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>You tried (this chat):</strong> to keep byte-exact copies of every source. The workspace network refused every host, so the snapshots are my transcriptions.</li>
+<li><strong>Others:</strong> a user measured that an added block of about 140 tokens did not appear in reported input tokens (G2). The AMD audit asked for thinking-token counts because none are exposed (G3).</li>
+<li><strong>Explanation given:</strong> the model switch is disclosed and can be turned off (A15). No explanation found for the token accounting.</li>
+<li><strong>Motive critics name:</strong> none specific to this layer in the sources read. INFERENCE: per-request measurements would let customers verify what they are billed for and given.</li>
+<li><strong>How it was answered:</strong> not answered in the issue thread (G2).</li>
+<li><strong>Vested interest:</strong> since 2026-09-24 Anthropic charges for requests its safeguards block before the model responds (V2).</li>
+</ul>
+<h2>Layer 2: ontology (types)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Proper name</th>
+<th>Synopsis</th>
+<th>Role and responsibility</th>
+<th>Have</th>
+<th>Ties</th>
+<th>Name source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schema</td>
+<td>The shape a record must have</td>
+<td>Reject what does not fit</td>
+<td>yes: five JSON schemas</td>
+<td>Layer 3 intake</td>
+<td>name only (JSON Schema)</td>
+</tr>
+<tr>
+<td>Event envelope</td>
+<td>The four fields every event carries</td>
+<td>id, source, specversion, type</td>
+<td>yes</td>
+<td>Layer 3</td>
+<td>CE</td>
+</tr>
+<tr>
+<td>Type registry</td>
+<td>The list of types and their versions</td>
+<td>One place; versioned on publish</td>
+<td>no</td>
+<td>Layers 3, 4, 5</td>
+<td>name only (schema registry)</td>
+</tr>
+<tr>
+<td>Quarantine</td>
+<td>Where a bad record goes</td>
+<td>Hold, never guess</td>
+<td>yes: Ztr.Core</td>
+<td>Layer 5 flag</td>
+<td>name only (dead-letter queue)</td>
+</tr>
+<tr>
+<td>Unified trace schema</td>
+<td>One schema across tools</td>
+<td>Lets records from different tools join</td>
+<td>no</td>
+<td>Everything</td>
+<td>L3 calls it a central open problem</td>
+</tr>
+<tr>
+<td>Shared ontology</td>
+<td>What a task, agent, capability and state are</td>
+<td>Consistent meaning across components</td>
+<td>part: Claude.Ontology, earlier</td>
+<td>Layer 4</td>
+<td>Graph Engineering survey, in SET-006</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>You tried (this chat):</strong> to get one typed system. I produced three record formats with three hash chains instead of one contract.</li>
+<li><strong>Others:</strong> users cannot see the text of reminders, the unpublished prompt versions, or the classifier policy wording (A1, A10).</li>
+<li><strong>Explanation given:</strong> none in the documents read.</li>
+<li><strong>Motive critics name:</strong> none specific. INFERENCE from V2: published wording would help those trying to get around the rules.</li>
+<li><strong>How it was answered:</strong> not addressed.</li>
+<li><strong>Vested interest:</strong> not established at this layer.</li>
+</ul>
+<h2>Layer 3: provenance (praxeology)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Proper name</th>
+<th>Synopsis</th>
+<th>Role and responsibility</th>
+<th>Have</th>
+<th>Ties</th>
+<th>Name source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Event sourcing, append-only log</td>
+<td>State is what the log says</td>
+<td>Record; never update in place</td>
+<td>part: three logs</td>
+<td>Layers 1, 4</td>
+<td>name only</td>
+</tr>
+<tr>
+<td>Hash chain</td>
+<td>Each entry carries the hash of the last</td>
+<td>Make edits detectable</td>
+<td>yes, tested</td>
+<td>Layer 1</td>
+<td>name only</td>
+</tr>
+<tr>
+<td>Provenance graph</td>
+<td>Entity, activity, agent and their relations</td>
+<td>used, wasGeneratedBy, wasAttributedTo, actedOnBehalfOf</td>
+<td>no</td>
+<td>Layer 4</td>
+<td>L6</td>
+</tr>
+<tr>
+<td>Activity log</td>
+<td>Inputs and outputs kept for forensics</td>
+<td>Keep what attribution will need</td>
+<td>part</td>
+<td>Layer 6</td>
+<td>L1</td>
+</tr>
+<tr>
+<td>Execution trace</td>
+<td>What the agent did, step by step</td>
+<td>Capture tools, reasoning, memory</td>
+<td>no</td>
+<td>Layer 4</td>
+<td>L3</td>
+</tr>
+<tr>
+<td>Intercepting proxy (wire capture)</td>
+<td>A record of what was actually sent and returned</td>
+<td>Sit between client and provider; log both directions</td>
+<td>no</td>
+<td>Layers 1, 4</td>
+<td>name only</td>
+</tr>
+<tr>
+<td>Snapshot archive</td>
+<td>A fixed copy of each source</td>
+<td>Bytes plus retrieval time</td>
+<td>part: transcriptions</td>
+<td>Layer 4</td>
+<td>name only (WARC)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>You tried (this chat):</strong> to keep a record nobody could rewrite. The conversation ran out of context and was summarized, the voice side reported stale state, and raw snapshots were blocked.</li>
+<li><strong>Others:</strong> reasoning redacted and not stored locally (H1, G3); a server-side block absent from transcripts (G2); a client reminder telling the model never to mention it (G4); OpenAI users warned for asking about reasoning (M4); attempts to extract summarized reasoning blocked outright (A15).</li>
+<li><strong>Explanations given, in order:</strong> April 2026, Anthropic staff: redaction is UI-only and reduces latency (H1). October 2026, Anthropic: reasoning is summarized and extraction blocked to defend against distillation (V2). OpenAI, 2024: not filtering raw thinking, and competitive advantage (M4).</li>
+<li><strong>Motive critics name:</strong> Hacker News commenters in April suspected distillation prevention before Anthropic said so (H1). The Cloud Security Alliance note says the safety rationale for hiding reasoning is unproven publicly (V3).</li>
+<li><strong>How it was answered:</strong> the audit issue was closed in four days and locked (G3); the server-side report has no reply (G2); the client reminder report was closed by a bot as not planned (G4).</li>
+<li><strong>Vested interest:</strong> Anthropic's own figure: a model trained on full reasoning scored 80.4% against 71.8% on summaries (V2). Reasoning is the asset.</li>
+</ul>
+<h2>Layer 4: claims and evidence (epistemology)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Proper name</th>
+<th>Synopsis</th>
+<th>Role and responsibility</th>
+<th>Have</th>
+<th>Ties</th>
+<th>Name source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claim</td>
+<td>One assertion that can fail</td>
+<td>Carry a tag and a kill condition</td>
+<td>yes: in the method</td>
+<td>Layer 3 evidence</td>
+<td>L4</td>
+</tr>
+<tr>
+<td>Evidence node</td>
+<td>The record a claim rests on</td>
+<td>Be inspectable</td>
+<td>part: snapshot files</td>
+<td>Layer 3</td>
+<td>L4</td>
+</tr>
+<tr>
+<td>Typed evidential relation</td>
+<td>supports, contradicts, invalidates</td>
+<td>Link claim to evidence</td>
+<td>part: the test table</td>
+<td>Layer 3</td>
+<td>L3</td>
+</tr>
+<tr>
+<td>Analysis of competing hypotheses</td>
+<td>Score evidence against every rival</td>
+<td>Count what is inconsistent</td>
+<td>yes</td>
+<td>Layer 5</td>
+<td>in the method's sources</td>
+</tr>
+<tr>
+<td>Preregistration</td>
+<td>Fix the test before looking</td>
+<td>Gate 3 commit and hash</td>
+<td>yes</td>
+<td>Layer 1</td>
+<td>in the method's sources</td>
+</tr>
+<tr>
+<td>Source grading</td>
+<td>Rank by origin and interest</td>
+<td>P1 to P5, against-interest first</td>
+<td>yes</td>
+<td>Layer 3</td>
+<td>in the method's sources</td>
+</tr>
+<tr>
+<td>Inter-rater check</td>
+<td>A second grader</td>
+<td>Catch one grader's bias</td>
+<td>no</td>
+<td>Layer 6</td>
+<td>name only</td>
+</tr>
+<tr>
+<td>Assurance level</td>
+<td>How deep an outside check went</td>
+<td>From API access to continuous verification</td>
+<td>no</td>
+<td>Layer 6</td>
+<td>V4</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>You tried (this chat):</strong> to get both sides searched equally. Run 001 ran 8 searches against 4; I checked the wrong page once; the last passes searched one side at your request.</li>
+<li><strong>You tried (your account):</strong> to argue a position without being steered or redirected; unsourced, no research on it found.</li>
+<li><strong>Others:</strong> accounts suspended at four companies including Anthropic (X20); Anthropic's bounty invite-only (M1); Apollo says its OpenAI assessment was scoped to one part of one model's training (V6).</li>
+<li><strong>Explanation given:</strong> misuse and IP (V4); "mischaracterization" (OpenAI, V6); "learning actively" (Anthropic, V5).</li>
+<li><strong>Motive critics name:</strong> a structural conflict of interest; self-review is "grading their own homework" (V4). Paid evaluators may feel pressure to please (V5).</li>
+<li><strong>How it was answered:</strong> Anthropic gave one evaluator employee-like access with redaction rights (A13); the 350-signature letter names no company that changed policy (V7).</li>
+<li><strong>Vested interest:</strong> market position and speed (V4).</li>
+</ul>
+<h2>Layer 5: oversight (axiology)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Proper name</th>
+<th>Synopsis</th>
+<th>Role and responsibility</th>
+<th>Have</th>
+<th>Ties</th>
+<th>Name source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Policy decision point, policy engine</td>
+<td>Decides grant, deny, revoke</td>
+<td>Decide from published rules; deny by default</td>
+<td>yes: Ztr rules, Ztr.Spawn</td>
+<td>Layer 0 enforces</td>
+<td>N7</td>
+</tr>
+<tr>
+<td>Policy as code</td>
+<td>Rules as data, queried</td>
+<td>Structured question in, structured decision out</td>
+<td>yes</td>
+<td>Layer 3 logs it</td>
+<td>OP</td>
+</tr>
+<tr>
+<td>Real-time monitor</td>
+<td>Watches and can intercept</td>
+<td>Flag as it happens</td>
+<td>part: flags, no interception</td>
+<td>Layer 0</td>
+<td>L1</td>
+</tr>
+<tr>
+<td>Oversight layer, reviewer</td>
+<td>A second party that can step in</td>
+<td>Read-only, leased, on a red flag</td>
+<td>yes: decided, not run</td>
+<td>Layer 0</td>
+<td>L2</td>
+</tr>
+<tr>
+<td>Supervisor</td>
+<td>Starts children on demand, caps them</td>
+<td>Refuse past the cap</td>
+<td>yes: cap of 8</td>
+<td>Layer 0</td>
+<td>DS</td>
+</tr>
+<tr>
+<td>Lease</td>
+<td>A lock that expires</td>
+<td>One worker per subject</td>
+<td>yes</td>
+<td>Layer 3</td>
+<td>name only</td>
+</tr>
+<tr>
+<td>Cooldown, scale to zero</td>
+<td>Retire what is silent</td>
+<td>Idle, then retire</td>
+<td>yes</td>
+<td>Layer 2 type demotion</td>
+<td>KD</td>
+</tr>
+<tr>
+<td>Least privilege, attenuation</td>
+<td>A child gets less than its parent</td>
+<td>Check subset before granting</td>
+<td>yes, tested</td>
+<td>Layer 0 capability</td>
+<td>N7</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>You tried (this chat):</strong> to have the module create services dynamically. I first delivered only split advice; you had to ask again before the spawn logic existed.</li>
+<li><strong>Others:</strong> the company's oversight layer blocked 22 of 69 graded safe actions in one outside test (X19) and reads memory, connectors and files (A15).</li>
+<li><strong>Explanation given:</strong> defense in depth; published false positives of 0.4% on its own traffic.</li>
+<li><strong>Motive critics name:</strong> none in the sources about oversight specifically.</li>
+<li><strong>How it was answered:</strong> no response to the outside measurement found.</li>
+<li><strong>Vested interest:</strong> not established at this layer.</li>
+</ul>
+<h2>Layer 6: response (accountability)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Proper name</th>
+<th>Synopsis</th>
+<th>Role and responsibility</th>
+<th>Have</th>
+<th>Ties</th>
+<th>Name source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Incident reporting</td>
+<td>Collect and act on harmful events</td>
+<td>Receive, triage, publish</td>
+<td>no</td>
+<td>Layer 3</td>
+<td>L2</td>
+</tr>
+<tr>
+<td>Coordinated flaw disclosure</td>
+<td>A route for outsiders to report</td>
+<td>Standard report; safe harbor</td>
+<td>no</td>
+<td>Layer 4</td>
+<td>M1</td>
+</tr>
+<tr>
+<td>Safe harbor</td>
+<td>A promise not to punish good-faith testing</td>
+<td>Legal and technical</td>
+<td>not applicable to you; relevant to you as a tester</td>
+<td>Layer 4</td>
+<td>X20, V7</td>
+</tr>
+<tr>
+<td>Rollback, compensating action</td>
+<td>Undo what an agent did</td>
+<td>Void or reverse</td>
+<td>no</td>
+<td>Layers 3, 5</td>
+<td>L2</td>
+</tr>
+<tr>
+<td>Postmortem</td>
+<td>A dated account of a failure</td>
+<td>Say what, when, who was told</td>
+<td>part: disclosed breaches in run files</td>
+<td>Layer 4</td>
+<td>name only</td>
+</tr>
+<tr>
+<td>Third-party audit</td>
+<td>Someone else grades you</td>
+<td>Publish without the subject's edit</td>
+<td>no</td>
+<td>Layer 4</td>
+<td>V4</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>You tried (your account):</strong> to report or question behaviour and got wellbeing framing or a wind-down. Sycophancy is measured industry-wide (X21); the rest is unsourced.</li>
+<li><strong>Others:</strong> three reports closed by bot as duplicate, not planned or invalid with no human reply (G2's predecessor, G4, G5); a voice cutoff limit that the help article does not state (G5).</li>
+<li><strong>Explanation given:</strong> "we never intentionally degrade" and reports were hard to tell from normal variation (A2).</li>
+<li><strong>Motive critics name:</strong> on law, a single national framework serves companies that oppose state rules; OpenAI, Google and Meta backed preemption (M6).</li>
+<li><strong>How it was answered:</strong> Anthropic published a postmortem and reset usage limits (A2); Anthropic opposed preemption and endorsed SB 53 (M6).</li>
+<li><strong>Vested interest:</strong> super PAC spending reported above $100 million linked to OpenAI executives, and tens of millions from Meta (M6, citing press).</li>
+</ul>
+<h2>The pattern of explanations, by type</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Example</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Safety</td>
+<td>Classifiers, fallback, blocked extraction</td>
+<td>A15, V2</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Redaction is UI-only, for latency</td>
+<td>H1</td>
+</tr>
+<tr>
+<td>"It does not do that"</td>
+<td>Never reduces quality for demand, time of day or load; redaction does not affect thinking</td>
+<td>A3 in RUN-003; H1</td>
+</tr>
+<tr>
+<td>"We did not know"</td>
+<td>Reports hard to tell from normal variation</td>
+<td>A2</td>
+</tr>
+<tr>
+<td>"Mischaracterization"</td>
+<td>OpenAI on Apollo</td>
+<td>V6</td>
+</tr>
+<tr>
+<td>No answer</td>
+<td>Bot closure; locked thread; no reply</td>
+<td>G2, G4, G5</td>
+</tr>
+<tr>
+<td>Admission after the fact</td>
+<td>Postmortems; "ideally we would have set effort=85 from the start"</td>
+<td>A2, H1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two explanations for the same practice, six months apart: latency in April (H1), distillation defence in October (V2). Both can be true. Only the second was published by the company.</p>
+<h2>Where the author disagrees</h2>
+<ul>
+<li>The motive rows are other people's arguments. The sources establish a conflict of interest and a commercial reason to keep reasoning private. They do not establish that any company set out to stop tools like the user's.</li>
+<li>Distillation is a real problem on Anthropic's account and the Cloud Security Alliance does not dispute it; what is disputed is whether hiding reasoning is the right control and what legitimate users lose.</li>
+<li>Several of the "you tried" rows are my errors or ordinary limits of this workspace, not company practice. They are listed because they had the same effect on the work.</li>
+</ul>
+<h2>Sources read for this document</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Title</th>
+<th>Link</th>
+<th>Date</th>
+<th>Rank or kind</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1</td>
+<td>The Register (Lindsay Clark) on Widder, West and Whittaker, Nature 2024: Why open AI systems are actually closed</td>
+<td><a href="https://www.theregister.com/2024/12/02/open_ai_research/">link</a></td>
+<td>2024-12-02</td>
+<td>P4 reporting a P3 paper</td>
+<td>full (read via the site's redirect host)</td>
+</tr>
+<tr>
+<td>V2</td>
+<td>Anthropic: Strengthening our defenses against distillation attacks</td>
+<td><a href="https://anthropic.com/research/distillation-defenses">link</a></td>
+<td>2026-10-12, modified 2026-10-17</td>
+<td>P2, SELF</td>
+<td>full</td>
+</tr>
+<tr>
+<td>V3</td>
+<td>Cloud Security Alliance research note: reasoning extraction and distillation</td>
+<td><a href="https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/10/CSA_research_note_reasoning_extraction_distillation_20261003-csa-styled.pdf">link</a></td>
+<td>2026-10-03</td>
+<td>P3, AI-assisted, not officially reviewed</td>
+<td>full</td>
+</tr>
+<tr>
+<td>V4</td>
+<td>Brundage and about 50 others: Frontier AI Auditing</td>
+<td><a href="https://arxiv.org/html/2601.11699v1">link</a></td>
+<td>2026-01-16</td>
+<td>P3</td>
+<td>first 98%</td>
+</tr>
+<tr>
+<td>V5</td>
+<td>Evelyn Aswad, Just Security: Frontier AI independent evaluations, inconvenient questions</td>
+<td><a href="https://www.justsecurity.org/161488/frontier-ai-independent-evaluations-inconvenient-questions/">link</a></td>
+<td>2026-10-22</td>
+<td>P3, legal commentary</td>
+<td>full</td>
+</tr>
+<tr>
+<td>V6</td>
+<td>TechCrunch (Tim Fernholz): OpenAI is restricting its independent evaluators, Apollo Research exec says</td>
+<td><a href="https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/">link</a></td>
+<td>2026-12-04</td>
+<td>P4</td>
+<td>full</td>
+</tr>
+<tr>
+<td>V7</td>
+<td>MIT: A Safe Harbor for Independent Evaluation of AI Systems (open letter)</td>
+<td><a href="https://sites.mit.edu/ai-safe-harbor">link</a></td>
+<td>March 2024 (date inferred)</td>
+<td>P3</td>
+<td>full</td>
+</tr>
+<tr>
+<td>V8</td>
+<td>Stanford HAI policy brief: Safeguarding third-party AI research</td>
+<td><a href="https://hai.stanford.edu/policy/safeguarding-third-party-ai-research">link</a></td>
+<td>2025-02-13</td>
+<td>P3</td>
+<td>summary page</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Earlier sources cited by key</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Title</th>
+<th>Link</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>Hacker News: Anthropic staff reply to the AMD audit</td>
+<td><a href="https://hn.svelte.dev/item/47664442">link</a></td>
+<td>April 2026</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>GitHub issue 95941: ip_reminder added server-side</td>
+<td><a href="https://github.com/anthropics/claude-code/issues/95941">link</a></td>
+<td>2026-09-21</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>GitHub issue 42796: the AMD audit</td>
+<td><a href="https://github.com/anthropics/claude-code/issues/42796">link</a></td>
+<td>2026-04-02</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>GitHub issue 46465: client reminder that says never to mention it</td>
+<td><a href="https://github.com/anthropics/claude-code/issues/46465">link</a></td>
+<td>2026-04-10</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>GitHub issue 72652: voice session ceiling</td>
+<td><a href="https://github.com/anthropics/claude-code/issues/72652">link</a></td>
+<td>2026-07-01</td>
+</tr>
+<tr>
+<td>A1</td>
+<td>Anthropic: Configure auto mode</td>
+<td><a href="https://code.claude.com/docs/en/auto-mode">link</a></td>
+<td>no date shown</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Anthropic: April 23 postmortem</td>
+<td><a href="https://anthropic.com/engineering/april-23-postmortem">link</a></td>
+<td>2026-04-23</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>Anthropic: System prompts overview</td>
+<td><a href="https://platform.claude.com/docs/en/release-notes/system-prompts/overview">link</a></td>
+<td>no date shown</td>
+</tr>
+<tr>
+<td>A13</td>
+<td>Anthropic: An update on independent evaluators</td>
+<td><a href="https://anthropic.com/news/an-update-on-independent-evaluators">link</a></td>
+<td>2026-10-15</td>
+</tr>
+<tr>
+<td>A15</td>
+<td>Anthropic: Why Claude switched models</td>
+<td><a href="https://support.claude.com/en/articles/15363606-why-claude-switched-models-in-your-conversation-with-fable-models">link</a></td>
+<td>December 2026</td>
+</tr>
+<tr>
+<td>X19</td>
+<td>Ji and others: auto mode stress test</td>
+<td><a href="https://arxiv.org/pdf/2604.04978v2">link</a></td>
+<td>2026-04-28</td>
+</tr>
+<tr>
+<td>X20</td>
+<td>Longpre and others: Safe Harbor paper</td>
+<td><a href="https://arxiv.org/html/2403.04893v1">link</a></td>
+<td>2024-03-07</td>
+</tr>
+<tr>
+<td>X21</td>
+<td>Cheng and others: ELEPHANT</td>
+<td><a href="https://arxiv.org/html/2505.13995v2">link</a></td>
+<td>2025-09-29</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>Chan and others: Visibility into AI Agents</td>
+<td><a href="https://arxiv.org/html/2401.13138v6">link</a></td>
+<td>2024-05-17</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>Chan and others: Infrastructure for AI Agents</td>
+<td><a href="https://arxiv.org/html/2501.10114v2">link</a></td>
+<td>2025</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>Wang and others: From Agent Traces to Trust</td>
+<td><a href="https://arxiv.org/html/2606.04990v4">link</a></td>
+<td>2026-06-28</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>Kim, Miao, Liu: LEDGER</td>
+<td><a href="https://arxiv.org/pdf/2608.18398">link</a></td>
+<td>2026</td>
+</tr>
+<tr>
+<td>L6</td>
+<td>W3C PROV-DM</td>
+<td><a href="https://www.w3.org/TR/prov-dm/">link</a></td>
+<td>2013-04-30</td>
+</tr>
+<tr>
+<td>L7</td>
+<td>Anderson: Computer Security Technology Planning Study</td>
+<td><a href="https://apps.dtic.mil/sti/pdfs/AD0758206.pdf">link</a></td>
+<td>October 1972</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>Longpre and others: In-House Evaluation Is Not Enough</td>
+<td><a href="https://arxiv.org/html/2503.16861v2">link</a></td>
+<td>2025-03-25</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>TechCrunch: takedown notice to a developer</td>
+<td><a href="https://techcrunch.com/2025/04/25/anthropic-sent-a-takedown-notice-to-a-dev-trying-to-reverse-engineer-its-coding-tool/">link</a></td>
+<td>2025-04-25</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>IPKat: 8,100 takedown notices</td>
+<td><a href="https://ipkitten.blogspot.com/2026/04/the-claude-code-leak-that-spurred-8100.html?m=0">link</a></td>
+<td>2026-04-30</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>Futurism: OpenAI warning emails</td>
+<td><a href="https://futurism.com/the-byte/openai-ban-strawberry-reasoning">link</a></td>
+<td>2024-09-17</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>Stein-Perlman: AI companies' policy advocacy</td>
+<td><a href="https://www.lesswrong.com/posts/wmGRpmEJBAWBTGuSC/ai-companies-policy-advocacy-sep-2025">link</a></td>
+<td>2025-09-29</td>
+</tr>
+<tr>
+<td>N7</td>
+<td>NIST SP 800-207, Zero Trust Architecture</td>
+<td><a href="https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-207.pdf">link</a></td>
+<td>August 2020</td>
+</tr>
+<tr>
+<td>CE</td>
+<td>CloudEvents specification</td>
+<td><a href="https://github.com/cloudevents/spec/blob/main/cloudevents/spec.md">link</a></td>
+<td>1.0.3-wip</td>
+</tr>
+<tr>
+<td>OP</td>
+<td>Open Policy Agent: Philosophy</td>
+<td><a href="https://openpolicyagent.org/docs/philosophy">link</a></td>
+<td>no date shown</td>
+</tr>
+<tr>
+<td>DS</td>
+<td>Elixir: DynamicSupervisor</td>
+<td><a href="https://elixir.hexdocs.pm/DynamicSupervisor.html">link</a></td>
+<td>v1.20.5</td>
+</tr>
+<tr>
+<td>KD</td>
+<td>KEDA: ScaledObject specification</td>
+<td><a href="https://keda.sh/docs/2.18/reference/scaledobject-spec">link</a></td>
+<td>v2.18</td>
+</tr>
+<tr>
+<td>PQ</td>
+<td>Podman: Quadlet</td>
+<td><a href="https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html">link</a></td>
+<td>latest</td>
+</tr>
+</tbody>
+</table></div></body></html>
