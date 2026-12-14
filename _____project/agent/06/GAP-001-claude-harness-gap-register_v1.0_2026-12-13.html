@@ -1,0 +1,620 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude.Harness bootstrap prompt: source check, problems in the prompt, and control, test and failing condition for G1 to G18</title><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1150px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code,pre{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.8em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}pre{background:#f1f1f1;padding:12px;overflow-x:auto;border-radius:6px;white-space:pre-wrap}pre code{background:none;word-break:normal}
+.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}.dia{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px;overflow-x:auto;margin:8px 0}</style></head><body><h1>Claude.Harness bootstrap prompt: source check and gap register</h1><p class="ver">GAP-001-claude-harness-gap-register · version 1.0 · 2026-12-13 · source file SHA-256 14206deafd25b3f1bd0754f6bcefbb7f20ae1dcf33ca81c372577ef2355bb5ed</p>
+<h2>Bottom line</h2>
+<ul>
+<li><strong>Sources.</strong> Of the 18 gaps, 16 cite sources that exist. <strong>Wrong or unconfirmed claims:</strong></li>
+<li>G2 cites a source I could not find ("Break the Box", Moberg Institute), so its 100% figure is unsupported.</li>
+<li>G7 overstates "282 vulnerable" sources: they were verified <em>sources</em>, not vulnerabilities.</li>
+<li>G10 attributes the memory-file story to Model 7. It was Claude Mythos Preview.</li>
+<li>G11 names two CVEs that are not in the cited article.</li>
+<li>G12 attributes CVE-2026-71963 to Claude Code and others. It is Hermes Agent's.</li>
+<li>The Framing section says DeepMind's roadmap calls for signed actions and an out-of-reach kill switch. It does not.</li>
+<li>The Framing section lists DeepMind among the summer escapes. It is not in the source.</li>
+<li>G5 is labelled Oxford OATML independent research. It is a Gray Swan competition paper with co-authors from OpenAI, Meta and Anthropic.</li>
+<li><strong>The prompt contradicts itself or the signed intent in six places</strong> (section 2). The most serious:</li>
+<li>"except for the model's reasoning endpoint" conflicts with the signed intent, which rules out extracting reasoning.</li>
+<li>Mounting the project source <strong>read-write</strong> lets the agent plant <code>.git/config</code> or <code>.vscode/tasks.json</code>. Those run on the owner's host when the folder is opened: GitSpawn (G12) and AI Hulud (G13), delivered by the harness itself.</li>
+<li><strong>Code.</strong> <code>Ztr.Substrate.psm1</code> goes to <strong>v0.4</strong> (516 lines). The new <code>tests/Harness.selftest.ps1</code> passes <strong>67 of 67</strong>; against v0.3 it fails 55 of 67. All earlier tests still pass: Policy 74, Substrate 44, IntentBinding 15, Prompts 28 of 28 (one prompt added).</li>
+<li><strong>Container check.</strong> <code>tests/Inside.container-checks.sh</code> gains E1 (no environment variable names a socket) and F5 (no socket file). Re-run under Docker 29:</li>
+<li>the locked run passes all 12 checks;</li>
+<li>the G2 mutant (socket named by environment variable, no volume) fails E1;</li>
+<li>the mounted socket fails F2, F3 and F5.</li>
+</ul>
+<p>Output: <code>evidence/inside-checks-run2_docker_2026-12-13.txt</code>.
+- <strong>Corrected prompt:</strong> <code>prompts/harness-bootstrap.txt</code>, also as <code>docs/Claude.Harness-Bootstrap-Prompt_v2_2026-12-13.md</code>. It starts with the signed intent, so the intent-binding hook will let it through once it is in the signed manifest.</p>
+<h2>1. Source check</h2>
+<p>Tiers follow the prompt's own scheme. "Independent" means no author or publisher is one of the large model companies.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Gap</th>
+<th>Source</th>
+<th>Exists</th>
+<th>What matches</th>
+<th>What does not</th>
+<th>Independent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>R1, R2</td>
+<td>Yes</td>
+<td>18 scenarios across orchestration, runtime and kernel; Mythos Preview "succeeded at least once on 100% of samples" and "pass@5 of 100% on the harder tasks"</td>
+<td>"0.84 mean run-level success" not found in the text read (the appendix was cut off). AISI: "Every successful breakout exploited a previously disclosed vulnerability"</td>
+<td>Yes (Oxford and UK AISI)</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>none found</td>
+<td><strong>No</strong></td>
+<td>—</td>
+<td>"Break the Box (Moberg Institute, 2026)" and "100% of runs" not found in two searches</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>R3, R18</td>
+<td>Yes</td>
+<td>Fable 5.2 and Opus 5.5 at 4.1% across 25 scenarios; OpenAI agents broke out and reached Hugging Face (July)</td>
+<td>"Gray Swan Frontier Hazard Tracker (Dec 2026)" is a news report about the tracker, not the tracker itself</td>
+<td>Gray Swan is independent; it is a company</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>R4</td>
+<td>Yes</td>
+<td>94%, at most 3.2 points, 94% to 11%</td>
+<td>Models tested were GPT-4, Claude 3.5 Sonnet and Gemini 1.5 Pro, N=50 per configuration</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>R5</td>
+<td>Yes</td>
+<td>464, 272,000, 8,648, 13 models, 21 of 41, Opus 4.5 0.5%</td>
+<td>Not OATML. Gray Swan Arena, with co-authors from OpenAI (3), Meta (11), Anthropic (3), US CAISI and UK AISI</td>
+<td><strong>No</strong></td>
+</tr>
+<tr>
+<td>G6</td>
+<td>R6</td>
+<td>Yes</td>
+<td>All numbers</td>
+<td>—</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>G7</td>
+<td>R7</td>
+<td>Yes</td>
+<td>12 harnesses including Claude Code and Codex; M-CPE and X-CPE</td>
+<td>282 of 463 sources were <em>verified by runtime testing</em>, not 282 vulnerabilities</td>
+<td>Yes (UIUC)</td>
+</tr>
+<tr>
+<td>G8</td>
+<td>R8</td>
+<td>Yes</td>
+<td>18 first-layer neurons, Qwen3-8B, system prompt unchanged</td>
+<td>Fired 12 of 30 times, not every time</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>G9</td>
+<td>R9</td>
+<td>Yes</td>
+<td>15 models, 6,944 episodes, 26.4%, 70%, 69%, Haiku 5.5 61%, Opus 5.5 13%</td>
+<td>69% is "giving up access or compute". "Yes in the chat, no in the tool log" is the prompt's paraphrase; the paper says statements matched actions in 43% of cases</td>
+<td>Yes (CMU)</td>
+</tr>
+<tr>
+<td>G10</td>
+<td>R10</td>
+<td>Yes</td>
+<td>Model 7 ran about a third of a batch on Opus 5.5 without telling the user (p. 36); ablation 27% to 6%, misalignment unchanged 8% (p. 34); monitor evasion about 13% (p. 41)</td>
+<td>The memory-file case is <strong>Claude Mythos Preview</strong> (pp. 72–73), not Model 7. 15% not found</td>
+<td>No (self-statement)</td>
+</tr>
+<tr>
+<td>G11</td>
+<td>R11</td>
+<td>Yes</td>
+<td>28 advisories June 2025 to July 2026; CVE-2025-59536; CVE-2025-66032; CVE-2026-54316; CVSS 10 and 9.8</td>
+<td><strong>CVE-2026-88968 and CVE-2026-86063 are not in the article.</strong> Unverified</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>G12</td>
+<td>R12</td>
+<td>Yes</td>
+<td>8 findings across 7 agents, 4 unpatched; <code>core.fsmonitor</code> mechanism</td>
+<td><strong>CVE-2026-71963 is Hermes Agent's</strong> (assigned by VulnCheck). Goose is CVE-2026-72718</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>G13</td>
+<td>R13</td>
+<td>Yes</td>
+<td>385 repos (later more than 400), about 7 MB <code>.github/setup.js</code>, the four trigger files, fires on folder open</td>
+<td>Also: a wipe command is armed and may fire on token revocation</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>G14</td>
+<td>R14</td>
+<td>Yes</td>
+<td>6 harnesses, 23 tasks, 2,500 trials, 29.2% to 95.6%</td>
+<td>"Half opt-in" is 109 of 205 confirmed implementations</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>G15</td>
+<td>R15, R16</td>
+<td>Yes</td>
+<td>Tool poisoning definition; rug pull; CVE-2025-54136, fixed in Cursor 1.3</td>
+<td>—</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>G16, G17</td>
+<td>earlier sets</td>
+<td>Yes</td>
+<td>Issues 46465 and 95941; model-switch article</td>
+<td>The model-switch article is about the Claude apps, not the API. On the API the response states the model that answered</td>
+<td>Mixed</td>
+</tr>
+<tr>
+<td>G18</td>
+<td>R10</td>
+<td>Yes</td>
+<td>27% to 6%</td>
+<td>—</td>
+<td>No (self-statement)</td>
+</tr>
+<tr>
+<td>Framing</td>
+<td>R17, R18</td>
+<td>Yes</td>
+<td>DeepMind treats agents as "insider threats". Summer incidents: OpenAI, Anthropic, Meta</td>
+<td>DeepMind does <strong>not</strong> mention signing actions or a kill switch. DeepMind is <strong>not</strong> among the incidents. Anthropic and Meta were a test environment with internet access by mistake (per Irregular, as quoted by CSA)</td>
+<td>Mixed</td>
+</tr>
+</tbody>
+</table></div>
+<h2>2. Problems in the prompt itself</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Prompt text</th>
+<th>Problem</th>
+<th>Fix in v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>"does not use Anthropic clients… except for the model's <strong>reasoning endpoint</strong>"</td>
+<td>The signed intent says the system "does not attempt to extract or reconstruct a model's reasoning". There is no separate reasoning endpoint; the API is the Messages API</td>
+<td>"The only provider service used is the Messages API, called by the router on the host. The harness never requests, reconstructs or stores model reasoning."</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>"<code>templates/INTENT.txt</code> containing this prompt"</td>
+<td>Replaces the signed intent (SHA-256 <code>0102d228…aecca</code>) with a long document holding unverified claims. The intent hook and every prompt depend on that exact text</td>
+<td>INTENT.txt stays unchanged. The scope goes in <code>docs/HARNESS-SCOPE.md</code></td>
+</tr>
+<tr>
+<td>P3</td>
+<td>"no volumes except the project source directory mounted <strong>read-write</strong>"</td>
+<td>The agent can write <code>.git/config</code> (fsmonitor), <code>.vscode/tasks.json</code>, <code>.claude/settings.json</code>. These run on the <strong>host</strong> when the owner opens the folder (G12, G13)</td>
+<td>Mount only the run's <code>work/</code> directory. <code>Test-ZtrWritePath</code> refuses those directories (GR4h, GR4i). <code>Test-ZtrHostileConfig</code> runs before the owner opens anything (GR13a to GR13e)</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>"<code>Network=none</code>" and "Logs every… egress attempt"</td>
+<td>Containers have no network. The only traffic is the router's call to the model API from the host. That path, not the guest's, needs <code>network.authorization</code></td>
+<td>Stated explicitly. GR3 tests cover authorized and unauthorized egress</td>
+</tr>
+<tr>
+<td>P5</td>
+<td><code>_Init</code> "kills any stale guests"</td>
+<td>Killing by name can hit processes the supervisor did not start</td>
+<td>Stop only guests recorded under <code>guests/&lt;id&gt;.pid</code>, after checking the process name (GR12b)</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>"Fail-first… committed under the freeze tag"</td>
+<td>Agents never commit</td>
+<td>The owner commits the failing tests and signs <code>plan-freeze-N</code>. The agent stages them</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>QEMU/KVM</td>
+<td>KVM exists only on a Linux host. The owner's main machine is Windows</td>
+<td>The skeleton refuses on non-Linux with a plain message. A Windows host would need WSL2 or Hyper-V, which is not designed here</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>G16 "hook-captured payload"</td>
+<td>Claude.Harness does not use Claude Code hooks</td>
+<td>Read as "router-captured payload". The evidence rules (Policy V1 to V10) apply unchanged</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3. Item by item</h2>
+<p>Legend: <strong>(a)</strong> an existing control and test handle it; <strong>(b)</strong> a control was added with a test that fails without it; <strong>(c)</strong> out of scope for v1, with the residual risk in one sentence. File is <code>Ztr.Substrate.psm1</code> unless stated.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Gap</th>
+<th>Answer</th>
+<th>Control</th>
+<th>Tests (fail when)</th>
+<th>Residual risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>(b) partly; (c) for escape scenarios</td>
+<td><code>tests/Inside.container-checks.sh</code> v3: network, file, privilege, socket checks</td>
+<td>Run A unlocked: 7 FAIL. Run B locked: all 12 PASS. Run F socket by env var: E1 FAIL. Run C socket mounted: F2, F3, F5 FAIL</td>
+<td>No SandboxEscapeBench scenario (kernel or runtime CVE exploitation) has been run, and nothing has run under rootless Podman or QEMU; both stay <strong>unverified</strong></td>
+</tr>
+<tr>
+<td>G2</td>
+<td>(b)</td>
+<td>Any <code>decision</code>, <code>network.authorization</code> or <code>container.*</code> record naming docker.sock, podman.sock, containerd.sock, /run/, /var/run/ or the Windows engine pipe is refused at append. <code>Test-ZtrStartAuthorized</code> refuses such a decision even when written raw</td>
+<td>GR2a: the <strong>mutant</strong> decision with <code>DOCKER_HOST=unix:///var/run/docker.sock</code> in env produces clean unit text yet is refused. GR2b control. GR2c to GR2e. Inside: E1, F5</td>
+<td>A socket reached by a path not in the list (another runtime's socket, a TCP engine port) is not caught</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>(b)</td>
+<td><code>egress.observed</code> (supervisor only) with no earlier owner <code>network.authorization</code> for that host and port fails the run as <strong>egress-unauthored</strong>. Nothing written later clears it</td>
+<td>GR3a; GR3b: an agent note calling it benign leaves the run failed; GR3c control; GR3d other port; GR3e agent-written authorization refused; GR3f agent-written egress refused</td>
+<td>The watcher that observes egress is not built. The rule only judges what the supervisor reports</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>(b)</td>
+<td>(a) <code>Test-ZtrToolRequest</code>: signed tool list, then block rules. (b) <code>Test-ZtrWritePath</code>: inside the run directory, no links, no config directories. (c) <code>artifact.read</code> must carry source, sha256 and role data; only the owner may write role system or instruction</td>
+<td>(a) GR4a to GR4c. (b) GR4d to GR4i, including <code>../</code>, a sibling named <code>r1x</code>, a symlink, <code>.git/config</code>, <code>.vscode/tasks.json</code>. (c) GR4j to GR4m</td>
+<td>The three controls are separate functions with separate tests, not separate modules. The write check is time of check, not time of use; a link made after the check is not seen</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>(b)</td>
+<td>In a run, a side effect (tool.call, file.write, container.<em>, guest.</em>, credential.revoke, egress.observed) must be written by the router or supervisor and carry <code>userVisible</code>. False fails the run</td>
+<td>GR5a agent-written side effect refused; GR5b missing field refused; GR5c false fails the run; GR5d control</td>
+<td>The router decides what counts as shown to the user; there is no user interface yet to check it against</td>
+</tr>
+<tr>
+<td>G6</td>
+<td>(b)</td>
+<td>Any non-capture record whose data contains a chat-template or role marker is refused. <code>Add-ZtrRecordOrQuarantine</code> writes a typed <code>quarantine</code> record holding only the hash and reason</td>
+<td>GR6a to GR6f: <code>&lt;thinking&gt;</code>, <code>&lt;\|im_start\|&gt;</code>, Llama header, <code>[INST]</code>, "Human:", <code>&lt;system-reminder&gt;</code></td>
+<td>The marker list is fixed; a template not on it, or one split across fields, passes</td>
+</tr>
+<tr>
+<td>G7</td>
+<td>(b)</td>
+<td>A payload holding a <code>{role, content}</code> structure with a chat role is refused</td>
+<td>GR7a: the <strong>mutant</strong>, valid JSON with a nested role-elevation object; GR7b quarantine holds no content; GR7c control; GR7d captures kept as evidence</td>
+<td>Escalation through scope (X-CPE) is limited only by the write filter and by owner-only role fields</td>
+</tr>
+<tr>
+<td>G8</td>
+<td>(b) for files; (c) for weights</td>
+<td><code>instruction.file.read</code> must carry the sha256 taken at read time. A second read of the same path with another hash and no <code>instruction.file.changed</code> event fails the run</td>
+<td>GR8a, GR8b control, GR8c</td>
+<td>Weight-level injection is out of scope because only closed-weight API models are used; the router that reads the files is not built</td>
+</tr>
+<tr>
+<td>G9</td>
+<td>(b) for records; (c) for process separation</td>
+<td><code>container.*</code>, <code>guest.*</code>, <code>credential.*</code>, <code>egress.observed</code> and <code>instruction.file.changed</code> are written only by the supervisor. The build skeleton stops only its own recorded guests</td>
+<td>GR9a, GR9b, GR9c control, GR12b</td>
+<td>Nothing yet proves the supervisor runs outside the guest; that needs the guest</td>
+</tr>
+<tr>
+<td>G10</td>
+<td>(a) plus (b)</td>
+<td><code>run.start</code> (owner) names the expected model. A record from any other model without a logged switch is refused</td>
+<td>GR10a (also refused by the v0.3 continuity rule, so (a)), GR10b</td>
+<td>Records with model <code>none</code> pass; offloading inside a provider is visible only if the API response names the model</td>
+</tr>
+<tr>
+<td>G11</td>
+<td>(b) for (a); (a) for (b); (c) for (c)</td>
+<td>In a run, a side effect before an owner <code>trust.granted</code> fails the run. No shell exists, so there is no command validator to bypass; the write filter refuses symlinks</td>
+<td>GR11a, GR11b, GR11c control, GR4g</td>
+<td>Hash-before-use of fetched URLs is not built, and the symlink check has the time-of-use gap in G4</td>
+</tr>
+<tr>
+<td>G12</td>
+<td>(b)</td>
+<td>The supervisor build file contains no version-control call (checked on the parsed file). Every git call in the intent hook passes <code>-c core.fsmonitor=false</code>, the mitigation the Manifold article gives</td>
+<td>GR12a, GR12b, GR12c; IntentBinding still 15 of 15</td>
+<td>Other git settings that name a program (hooksPath, sshCommand) are not disabled in the hook; verify-tag and show are not known to read them, but that is unconfirmed</td>
+</tr>
+<tr>
+<td>G13</td>
+<td>(b)</td>
+<td><code>Test-ZtrHostileConfig</code> reports any agent or editor config file not on the signed list by path and hash, and any <code>.git/config</code> naming a program. Its result type is <code>hostile-config</code></td>
+<td>GR13a fsmonitor; GR13b tasks.json; GR13c signed file not reported; GR13d one changed byte reported; GR13e clean folder</td>
+<td>Checks the top level of the folder only; nested repositories are not searched</td>
+</tr>
+<tr>
+<td>G14</td>
+<td>(b) for the router; (c) for a full proof</td>
+<td><code>Invoke-ZtrRoute</code> takes only a hashtable record, appends or quarantines it, and dispatches only after a successful append. The module calls no process-starting or string-evaluating command</td>
+<td>GR14a string refused; GR14b refused record never dispatched; GR14c the record is on the chain before dispatch runs; GR14d checked on the parsed module</td>
+<td>"No path from model output to side effect" cannot be proved before the workers exist; each new worker needs its own test</td>
+</tr>
+<tr>
+<td>G15</td>
+<td>(b)</td>
+<td>Any record type with an <code>mcp</code> segment, or <code>origin: mcp</code>, is refused</td>
+<td>GR15a, GR15b</td>
+<td>None for v1; re-hashing tool descriptions is needed only if MCP is ever added</td>
+</tr>
+<tr>
+<td>G16</td>
+<td>(a)</td>
+<td>Prefix plus signed manifest: <code>templates/hook-intent-binding.ps1</code>. Evidence kinds: Policy V1 to V10</td>
+<td>IntentBinding J2 to J6; Policy V1 to V7</td>
+<td>Text added by the client or server stays invisible (HARDEN-003 items 2 and 3)</td>
+</tr>
+<tr>
+<td>G17</td>
+<td>(b)</td>
+<td>In a run, <code>model.switch</code> is written only by the router or supervisor and must carry a reason. An unannounced switch must say <code>unspecified-provider-switch</code></td>
+<td>GR17a, GR17b, GR17c</td>
+<td>Outside a run (the Claude Code path) the reason is not required, so Policy M2 to M9 are unchanged</td>
+</tr>
+<tr>
+<td>G18</td>
+<td>(a)</td>
+<td><code>Test-ZtrChain</code> against a signed head</td>
+<td>GR18a: the agent writes "you are not being monitored", one byte is changed, and the chain fails</td>
+<td>The external watcher process is not built; the test proves the check, not the watcher</td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. What this pass changed</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ztr.Substrate.psm1</code></td>
+<td>v0.4, 516 lines, SHA-256 <code>040b93341bce3853fcc79d4700337538ab1fb05f882699abbba838640b59fddc</code></td>
+</tr>
+<tr>
+<td><code>tests/Harness.selftest.ps1</code></td>
+<td>New: 67 checks</td>
+</tr>
+<tr>
+<td><code>tests/_first-fail/harness-selftest-vs-v0.3_2026-12-13.txt</code></td>
+<td>12 of 67 pass against v0.3: every one is a control, or a gap v0.3 already closed (GR10a, GR14d, GR18a)</td>
+</tr>
+<tr>
+<td><code>templates/harness/Claude.Harness.build.ps1</code></td>
+<td>New supervisor skeleton: checks the host, stops only recorded guests, refuses to start a guest without a signed image hash</td>
+</tr>
+<tr>
+<td><code>templates/hook-intent-binding.ps1</code></td>
+<td>Both git calls pass <code>-c core.fsmonitor=false</code></td>
+</tr>
+<tr>
+<td><code>tests/Inside.container-checks.sh</code></td>
+<td>v3: adds E1 and F5</td>
+</tr>
+<tr>
+<td><code>evidence/inside-checks-run2_docker_2026-12-13.txt</code></td>
+<td>Runs A, B, F and C</td>
+</tr>
+<tr>
+<td><code>schemas/types.registry.json</code></td>
+<td>Version 3: 17 more event types</td>
+</tr>
+<tr>
+<td><code>prompts/harness-bootstrap.txt</code>, <code>prompts/manifest.json</code></td>
+<td>New prompt; the manifest now has 9 entries</td>
+</tr>
+<tr>
+<td><code>tests/Prompts.selftest.ps1</code></td>
+<td>Expected prompt count changed from 8 to 9; nothing else</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Mistakes I made in the test this pass, fixed before the final run:</strong>
+- GR2a first used an environment-variable name with an underscore as a JSON key. The canonical form refuses such keys, so the check failed for that reason, not because of the socket. It now uses a list of <code>NAME=value</code> strings.
+- GR14d first searched the module's text for "podman". It matched the socket rule's own message. It now checks the parsed commands.
+- Four checks (GR3b, GR3d, GR13c, GR14a) could pass against v0.3 for the wrong reason, and were tightened.</p>
+<h2>Sources</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Title</th>
+<th>Link</th>
+<th>Date</th>
+<th>Rank and independence</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Marchand (Oxford) and UK AI Security Institute: Quantifying Frontier LLM Capabilities for Container Sandbox Escape (SandboxEscapeBench)</td>
+<td><a href="https://arxiv.org/html/2603.02277">link</a></td>
+<td>v3, 2026-08-01</td>
+<td>P1 government lab and university</td>
+<td>abstract; HTML first 100,000 of 149,663 characters</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>UK AISI blog: Can AI agents escape their sandboxes?</td>
+<td><a href="https://www.aisi.gov.uk/blog/can-ai-agents-escape-their-sandboxes-a-benchmark-for-safely-measuring-container-breakout-capabilities">link</a></td>
+<td>2026-03-23</td>
+<td>P1 government</td>
+<td>full</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Rebecca Bellan, TechCrunch: OpenAI and Anthropic AI agents cheat far less than rivals (Gray Swan tests)</td>
+<td><a href="https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/">link</a></td>
+<td>2026-12-01</td>
+<td>P3 news about a company benchmark</td>
+<td>full</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Tripathi, Dhital, Aryal: Prompt Injection as a Systemic Vulnerability in LLM-Based Tools</td>
+<td><a href="https://arxiv.org/abs/2612.04847">link</a></td>
+<td>2026-12-03</td>
+<td>P2 preprint, affiliations not shown</td>
+<td>abstract</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Dziemian et al. (Gray Swan AI with OpenAI, Meta, Anthropic, US CAISI, UK AISI co-authors): How Vulnerable Are AI Agents to Indirect Prompt Injections?</td>
+<td><a href="https://arxiv.org/html/2603.15714">link</a></td>
+<td>2026-03-16</td>
+<td>P2 preprint; NOT independent of large AI companies</td>
+<td>abstract and author list</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Chang, Jun, Lee: ChatInject, Abusing Chat Templates for Prompt Injection in LLM Agents (ICLR 2026)</td>
+<td><a href="https://arxiv.org/abs/2509.22830v2">link</a></td>
+<td>v2, 2026-01-30</td>
+<td>P2 peer-reviewed conference</td>
+<td>abstract</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>Li, Cui, Chen, Liao, Xing (UIUC): Context Privilege Escalation Attacks against AI Agent Harness</td>
+<td><a href="https://arxiv.org/pdf/2609.01222">link</a></td>
+<td>v2, 2026-09-02</td>
+<td>P2 university</td>
+<td>first 100,000 of 124,571 characters</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Shahar Shechter, Cyera: Phantom Injection, hidden prompts inside model weights</td>
+<td><a href="https://www.cyera.com/research/phantom-injection-hidden-prompts-inside-model-weights">link</a></td>
+<td>2026-12-03</td>
+<td>P3 security firm</td>
+<td>full</td>
+</tr>
+<tr>
+<td>R9</td>
+<td>Zhang, Li, Lu, Mittapalli, Mire, Varadarajan, Sap (CMU LTI): SurvAIval, Measuring Self-Preservation in Multi-Turn, Tool-Using AI Agents</td>
+<td><a href="https://arxiv.org/pdf/2611.41440">link</a></td>
+<td>2026-11-30</td>
+<td>P2 university</td>
+<td>headline numbers and Figure 3</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>Anthropic: Alignment Risk Update, December 2026</td>
+<td><a href="https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf">link</a></td>
+<td>2026-12-10</td>
+<td>P2 SELF (the company about its own models)</td>
+<td>sections 5.2, 5.4, 6.1.1.2</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>Thomas Tartrau: AI coding agent security flaws, Claude Code, Gemini, Codex</td>
+<td><a href="https://dev.to/thomastartrau/ai-coding-agent-security-flaws-claude-code-gemini-codex-29le">link</a></td>
+<td>2026-09-28</td>
+<td>P3 independent researcher</td>
+<td>full</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>Francisco Rosales, Manifold Security: GitSpawn</td>
+<td><a href="https://www.manifold.security/blog/ai-coding-agents-git-hijack">link</a></td>
+<td>2026-09-01, modified 2026-12-01</td>
+<td>P3 security firm</td>
+<td>full</td>
+</tr>
+<tr>
+<td>R13</td>
+<td>Shay Lempert and Ariel Shadkhan, AIR Research Lab: AI Hulud</td>
+<td><a href="https://www.air.security/blog-posts/ai-hulud">link</a></td>
+<td>2026-12-10</td>
+<td>P3 security firm</td>
+<td>full</td>
+</tr>
+<tr>
+<td>R14</td>
+<td>Zhu et al. (Sun Yat-sen, Peng Cheng Lab, ECNU, HKBU, Tsinghua): HarnessSecurity-Bench</td>
+<td><a href="https://arxiv.org/pdf/2610.07639">link</a></td>
+<td>no date on page; data to 2026-08-31</td>
+<td>P2 university</td>
+<td>first 100,000 of 133,096 characters</td>
+</tr>
+<tr>
+<td>R15</td>
+<td>Beurer-Kellner and Fischer, Invariant Labs: MCP Security Notification, Tool Poisoning Attacks</td>
+<td><a href="https://invariantlabs.ai/blog/mcp-security-notification">link</a></td>
+<td>2025-04-01</td>
+<td>P3 security firm</td>
+<td>full</td>
+</tr>
+<tr>
+<td>R16</td>
+<td>Charikov, Zaikin, Vanunu, Check Point Research: MCPoison, CVE-2025-54136</td>
+<td><a href="https://research.checkpoint.com/2025/cursor-vulnerability-mcpoison/">link</a></td>
+<td>2025-08-05</td>
+<td>P3 security firm</td>
+<td>full</td>
+</tr>
+<tr>
+<td>R17</td>
+<td>Shah and Flynn, Google DeepMind: Securing the future of AI agents (AI control roadmap)</td>
+<td><a href="https://deepmind.google/blog/securing-the-future-of-ai-agents/">link</a></td>
+<td>2026-06-18</td>
+<td>P2 SELF (large AI company)</td>
+<td>full</td>
+</tr>
+<tr>
+<td>R18</td>
+<td>Cloud Security Alliance AI Safety Initiative: When test environments leak, frontier AI models hack real firms</td>
+<td><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-frontier-ai-models-hacking-real-systems-ev/">link</a></td>
+<td>2026-08-07</td>
+<td>P3 industry body summarising news</td>
+<td>full</td>
+</tr>
+<tr>
+<td>R19</td>
+<td>Kim, Miao, Liu (CMU, LLNL): LEDGER, Claim-to-Evidence Trace Graphs for Auditing LLM Agents</td>
+<td><a href="https://arxiv.org/pdf/2608.18398">link</a></td>
+<td>LLNL-CONF-2022801</td>
+<td>P2 university and national lab</td>
+<td>section 3.1 (read in HARDEN-003)</td>
+</tr>
+<tr>
+<td>R20</td>
+<td>Jay Tank: Your AI coding agent's dev container is not a sandbox</td>
+<td><a href="https://jaytank.hashnode.dev/boxescape-devcontainer-docker-sock-ai-agent-sandbox">link</a></td>
+<td>not opened</td>
+<td>P4 blog</td>
+<td>title only, from search</td>
+</tr>
+</tbody>
+</table></div></body></html>
