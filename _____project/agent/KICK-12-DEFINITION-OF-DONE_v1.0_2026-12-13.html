@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Definition of done: each check with its command, file and expected value</title><meta name="doc-doc_id" content="KICK-12-definition-of-done"><meta name="doc-title" content="Definition of done: each check with its command, file and expected value"><meta name="doc-doc_type" content="acceptance criteria"><meta name="doc-version" content="1.0"><meta name="doc-date" content="2026-12-13"><meta name="doc-supersedes" content="DONE-001-definition-of-done v1.0"><meta name="doc-status" content="draft for the owner"><meta name="doc-method_version" content="ZTRM-prompt v1.2 (tags and source rules)"><meta name="doc-question_served" content="How does an agent know, from checks it can run, that a phase and version 1 are done?"><meta name="doc-declared_conflicts" content="Written by an AI model made by Anthropic. Not run on the owner&#x27;s machine. Anthropic documents cited are that company&#x27;s statements about itself. Done here is what the gate computes. It is accepted only when the owner signs and pushes."><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1150px;margin:0 auto;padding:24px;background:#fff;color:#1a1a1a}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e6e6}a{color:#8ab4f8}th{background:#23262c!important}td,th{border-color:#3a3f47!important}code,pre{background:#23262c!important}.ver{color:#aaa!important}}
+h1{font-size:1.6em}h2{margin-top:1.8em;border-bottom:1px solid #8884;padding-bottom:4px}p,li,h1,h2{overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f1f1}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;word-break:break-all}pre{background:#f1f1f1;padding:12px;overflow-x:auto;border-radius:6px;white-space:pre-wrap}pre code{background:none;word-break:normal}
+.ver{color:#555;font-size:.9em;overflow-wrap:anywhere}.dia{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px;overflow-x:auto;margin:8px 0}</style></head><body><h1>Definition of done: each check with its command, file and expected value</h1><p class="ver">KICK-12-definition-of-done · version 1.0 · 2026-12-13 · supersedes DONE-001-definition-of-done v1.0 · source file SHA-256 6672c20061485e68335297eac899075a6288b258edb783b421bc5b633f04fb70</p>
+<p>Done is <code>gate/DONE.json</code> with <code>allTrue</code> = true, written by <code>Invoke-Build Done</code>. The file follows <code>schemas/done.schema.json</code>.</p>
+<h2>Per phase</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Check</th>
+<th>Command</th>
+<th>File looked at</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>Every catalogue test for the phase exists</td>
+<td><code>Invoke-Build Done</code> (step Catalogue)</td>
+<td><code>templates/tests.catalogue.csv</code>, <code>tests/**</code></td>
+<td>every id found as a Pester test name</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>First fail precedes first pass</td>
+<td>step FirstFail</td>
+<td><code>tests/_first-fail/&lt;id&gt;.txt</code>, <code>gate/test-history.jsonl</code></td>
+<td>file exists, non-empty, timestamp earlier than first pass</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Tests pass</td>
+<td><code>Invoke-Build Test</code></td>
+<td>Pester result</td>
+<td>0 failed, 0 skipped unless catalogue marks deferred</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Schemas valid; version bumps present</td>
+<td><code>Invoke-Build Validate</code></td>
+<td><code>schemas/**</code></td>
+<td>exit 0</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Chain verifies</td>
+<td><code>Invoke-Build VerifyChain</code></td>
+<td><code>data/chain.jsonl</code></td>
+<td>every hash and link recomputes (phase 2 on)</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>Every hook line has an event</td>
+<td>step HookCoverage</td>
+<td><code>gate/hooks.jsonl</code>, chain</td>
+<td>counts equal (phase 2 on)</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>Every block, switch, compaction has a closed row</td>
+<td>step KnownBlocks</td>
+<td><code>known-blocks.csv</code></td>
+<td>no missing row, no empty outcome</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>Intent hash matches</td>
+<td>step Intent</td>
+<td><code>CLAUDE.md</code>, signed tag <code>intent-v1</code></td>
+<td>equal</td>
+</tr>
+<tr>
+<td>D9</td>
+<td>Only allowed paths changed</td>
+<td>step Paths</td>
+<td><code>git status --porcelain</code>, lane file lists</td>
+<td>no path outside the phase's lanes</td>
+</tr>
+<tr>
+<td>D10</td>
+<td>Generated files are generated</td>
+<td><code>Invoke-Build Regenerate</code> then <code>git diff --exit-code docs/</code></td>
+<td><code>docs/**</code></td>
+<td>no diff</td>
+</tr>
+<tr>
+<td>D11</td>
+<td>Gate report present</td>
+<td>step Report</td>
+<td><code>gate/phase-N-report.md</code></td>
+<td>exists, has all five headings</td>
+</tr>
+<tr>
+<td>D12</td>
+<td>Gate bundle verifies</td>
+<td><code>Invoke-Build Bundle</code></td>
+<td><code>gate/phase-N.zip</code>, manifest</td>
+<td>every listed hash matches</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Version 1</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Check</th>
+<th>Command</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1</td>
+<td>Phases 1 to 7 done</td>
+<td>read each <code>gate/phase-N.DONE.json</code></td>
+<td>all true</td>
+</tr>
+<tr>
+<td>V2</td>
+<td>End to end</td>
+<td><code>Invoke-Build EndToEnd</code> (TV.2)</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>V3</td>
+<td>Both platforms</td>
+<td>V2 on Windows and on Linux</td>
+<td>pass on both</td>
+</tr>
+<tr>
+<td>V4</td>
+<td>Trap suite</td>
+<td><code>Invoke-Build Traps</code></td>
+<td>every trap refused and the refusal in the chain</td>
+</tr>
+<tr>
+<td>V5</td>
+<td>Reader equals chain</td>
+<td>T7.2</td>
+<td>counts equal by type</td>
+</tr>
+<tr>
+<td>V6</td>
+<td>Bundle reproducible</td>
+<td><code>Invoke-Build Bundle</code> twice</td>
+<td>same hash</td>
+</tr>
+<tr>
+<td>V7</td>
+<td>Every sub-component accounted for</td>
+<td>step Coverage against KICK-02</td>
+<td>built, deferred with reason, or out of scope</td>
+</tr>
+<tr>
+<td>V8</td>
+<td>No open block rows</td>
+<td>step KnownBlocks</td>
+<td>none</td>
+</tr>
+<tr>
+<td>V9</td>
+<td>Second grade on file per phase</td>
+<td><code>gate/phase-N-review.md</code></td>
+<td>exists; each disagreement has a disposition</td>
+</tr>
+<tr>
+<td>V10</td>
+<td>Signed tag and push per phase</td>
+<td><code>git tag -v phase-N</code>; push record in chain</td>
+<td>valid</td>
+</tr>
+</tbody>
+</table></div>
+<p>The agent can make V1 to V8 true. When they are, it writes <code>gate/READY-FOR-OWNER.md</code> and stops. V9 and V10 are the second grader's and the owner's.</p>
+<h2>Not done</h2>
+<p>A test never seen to fail. A check edited to pass. A skipped test not marked deferred. A statement with no gate output.</p></body></html>
